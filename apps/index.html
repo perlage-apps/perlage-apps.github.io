@@ -94,7 +94,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 0 0 6px rgba(212,180,131,.10),0
 @media (max-width:640px){.geschenk-platz{padding-top:28px}.geschenk-band{padding:24px 22px;gap:16px}.gb-zeichen{width:52px;height:52px}.gb-zeichen .schleife{width:30px;height:30px}.gb-knopf{width:100%;text-align:center}}
 @media (prefers-reduced-motion:reduce){.geschenk-band::before,.funkeln i{animation:none}}
 .gin-box{align-self:stretch;border:1px solid rgba(233,162,59,.55);background:rgba(233,162,59,.10);border-radius:16px;padding:16px 18px}.gin-box .gin-titel{margin:0 0 6px;font-family:var(--serif);font-weight:700;font-size:1.15rem;color:#F0B95C}.ueb.bar .gin-box p{color:#F5EFE6}
-.ueb-stapel{display:grid;gap:28px}.ueb.ewuep{background:linear-gradient(160deg,#D0352C,#A8231C);box-shadow:0 24px 60px rgba(168,35,28,.28)}.ueb.ewuep .bild{background:#F3F2F4;padding:0}.ueb.ewuep .bild img{width:100%;max-width:none;height:100%;object-fit:cover;border-radius:0;box-shadow:none}.ueb.ewuep p{color:#FFE4E1}.ueb.ewuep ul{color:#fff}.ueb.ewuep li::before{background:#fff}.ueb.ewuep .app-art{color:#FFD2CD}.ueb.ewuep h3{color:#fff}.ueb.ewuep .ic{box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.ueb-stapel{display:grid;gap:28px}.ueb .bild img{width:100%;max-width:none;height:100%;object-fit:cover;border-radius:0;box-shadow:none}.ueb.games,.ueb.ehre,.ueb.paperlo{box-shadow:0 24px 60px rgba(0,0,0,.25)}.ueb.games .bild,.ueb.ehre .bild,.ueb.paperlo .bild{padding:0}.ueb.games{background:linear-gradient(160deg,#0E4D39,#123B2C)}.ueb.games .bild{background:#123B2C}.ueb.games p{color:#CFE3D8}.ueb.games ul{color:#EAF4EE}.ueb.games li::before{background:#D4B483}.ueb.ehre{background:linear-gradient(160deg,#4A3319,#24190D)}.ueb.ehre .bild{background:#2B1E10}.ueb.ehre p{color:#E9D9BE}.ueb.ehre ul{color:#F7EBD5}.ueb.ehre li::before{background:#F2B33D}.ueb.ehre .app-art{color:#F2B33D}.ueb .ab18{font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:6px;padding:1px 6px;margin-left:8px;vertical-align:middle;opacity:.85}.ueb.paperlo{background:linear-gradient(160deg,#D0352C,#A8231C)}.ueb.paperlo .bild{background:#F8ECEA}.ueb.paperlo p{color:#FFE4E1}.ueb.paperlo ul{color:#fff}.ueb.paperlo li::before{background:#fff}.ueb.paperlo .app-art{color:#FFD2CD}.ueb.paperlo h3{color:#fff}.ueb.ewuep{background:linear-gradient(160deg,#D0352C,#A8231C);box-shadow:0 24px 60px rgba(168,35,28,.28)}.ueb.ewuep .bild{background:#F3F2F4;padding:0}.ueb.ewuep .bild img{width:100%;max-width:none;height:100%;object-fit:cover;border-radius:0;box-shadow:none}.ueb.ewuep p{color:#FFE4E1}.ueb.ewuep ul{color:#fff}.ueb.ewuep li::before{background:#fff}.ueb.ewuep .app-art{color:#FFD2CD}.ueb.ewuep h3{color:#fff}.ueb.ewuep .ic{box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .ueb.membership{background:#3730A3;box-shadow:0 24px 60px rgba(55,48,163,.25)}.ueb.membership .bild{background:#F4F4FA;padding:0}.ueb.membership .bild img{width:100%;max-width:none;height:100%;object-fit:cover;border-radius:0;box-shadow:none}.ueb.membership p{color:#E0E7FF}.ueb.membership li::before{background:#A5B4FC}
 .ueb.bar{background:#14181D;box-shadow:0 24px 60px rgba(15,19,23,.3)}.ueb.bar .bild{background:linear-gradient(135deg,#2A2F38,#0F1317)}.ueb.bar p{color:#D8D2C8}.ueb.bar ul{color:#F5EFE6}.ueb.bar li::before{background:#E9A23B}.ueb.bar .ic{display:block}
 .pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;color:#fff;background:var(--f)}
@@ -440,26 +440,31 @@ footer{border-top:1px solid rgba(255,255,255,.14)}
 
 <section id="alltag" style="padding-top:0"><div class="wrap">
 <div class="titel"><div><p class="label">Für Alltag und Freizeit</p><h2>Apps für jeden Tag</h2></div><p>Für Papierkram, Spieleabende und Freunde.</p></div>
-<div class="raster">
-<article class="karte" id="spiele" style="--o:#0E4D39;--u:#1E3428">
-<div class="vorschau"><img src="perlage-games/bild1.jpg" alt="" loading="lazy"></div>
-<div class="inhalt"><div class="app-kopf"><img class="ic" src="bilder/perlage-games.jpg" alt="App-Symbol Perlage Games" width="64" height="64">
-<div><h3><a href="perlage-games/">Perlage Games</a></h3><p class="app-art">25 Spieleklassiker · iPhone, iPad</p></div></div>
+<div class="ueb-stapel"><article class="ueb games" id="spiele">
+<div class="txt"><div class="app-kopf"><img class="ic" src="bilder/perlage-games.jpg" alt="App-Symbol Perlage Games" width="72" height="72">
+<div><p class="app-name"><a href="perlage-games/">Perlage Games</a></p><p class="app-art">25 Spieleklassiker · iPhone, iPad</p></div></div>
+<h3>25 Spieleklassiker in einer App.</h3>
 <p>Rommé, Skat, Doppelkopf, Patiencen, Schach, Mühle, Mahjong, Flipper und mehr – mit täglicher Herausforderung, ohne Konto und ohne fremde Werbung.</p>
-<div class="fuss"><a class="store" href="https://apps.apple.com/de/app/id6835851725">Im App Store laden</a></div></div></article>
-<article class="karte" style="--o:#3B2914;--u:#1C140C">
-<div class="vorschau"><img src="ehrenmann/bild1.jpg" alt="" loading="lazy"></div>
-<div class="inhalt"><div class="app-kopf"><img class="ic" src="bilder/ehrenmann.jpg" alt="App-Symbol Ehrenmann" width="64" height="64">
-<div><h3><a href="ehrenmann/">Ehrenmann</a><span class="ab18">ab 18</span></h3><p class="app-art">Für Freunde · iPhone</p></div></div>
+<ul><li>Rommé, Skat, Doppelkopf, Patiencen, Schach, Mühle, Mahjong, Flipper</li><li>Jeden Tag eine neue Herausforderung mit Rangliste</li><li>Ohne Konto und ohne fremde Werbung</li><li>Für iPhone und iPad</li></ul>
+<div class="unten"><a class="laden" href="https://apps.apple.com/de/app/id6835851725">Im App Store laden</a><a href="perlage-games/">Mehr über Perlage Games →</a></div></div>
+<div class="bild"><img src="perlage-games/uebersicht.jpg" alt="Perlage Games auf drei iPhones: Start, Rommé und Spider" width="1400" height="1300" loading="lazy"></div>
+</article><article class="ueb ehre">
+<div class="txt"><div class="app-kopf"><img class="ic" src="bilder/ehrenmann.jpg" alt="App-Symbol Ehrenmann" width="72" height="72">
+<div><p class="app-name"><a href="ehrenmann/">Ehrenmann</a> <span class="ab18">ab 18</span></p><p class="app-art">Für Freunde · iPhone</p></div></div>
+<h3>Ehre sammeln, Prost teilen.</h3>
 <p>Ehre sammeln, Prost teilen: Punkte für alles, was du für deine Liebsten tust – und Freunde sehen, wo du anstößt.</p>
-<div class="fuss"><a class="store" href="https://apps.apple.com/de/app/ehrenmann-ehrenfrau/id6828551543">Im App Store laden</a></div></div></article>
-<article class="karte" style="--o:#FBE7E4;--u:#FFF8F6">
-<div class="vorschau"><img src="scan/bild1.jpg" alt="" loading="lazy"></div>
-<div class="inhalt"><div class="app-kopf"><img class="ic" src="bilder/scan.jpg" alt="App-Symbol Paperlo" width="64" height="64">
-<div><h3><a href="scan/">Paperlo</a></h3><p class="app-art">PDF-Helfer · iPhone, iPad</p></div></div>
+<ul><li>Punkte für alles, was du für deine Liebsten tust</li><li>Freunde sehen, wo du gerade anstößt</li><li>Erinnerung an Hochzeitstag, Geburtstage und mehr</li><li>Kein Konto, kein Passwort, keine Werbung</li></ul>
+<div class="unten"><a class="laden" href="https://apps.apple.com/de/app/ehrenmann-ehrenfrau/id6828551543">Im App Store laden</a><a href="ehrenmann/">Mehr über Ehrenmann →</a></div></div>
+<div class="bild"><img src="ehrenmann/uebersicht.jpg" alt="Ehrenmann auf drei iPhones: Start, Punkte und Karte" width="1400" height="1300" loading="lazy"></div>
+</article><article class="ueb paperlo">
+<div class="txt"><div class="app-kopf"><img class="ic" src="bilder/scan.jpg" alt="App-Symbol Paperlo" width="72" height="72">
+<div><p class="app-name"><a href="scan/">Paperlo</a></p><p class="app-art">PDF-Helfer · iPhone, iPad</p></div></div>
+<h3>Dein PDF-Buddy fürs iPhone.</h3>
 <p>Dein PDF-Buddy: PDFs verkleinern, scannen, importieren und ordnen – direkt auf dem iPhone, ohne Konto und Werbung.</p>
-<div class="fuss"><span class="pill" style="--f:#9A6B12">Bald verfügbar</span></div></div></article>
-</div>
+<ul><li>PDFs passend verkleinern – für E-Mail, Behörden und Portale</li><li>Scannen mit Kantenerkennung und Geradeziehen</li><li>Ordner, Texterkennung und Suche – alles auf dem Gerät</li><li>Ohne Konto, ohne Werbung, ohne Server</li></ul>
+<div class="unten"><a href="scan/">Mehr über Paperlo →</a><span class="pill" style="--f:#9A6B12">Bald verfügbar</span></div></div>
+<div class="bild"><img src="scan/uebersicht.jpg" alt="Paperlo: PDF verkleinern, Scannen und Ordner" width="1400" height="1300" loading="lazy"></div>
+</article></div>
 </div></section>
 
 <section id="vereine" style="padding-top:0"><div class="wrap">
