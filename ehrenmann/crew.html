@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einladung in die Crew – Ehrenmann</title>
+<style>
+ body{margin:0;background:#1f1610;color:#f6ecd9;font-family:-apple-system,system-ui,sans-serif;text-align:center}
+ main{max-width:440px;margin:0 auto;padding:56px 22px}
+ h1{font-size:26px;margin:0 0 10px}
+ p{color:#c9b89d;line-height:1.5;margin:0 0 22px}
+ .code{font-size:30px;font-weight:800;letter-spacing:4px;color:#f3c46a;margin:0 0 26px}
+ a.knopf{display:block;padding:16px;border-radius:999px;font-weight:800;text-decoration:none;margin:0 0 12px}
+ .gold{background:#e8a93a;color:#1f1610}
+ .rand{border:1.5px solid #e8a93a;color:#f3c46a}
+ small{color:#8f8170}
+</style>
+</head>
+<body>
+<main>
+ <h1>Du bist in eine Crew eingeladen</h1>
+ <p>Tippe auf den goldenen Knopf. Die App öffnet sich und du bist direkt in der Crew.</p>
+ <div class="code" id="code"></div>
+ <a class="knopf gold" id="oeffnen" href="#">In der App öffnen</a>
+ <a class="knopf rand" href="https://apps.apple.com/app/id6828551543">App noch nicht da? Im App Store laden</a>
+ <small>Nach dem Laden einfach noch einmal auf den Link aus der Einladung tippen.</small>
+</main>
+<script>
+ var q = new URLSearchParams(location.search);
+ var familie = q.has("f");
+ var freund = q.has("a");
+ var c = (q.get(familie ? "f" : (freund ? "a" : "c")) || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 12);
+ document.getElementById("code").textContent = c;
+ if (familie) {
+  document.querySelector("h1").textContent = "Du bist in eine Ehrenfamilie eingeladen";
+  document.querySelector("p").textContent = "Tippe auf den goldenen Knopf. Die App öffnet sich und ihr seid verbunden.";
+ }
+ if (freund) {
+  document.querySelector("h1").textContent = "Du bist als Freund eingeladen";
+  document.querySelector("p").textContent = "Tippe auf den goldenen Knopf. Die App öffnet sich und ihr seid direkt Freunde.";
+ }
+ var ziel = "ehrenmann://" + (familie ? "familie" : (freund ? "freund" : "crew")) + "/" + c;
+ document.getElementById("oeffnen").href = ziel;
+ if (c) { setTimeout(function () { location.href = ziel; }, 400); }
+</script>
+</body>
+</html>
