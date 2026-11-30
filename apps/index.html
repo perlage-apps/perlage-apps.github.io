@@ -94,6 +94,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 0 0 6px rgba(212,180,131,.10),0
 @media (max-width:640px){.geschenk-platz{padding-top:28px}.geschenk-band{padding:24px 22px;gap:16px}.gb-zeichen{width:52px;height:52px}.gb-zeichen .schleife{width:30px;height:30px}.gb-knopf{width:100%;text-align:center}}
 @media (prefers-reduced-motion:reduce){.geschenk-band::before,.funkeln i{animation:none}}
 .gin-box{align-self:stretch;border:1px solid rgba(233,162,59,.55);background:rgba(233,162,59,.10);border-radius:16px;padding:16px 18px}.gin-box .gin-titel{margin:0 0 6px;font-family:var(--serif);font-weight:700;font-size:1.15rem;color:#F0B95C}.ueb.bar .gin-box p{color:#F5EFE6}
+.ueb-stapel{display:grid;gap:28px}.ueb.ewuep{background:#1C2026;box-shadow:0 24px 60px rgba(0,0,0,.35)}.ueb.ewuep .bild{background:#20242B;padding:0}.ueb.ewuep .bild img{width:100%;max-width:none;height:100%;object-fit:cover;border-radius:0;box-shadow:none}.ueb.ewuep p{color:#D5D9E0}.ueb.ewuep li::before{background:#E0332A}.ueb.ewuep .app-art{color:#F2A19B}
 .ueb.membership{background:#3730A3;box-shadow:0 24px 60px rgba(55,48,163,.25)}.ueb.membership .bild{background:#F4F4FA;padding:0}.ueb.membership .bild img{width:100%;max-width:none;height:100%;object-fit:cover;border-radius:0;box-shadow:none}.ueb.membership p{color:#E0E7FF}.ueb.membership li::before{background:#A5B4FC}
 .ueb.bar{background:#14181D;box-shadow:0 24px 60px rgba(15,19,23,.3)}.ueb.bar .bild{background:linear-gradient(135deg,#2A2F38,#0F1317)}.ueb.bar p{color:#D8D2C8}.ueb.bar ul{color:#F5EFE6}.ueb.bar li::before{background:#E9A23B}.ueb.bar .ic{display:block}
 .pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;color:#fff;background:var(--f)}
@@ -463,23 +464,24 @@ footer{border-top:1px solid rgba(255,255,255,.14)}
 
 <section id="vereine" style="padding-top:0"><div class="wrap">
 <div class="titel"><div><p class="label">Für Vereine und Organisationen</p><h2>Apps fürs Ehrenamt</h2></div><p>Für Feuerwehr, THW, Rettungsdienst und Vereine – einfach dokumentieren, ohne Konto und ohne Server.</p></div>
-<article class="ueb membership">
+<div class="ueb-stapel"><article class="ueb membership">
 <div class="txt"><div class="app-kopf"><img class="ic" src="bilder/membership.jpg" alt="App-Symbol Membership" width="72" height="72">
 <div><p class="app-name"><a href="membership/">Membership</a></p><p class="app-art">Mitgliedsantrag digital · iPhone, iPad und Mac</p></div></div>
 <h3>In wenigen Minuten zur digitalen Beitrittserklärung.</h3>
 <p>Digitale Mitgliedsanträge per QR-Code – ausfüllen und unterschreiben am Handy, ohne Server und ohne Abo.</p>
 <ul><li>Antrag selbst bauen, im Design des Vereins</li><li>QR-Code fürs Plakat, Link für die Website</li><li>Neue Mitglieder brauchen keine App – nur die Handykamera</li><li>PDF kommt per E-Mail, keine Mitgliedsdaten bei uns</li></ul>
 <div class="unten"><a href="membership/">Mehr über Membership →</a><span class="pill" style="--f:#9A6B12">Bald verfügbar</span></div></div>
-<div class="bild"><img src="membership/qr.jpg" alt="Handykamera scannt den QR-Code auf dem Vereinsplakat" width="800" height="1422" loading="lazy"></div>
-</article>
-<div class="raster" style="margin-top:28px">
-<article class="karte" style="--o:#1C2026;--u:#2B3038">
-<div class="vorschau"><img src="ewuep/bild1.jpg" alt="" loading="lazy"></div>
-<div class="inhalt"><div class="app-kopf"><img class="ic" src="bilder/ewuep.jpg" alt="App-Symbol EWÜP" width="64" height="64">
-<div><h3><a href="ewuep/">EWÜP</a></h3><p class="app-art">Fahrten dokumentieren · iPhone, iPad</p></div></div>
-<p>Einweisungs- und Überprüfungsfahrten in einer Minute erfasst – mit fertigem PDF-Nachweis.</p>
-<div class="fuss"><span class="pill" style="--f:#9A6B12">Bald verfügbar</span></div></div></article>
-</div>
+<div class="bild"><img src="membership/vorschau.jpg" alt="Digitaler Mitgliedsantrag am Handy und fertiges PDF" width="1400" height="1300" loading="lazy"></div>
+</article><article class="ueb ewuep">
+<div class="txt"><div class="app-kopf"><img class="ic" src="bilder/ewuep.jpg" alt="App-Symbol EWÜP" width="72" height="72">
+<div><p class="app-name"><a href="ewuep/">EWÜP</a></p><p class="app-art">Fahrten dokumentieren · iPhone und iPad</p></div></div>
+<h3>Einweisungs- und Überprüfungsfahrten in einer Minute erfasst.</h3>
+<p>Für Ausbilder bei Feuerwehr, THW, Rettungsdienst und Hilfsorganisationen – mit fertigem PDF-Nachweis.</p>
+<ul><li>Start-km, End-km, Uhrzeit – der Rest wird berechnet</li><li>PDF-Nachweis mit Unterschrift, bestätigt und gesperrt</li><li>Fahrzeuge nach Typ, auf einen Blick: wer ist eingewiesen</li><li>Alles bleibt auf dem Gerät – kein Konto, keine Cloud</li></ul>
+<div class="unten"><a href="ewuep/">Mehr über EWÜP →</a><span class="pill" style="--f:#9A6B12">Bald verfügbar</span></div></div>
+<div class="bild"><img src="ewuep/vorschau.jpg" alt="EWÜP auf drei iPhones: Erfassen, PDF-Nachweis und Fahrzeuge" width="1400" height="1300" loading="lazy"></div>
+</article></div>
+
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
