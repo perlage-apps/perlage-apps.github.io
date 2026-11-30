@@ -220,7 +220,7 @@ const today = () => Math.floor(Date.now()/864e5);
 function setMode(c){
   c.mode = !c.signed ? "entwurf" : (c.tp ? "test" : "voll");
   c.preview = c.mode!=="voll";
-  c.expired = c.mode==="test" && c.ex && today()>c.ex;
+  c.expired = c.signed && c.ex && today()>c.ex;   // Test-Links und Gratis-Links (Einführungsangebot) laufen ab
 }
 function testCount(){ try{ return +localStorage.getItem("perlage-test-"+C.i)||0; }catch(e){ return 0; } }
 function testInc(){ try{ localStorage.setItem("perlage-test-"+C.i, testCount()+1); }catch(e){} }
@@ -615,7 +615,7 @@ function makePdf(d0, opts={}){
 
 async function finish(){
   const blocked = C.mode==="entwurf" ? "Dies ist ein Entwurf des Vereins. Absenden ist erst möglich, wenn der Verein den Antrag freigeschaltet hat."
-    : C.expired ? `Dieser Test-Antrag war bis ${dayStr(C.ex)} gültig. Bitte wenden Sie sich an den Verein.`
+    : C.expired ? `Dieser Antrag war bis ${dayStr(C.ex)} gültig. Bitte wenden Sie sich an den Verein.`
     : (C.mode==="test" && testCount()>=TEST_MAX) ? `Mit diesem Test-Antrag wurden auf diesem Gerät bereits ${TEST_MAX} Anträge erstellt. Bitte wenden Sie sich an den Verein.` : "";
   if(blocked){ $(`[data-s="X"]`).innerHTML=`<h2>Noch nicht freigeschaltet</h2><p class="lead">${esc(blocked)}</p><div class="note">Ihre Angaben wurden nicht gespeichert und nicht übertragen.<br>Kontakt: <b>${esc(C.m)}</b></div>`; return; }
   if(C.mode==="test") testInc();
@@ -672,6 +672,7 @@ window.PerlageAntrag = {
   if(C.preview){ C.lg=null; }
   if(demo) C.t = C.t||"k";
   shell();
+  if(C.expired && !demo){ const hd=$("#app header.club"); $("#app").innerHTML=(hd?hd.outerHTML:"")+`<div class="fatal"><h2>Antrag nicht mehr verfügbar</h2><p class="lead">Dieser Online-Antrag ist abgelaufen. Bitte wenden Sie sich an den Verein${C.m?": <b>"+esc(C.m)+"</b>":""}.</p><p class="lead">Ihre Angaben wurden nicht gespeichert und nicht übertragen.</p></div>`; }
   if(demo) window.PerlageAntrag.demo=true;
 })();
 </script>
