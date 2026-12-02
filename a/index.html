@@ -467,6 +467,7 @@ function inAppInfo(){
   return {inApp: known||iosWebView||androidWebView, ios, android};
 }
 function inAppBanner(){
+  if(location.protocol==="file:") return "";   // Vorschau in der Membership-App
   const i=inAppInfo(); if(!i.inApp) return "";
   const url=`https://${location.host}${location.pathname}?c=${window.__cfgParam||""}`;
   const intent=`intent://${location.host}${location.pathname}?c=${window.__cfgParam||""}#Intent;scheme=https;end`;
