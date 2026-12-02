@@ -582,7 +582,7 @@ const VOLL_HINWEIS = "Testversion: E-Mail-Adresse und IBAN werden erst in der Vo
 function fmtDate(iso){ if(!iso) return ""; const [y,m,d]=iso.split("-"); return d?`${d}.${m}.${y}`:iso; }
 function makePdf(d0, opts={}){
   const d = C.preview ? {...d0, em:maskMail(d0.em), iban:maskIban(d0.iban)} : d0;
-  const P="#"+C.c[0], A="#"+C.c[1], name=[d.vn,d.nn].filter(Boolean).join(" ");
+  const P="#"+(istHell(C.c[0])?C.c[1]:C.c[0]), A="#"+C.c[1], name=[d.vn,d.nn].filter(Boolean).join(" ");   // Pastell: Überschriften in der kräftigen Zweitfarbe
   const doc=new PDF.Doc({watermark:C.preview, creator:C.n, runningHead:true, title:`Mitgliedsantrag ${C.sn||C.n} - ${name}`, footer:`${C.preview?"VORSCHAU – nicht freigeschaltet · ":""}Digital ausgefüllt und unterschrieben am ${opts.date||new Date().toLocaleDateString("de-DE")} · ${C.n}`});
   const M=doc.M, CW=doc.W-2*M;
   // Kopf
