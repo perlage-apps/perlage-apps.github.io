@@ -387,6 +387,13 @@ function renderHeader(c, logoImg){
    ========================================================== */
 let C=null, step=0, steps=[], data={}, pdfFile=null, sig=null, logoImg=null, demo=false;
 
+function eigeneFelder(){
+  return (C.zf||[]).slice(0,5).map((z,i)=>{ const l=String(z[0]||"").slice(0,120), req=!!z[1], id="zf"+i;
+    if(!l) return "";
+    if(z[2]==="c") return `<label class="check" data-k="${id}" data-req="${req}"><input type="checkbox" id="${id}"><span class="box"></span><span>${esc(l)}<span class="req">${req?"Erforderlich":"Freiwillig"}</span></span></label>`;
+    return `<div class="f" data-k="${id}" data-req="${req}"><label for="${id}">${esc(l)}${req?"":' <span class="opt">(optional)</span>'}</label><input id="${id}" aria-describedby="${id}-m" ${req?'aria-required="true"':""} type="text" maxlength="200"><div class="msg" id="${id}-m" role="alert">Bitte ausfüllen.</div></div>`;
+  }).join("");
+}
 function fieldHTML(letter){
   const F=FIELDS[letter.toUpperCase()]; if(!F) return ""; const req = letter===letter.toUpperCase();
   const lab = `${F.l}${req?"":' <span class="opt">(optional)</span>'}`;
@@ -394,7 +401,7 @@ function fieldHTML(letter){
   return `<div class="f" data-k="${F.id}" data-req="${req}"><label for="${F.id}">${lab}</label><input id="${F.id}" aria-describedby="${F.id}-m" ${req?'aria-required="true"':""} type="${F.type||"text"}" ${F.ac?`autocomplete="${F.ac}"`:""} ${F.im?`inputmode="${F.im}"`:""} autocapitalize="${F.type?"off":"words"}"><div class="msg" id="${F.id}-m">Bitte ausfüllen.</div></div>`;
 }
 const STEP = {
-  P:()=>`<h2>Persönliche Daten</h2><p class="lead">Ihre Angaben für den Mitgliedsantrag.</p>${[...(C.f||"VNGSPTE")].map(fieldHTML).join("")}`,
+  P:()=>`<h2>Persönliche Daten</h2><p class="lead">Ihre Angaben für den Mitgliedsantrag.</p>${[...(C.f||"VNGSPTE")].map(fieldHTML).join("")}${eigeneFelder()}`,
   B:()=>`<h2>Mitgliedschaft</h2><p class="lead">${esc(text(C,"b"))}</p>
     <div class="opt-list">${C.bt.map((b,i)=>`<label class="choice"><input type="radio" name="tier" value="${i}" ${i===0?"checked":""}><span class="dot"></span><span class="t">${esc(b[0])}${b[3]?`<small>${esc(b[3])}</small>`:""}</span><span class="pr">${b[1]?euro(b[1]):"frei"}<small style="display:block;font-weight:400;color:var(--mute);font-size:12px;text-align:right">${INTERVAL[b[2]||"j"]}</small></span></label>`).join("")}</div>
     ${C.fb?`<div class="f" style="margin-top:20px" data-k="extra"><label for="extra">Eigener Beitrag <span class="opt">(optional – statt des Beitrags oben, gern auch mehr)</span></label><input id="extra" inputmode="decimal" aria-describedby="extra-m" placeholder="z. B. 50,00 €"><div class="msg" id="extra-m" aria-live="polite"></div></div>`:""}`,
@@ -608,6 +615,7 @@ function makePdf(d0, opts={}){
     if(b==="P"){ section("Persönliche Daten",80);
       const r=[]; for(const L of (C.f||"VNGSPTE")){ const F=FIELDS[L.toUpperCase()]; if(!F) continue;
         if(F.pair) r.push(["PLZ und Ort",[d.plz,d.ort].filter(Boolean).join(" ")]); else r.push([F.l, F.type==="date"?fmtDate(d[F.id]):d[F.id]]); }
+      (C.zf||[]).slice(0,5).forEach((z,i)=>{ if(z&&z[0]) r.push([String(z[0]).slice(0,120), z[2]==="c" ? (d["zf"+i]?"Ja":"Nein") : (d["zf"+i]||"–")]); });
       fields(r); }
     if(b==="B"){ const t=tierInfo(); section("Mitgliedschaft",50);
       fields([["Mitgliedsart",t.label],["Beitrag",(t.amount?euro(t.amount):"frei")+" "+t.iv+(t.eigen&&t.own>t.base?` (selbst gewählt, Mindestbeitrag ${euro(t.base)})`:"")]]); }
