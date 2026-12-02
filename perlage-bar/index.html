@@ -37,12 +37,23 @@ a{color:var(--ak-text)}
 .aktion{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}
 .aktion a{font-size:19px;font-weight:600;text-decoration:none;color:var(--ak)}.held:not(.dunkel) .aktion a{color:var(--ak-text)}
 .aktion a.zweit{color:var(--ht)!important;font-weight:500}
-.aktion a::after{content:" \203A"}.aktion a:hover{text-decoration:underline;text-underline-offset:4px}
+.aktion a::after{content:" \203A"}
+.as-link{display:inline-flex!important;align-items:center;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;line-height:0}
+.as-link::after{content:none!important;display:none!important}.as-link:hover{opacity:.85;text-decoration:none!important}
+.as-badge{height:44px;width:auto;display:block}.aktion a:hover{text-decoration:underline;text-underline-offset:4px}
 .aktion .bald{font-size:15px;font-weight:600;border:1px solid currentColor;padding:6px 12px;color:var(--ak)}
 .held:not(.dunkel) .aktion .bald{color:var(--ak-text)}
 .held .klein{margin:22px 0 0;font-size:14px;color:var(--hn)}
 .geraete{display:flex;justify-content:center;align-items:flex-end;gap:0;min-width:0}
 .geraet{border:7px solid #0E1012;background:#0E1012;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.flach{display:block;max-width:100%;height:auto;box-shadow:0 30px 70px -28px rgba(20,18,60,.45)}
+.geraete .flach{max-height:600px;width:auto;margin-bottom:-56px}
+.ablauf-teil{padding:120px 0 40px}.ablauf-teil h2{text-align:center}.ablauf-teil .unter{text-align:center;color:var(--neben);max-width:640px;margin:14px auto 48px;font-size:19px}
+.ablauf-teil .gross{width:100%;height:auto;border:1px solid var(--linie);box-shadow:0 40px 80px -40px rgba(20,18,60,.35)}
+.schritte{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;padding:0;margin:40px 0 0}
+.schritte li{counter-increment:s;font-size:15px;line-height:1.4;color:var(--text)}.schritte li::before{content:counter(s);display:block;font-weight:700;color:var(--ak);font-size:22px;margin-bottom:6px}
+.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--linie);border:1px solid var(--linie);margin-top:64px}.zwei > div{background:var(--weiss);padding:36px 34px}.zwei h3{margin:0 0 12px;font-size:21px}.zwei ul{margin:0;padding-left:1.1em}.zwei li{margin:6px 0}
+.tipp{margin-top:28px;padding:20px 24px;border-left:3px solid var(--ak);background:var(--weiss);font-size:16px}
 .geraet.hoch{border-radius:38px;width:min(270px,48%)}
 .geraet.hoch.tablet{border-radius:22px;width:min(330px,60%)}
 .geraet.quer{border-radius:30px;width:100%}
@@ -124,7 +135,7 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 @keyframes auftauchen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .held .text > *,.held .geraete{animation:auftauchen .9s cubic-bezier(.16,1,.3,1) both}.held .text > :nth-child(2){animation-delay:.08s}.held .text > :nth-child(3){animation-delay:.16s}.held .text > :nth-child(4){animation-delay:.24s}.held .geraete{animation-delay:.2s}
 @media (max-width:900px){.leiste nav a:not(.laden){display:none}.held .wrap{grid-template-columns:1fr;padding-top:48px;gap:8px}.held .text{padding-bottom:24px}.geraete{padding-bottom:0}
-.zeile{grid-template-columns:1fr;gap:32px}.zeile.rechts .bild{order:0}.zeile + .zeile{margin-top:80px}section{padding:80px 0}.support{grid-template-columns:1fr}.support > div{padding:32px 24px}}
+.schritte{grid-template-columns:repeat(2,minmax(0,1fr))}.zwei{grid-template-columns:1fr}.ablauf-teil{padding:80px 0 24px}.zeile{grid-template-columns:1fr;gap:32px}.zeile.rechts .bild{order:0}.zeile + .zeile{margin-top:80px}section{padding:80px 0}.support{grid-template-columns:1fr}.support > div{padding:32px 24px}}
 @media (max-width:520px){.leiste .name span{display:none}.geraete .geraet.hoch{width:58%}.geraete .geraet.hoch + .geraet.hoch{width:48%}.geschenk{align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.held .text > *,.held .geraete{animation:none}html{scroll-behavior:auto}}
 </style>
@@ -141,7 +152,7 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 <p class="augenbraue"><span data-l="de">Cocktails, Gin &amp; Partys · iPhone und iPad</span><span data-l="en">Cocktails, gin &amp; parties · iPhone and iPad</span></p>
 <h1>Perlage Bar</h1>
 <p class="lead"><span data-l="de">Cocktails entdecken, die Party planen, Schritt für Schritt mixen und den Gästen die Karte zeigen.</span><span data-l="en">Discover cocktails, plan the party, mix step by step and show your guests the menu.</span></p>
-<div class="aktion"><a href="https://apps.apple.com/de/app/id6836940508">Im App Store laden</a><a class="zweit" href="#funktionen"><span data-l="de">Was die App kann</span><span data-l="en">What the app does</span></a><span class="bald">Ab 18 Jahren</span></div>
+<div class="aktion"><a class="as-link" href="https://apps.apple.com/de/app/id6836940508"><img class="as-badge" src="/bilder/app-store-badge-de.svg" alt="Laden im App Store" width="135" height="40"></a><a class="zweit" href="#funktionen"><span data-l="de">Was die App kann</span><span data-l="en">What the app does</span></a><span class="bald">Ab 18 Jahren</span></div>
 
 </div>
 <div class="geraete"><img class="geraet hoch tablet " src="praesentation/praesentation.jpg" alt="Präsentation auf dem Fernseher" width="660" height="880" loading="lazy"><img class="geraet hoch " src="store/iPhone/1-rezept.jpg" alt="Rezept" width="414" height="900" loading="lazy"></div>

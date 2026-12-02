@@ -37,7 +37,10 @@ a{color:var(--ak-text)}
 .aktion{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}
 .aktion a{font-size:19px;font-weight:600;text-decoration:none;color:var(--ak)}.held:not(.dunkel) .aktion a{color:var(--ak-text)}
 .aktion a.zweit{color:var(--ht)!important;font-weight:500}
-.aktion a::after{content:" \203A"}.aktion a:hover{text-decoration:underline;text-underline-offset:4px}
+.aktion a::after{content:" \203A"}
+.as-link{display:inline-flex!important;align-items:center;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;line-height:0}
+.as-link::after{content:none!important;display:none!important}.as-link:hover{opacity:.85;text-decoration:none!important}
+.as-badge{height:44px;width:auto;display:block}.aktion a:hover{text-decoration:underline;text-underline-offset:4px}
 .aktion .bald{font-size:15px;font-weight:600;border:1px solid currentColor;padding:6px 12px;color:var(--ak)}
 .held:not(.dunkel) .aktion .bald{color:var(--ak-text)}
 .held .klein{margin:22px 0 0;font-size:14px;color:var(--hn)}
@@ -149,7 +152,7 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 <p class="augenbraue"><span data-l="de">25 Spieleklassiker · iPhone und iPad</span><span data-l="en">25 classic games · iPhone and iPad</span></p>
 <h1>Perlage Games</h1>
 <p class="lead"><span data-l="de">25 zeitlose Karten-, Brett- und Denkspiele in einer edlen App – ohne Konto und ohne fremde Werbung.</span><span data-l="en">25 timeless card, board and puzzle games in one elegant app – no account and no third-party ads.</span></p>
-<div class="aktion"><a href="https://apps.apple.com/de/app/id6835851725">Im App Store laden</a><a class="zweit" href="#funktionen"><span data-l="de">Was die App kann</span><span data-l="en">What the app does</span></a></div>
+<div class="aktion"><a class="as-link" href="https://apps.apple.com/de/app/id6835851725"><img class="as-badge" src="/bilder/app-store-badge-de.svg" alt="Laden im App Store" width="135" height="40"></a><a class="zweit" href="#funktionen"><span data-l="de">Was die App kann</span><span data-l="en">What the app does</span></a></div>
 
 </div>
 <div class="geraete"><img class="geraet quer " src="bild1.jpg" alt="Perlage Games" width="1200" height="750" loading="lazy"></div>
