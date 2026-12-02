@@ -20,7 +20,8 @@ header.club{background:var(--hbg,var(--p));color:#fff;padding:calc(22px + env(sa
 .emblem{width:46px;height:46px;flex:none;border:1px solid var(--a);display:flex;align-items:center;justify-content:center}
 .emblem svg{width:26px;height:26px;fill:var(--a)}
 .emblem img{max-width:100%;max-height:100%}
-.club h1{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.2;letter-spacing:.005em}
+.emblem.logo{border:0!important;background:transparent!important;width:52px;height:52px}
+.club h1{font-family:var(--sans);font-weight:650;font-size:21px;line-height:1.2;letter-spacing:-.01em}
 .club .sub{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--a);margin-top:6px}
 .tpl-m header.club{background:#fff;color:var(--p);border-bottom:1px solid var(--line);border-left:6px solid var(--a)}
 .tpl-m .club h1{font-family:var(--sans);font-weight:650;letter-spacing:-.01em}
@@ -30,6 +31,7 @@ header.club{background:var(--hbg,var(--p));color:#fff;padding:calc(22px + env(sa
 .tpl-s .club h1{font-family:var(--sans);font-weight:800;font-style:italic;text-transform:uppercase;font-size:19px;letter-spacing:.01em;position:relative;z-index:1;padding-right:70px}
 .tpl-s .club .sub,.tpl-s .emblem{position:relative;z-index:1}.tpl-s .club .sub{padding-right:70px}
 .tpl-s .emblem{border:0;background:rgba(255,255,255,.08)}
+.hell header.club{color:#1F2333}.hell .club .sub{color:var(--p)}.hell.tpl-m .emblem{background:var(--hbg)}.hell.tpl-s .emblem{background:rgba(255,255,255,.35)}.hell .club h1{color:#1F2333}
 
 .ribbon{background:#1a1a1a;color:var(--a);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:8px 14px}
 .ribbon b{color:#fff;font-weight:600}
@@ -42,7 +44,7 @@ header.club{background:var(--hbg,var(--p));color:#fff;padding:calc(22px + env(sa
 .progress .lbl b{color:var(--ink);font-weight:600}
 
 main{max-width:560px;margin:0 auto;padding:26px 22px}
-h2{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margin-bottom:6px}
+h2{font-family:var(--sans);font-weight:700;font-size:25px;line-height:1.2;letter-spacing:-.015em;margin-bottom:6px}
 .tpl-m h2,.tpl-s h2{font-family:var(--sans);font-weight:700;letter-spacing:-.015em}
 .tpl-s h2{font-style:italic;text-transform:uppercase;font-size:23px}
 .lead{color:var(--mute);font-size:15px;margin-bottom:22px}
@@ -162,7 +164,7 @@ details.note[open] summary{margin-bottom:8px}
    ========================================================== */
 
 const PUBKEYS = {"1":"BKxUkaMw_ddWEno490MXETcZJ7yKpJWv2aQh9mk0t_PzcLnsqrfiOrGdBUWYHF2CHcan5m8-f81vl001cSc2a1o","2":"BKS_SyutuVp2JZXp2xfzreLx2j7JCPg2to82w65MYOms0-hxIhwAriNQWfDIeGat31T1NKQoHBP9DBRCfijxEi0"};           // kid -> öffentlicher Schlüssel (raw, base64url)
-const DEMO_LINK = "1.TVBNT8JAEP0rm3ceCbWAdE_SUDQaTZMKhzY9LO0AK9uF7G7RaPzvBkzUOb7PvPnEHjIiaEh0_fgGBAuJl97ZEzvWVjz1PrDzQbVB8ECsBiAoSMw6URwPLhyNCh8iIhFdx6PxfzkI3TlWh63R3N6G01X3xw74XXVHwyBsz-3zLJmWZTlMfg-EAIk9CA1khWEaLeIZCPNROprGqAkMCQ_CARJ5WmRLEDaQWD3fFXnIQFgHyKpC5t5Us_NsGTQZEl5RU4WF6rTRDEomZ4igjGGRs_MHy1awtuzFver9TpngL5ZHbVt2oreteOi3bFujmx2D4p_QmrBZXz7Kl1EbfH0D.YxyhRJaslhzOglnZKjp18G_VB6ZJXPPmP_8ZdEHOp1YeHfPaWt7keD3SX7VgS8WarpxgtaUlfPkwrrO7EURuIw";     // wird benutzt, wenn die Seite ohne # geöffnet wird
+const DEMO_LINK = "1.TZBBT8JAEIX_yuadx4ZaKLInJbQajYakyoGmh4UOdGW7JbtbNBr_uykm6hy_9-ZN3nziABkTNCTafjIFwULiuXf2xI61FY-9D-x8UHUQHIlVBIKCxE0rimPnwtGo8CFiEvFlMp78t4PQDrE67I3m-jqcLto_NeJ31R4Ng7Afri-y2dV6vR7NfgeEAIkDCFvIEotpli4GmuTpfJyjIjAkPAgdJJbzInsBYQeJ1dNtsQwZCJsAWZbI3JvaNp4tg9IR4RUVlchVq41m0CwdEEEZw2LJzneWrWBt2Ys71ftGmeDPKw_a1uxEb2tx3-_Z1kZvGwYlP6EVYbc5f5TPpXb4-gY.4Jw7j0sZwBLc2ExD24TET9NvYz56hXzUzGOD13rnX_7ukui9dk1OzZTT2SUx-2IO2UnUlRRzwvLOLvw_Kfg6qw";     // wird benutzt, wenn die Seite ohne # geöffnet wird
 
 /* ---------- Mustertexte (versioniert; Links verweisen nur per ID darauf) ---------- */
 const TX = {
@@ -225,6 +227,26 @@ function setMode(c){
 function testCount(){ try{ return +localStorage.getItem("perlage-test-"+C.i)||0; }catch(e){ return 0; } }
 function testInc(){ try{ localStorage.setItem("perlage-test-"+C.i, testCount()+1); }catch(e){} }
 const dayStr = d => new Date(d*864e5).toLocaleDateString("de-DE");
+// Eigenes Logo, im Link mitgeliefert (lb): deflate-raw( [1,w,h,n, n×RGB, w·h Indizes] ), 0 = transparent, n=0 → einfarbig in Akzentfarbe
+async function logoAusLink(c){
+  try{
+    const raw=new Uint8Array(await new Response(new Blob([b64uDec(c.lb)]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+    if(raw[0]!==1) return null;
+    const w=raw[1], h=raw[2], n=raw[3], pal=[], off=4+n*3;
+    if(!w||!h||raw.length<off+w*h) return null;
+    const ak=parseInt(c.c[1],16);
+    for(let i=0;i<n;i++) pal.push([raw[4+i*3],raw[5+i*3],raw[6+i*3]]);
+    const mono=[ak>>16&255, ak>>8&255, ak&255];
+    const sm=document.createElement("canvas"); sm.width=w; sm.height=h;
+    const sx=sm.getContext("2d"), id=sx.createImageData(w,h);
+    for(let p=0;p<w*h;p++){ const v=raw[off+p]; if(!v) continue; const col=n?pal[v-1]:mono; if(!col) continue; id.data.set([col[0],col[1],col[2],255],p*4); }
+    sx.putImageData(id,0,0);
+    const S=Math.max(1,Math.round(256/Math.max(w,h))), big=document.createElement("canvas"); big.width=w*S; big.height=h*S;
+    const bx=big.getContext("2d"); bx.imageSmoothingEnabled=true; bx.imageSmoothingQuality="high"; bx.drawImage(sm,0,0,big.width,big.height);
+    return big.toDataURL("image/png");
+  }catch(e){ console.error("Logo", e); return null; }
+}
+
 async function decodeLink(hash){
   const parts = hash.replace(/^#/,"").split(".");
   if(parts[0]!=="1" || !parts[1]) throw new Error("Unbekanntes Link-Format");
@@ -345,10 +367,11 @@ function renderHeader(c, logoImg){
     x.save(); x.translate(ex+es/2-14.5,ey+es/2-14.5); x.scale(29/24,29/24); x.fillStyle=A; x.fill(new Path2D(EMBLEMS[c.e]||EMBLEMS.f),"evenodd"); x.restore();
   }
   // Name
-  const nameFont = t==="k" ? '500 21px "New York", ui-serif, Georgia, "Times New Roman", serif'
+  const nameFont = t==="k" ? '650 20px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif'
                  : t==="m" ? '650 20px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif'
                  : 'italic 800 18px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif';
-  x.fillStyle = t==="m" ? P : "#FFFFFF"; x.textBaseline="alphabetic";
+  const hellK = istHell(c.c[0]);
+  x.fillStyle = t==="m" ? (hellK ? A : P) : (hellK ? "#1F2333" : "#FFFFFF"); x.textBaseline="alphabetic";
   const nm0 = c.n, nm = t==="s" ? nm0.toUpperCase() : nm0, maxW = t==="s"?300:410;
   let size = t==="s"?18:21, lines;   // Schrift verkleinern, bis der Name in 2 Zeilen passt (lange Vereinsnamen)
   for(;;){ x.font=nameFont.replace(/\d+px/,size+"px"); lines=wrapCanvas(x,nm,maxW); if(lines.length<=2||size<=12) break; size-=1; }
@@ -409,17 +432,20 @@ const STEP = {
     <button class="linkbtn" id="view" style="display:block;margin:14px auto 0">PDF ansehen</button>`
 };
 
+function istHell(hex){ const v=parseInt(hex,16), r=(v>>16&255)/255, g=(v>>8&255)/255, b=(v&255)/255; return (.2126*r+.7152*g+.0722*b) > .55; }
 function shell(){
   const pv = C.preview;
   document.body.className = "tpl-"+(C.t||"k");
-  document.documentElement.style.setProperty("--p","#"+C.c[0]); document.documentElement.style.setProperty("--a","#"+C.c[1]);
+  const hell = istHell(C.c[0]);   // Pastellkopf: Kopf hell, Knöpfe/Linien in der kräftigen Zweitfarbe
+  if(hell) document.body.classList.add("hell");
+  document.documentElement.style.setProperty("--p","#"+(hell?C.c[1]:C.c[0])); document.documentElement.style.setProperty("--a","#"+C.c[1]);
   document.documentElement.style.setProperty("--hbg", C.c[2] ? `linear-gradient(120deg,#${C.c[0]} 0%,#${C.c[2]} 100%)` : "#"+C.c[0]);
   $('meta[name="theme-color"]').content="#"+C.c[0];
   document.title = "Mitgliedsantrag – "+(C.sn||C.n);
-  const logo = (!C.preview && C.lg) ? `<img src="${esc(C.lg)}" alt="" referrerpolicy="no-referrer" crossorigin="anonymous" id="logo">` : `<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${EMBLEMS[C.e]||EMBLEMS.f}"/></svg>`;
+  const logo = C.__logo ? `<img src="${C.__logo}" alt="" id="logo">` : (!C.preview && C.lg) ? `<img src="${esc(C.lg)}" alt="" referrerpolicy="no-referrer" crossorigin="anonymous" id="logo">` : `<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${EMBLEMS[C.e]||EMBLEMS.f}"/></svg>`;
   steps = [...C.o.replace(/[^PBSEU]/g,""), "X"];
   $("#app").innerHTML = `
-  <header class="club"><div class="emblem">${logo}</div><div><h1>${esc(C.n)}</h1><div class="sub">Antrag auf Mitgliedschaft</div></div></header>
+  <header class="club"><div class="emblem${C.__logo?" logo":""}">${logo}</div><div><h1>${esc(C.n)}</h1><div class="sub">Antrag auf Mitgliedschaft</div></div></header>
   ${inAppBanner()}
   ${pv?`<div class="ribbon"><b>Vorschau – Perlage</b> · ${C.mode==="entwurf"?"Entwurf – Absenden nicht möglich":C.expired?"Test abgelaufen":`Test-Antrag bis ${dayStr(C.ex)}`}</div>`:""}
   <div class="progress"><div class="bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" id="pbarw"><i id="pbar"></i></div><div class="lbl"><span id="plbl"></span><span id="pnum"></span></div></div>
@@ -670,6 +696,7 @@ window.PerlageAntrag = {
   try{ C=await decodeLink(h); }
   catch(e){ console.error(e); $("#app").innerHTML=`<div class="fatal"><h2>Link unvollständig</h2><p class="lead">Dieser Antragslink konnte nicht gelesen werden. Bitte scannen Sie den QR-Code erneut oder wenden Sie sich an Ihren Verein.</p></div>`; return; }
   if(C.preview){ C.lg=null; }
+  if(C.lb && C.mode!=="test") C.__logo = await logoAusLink(C);
   if(demo) C.t = C.t||"k";
   shell();
   if(C.expired && !demo){ const hd=$("#app header.club"); $("#app").innerHTML=(hd?hd.outerHTML:"")+`<div class="fatal"><h2>Antrag nicht mehr verfügbar</h2><p class="lead">Dieser Online-Antrag ist abgelaufen. Bitte wenden Sie sich an den Verein${C.m?": <b>"+esc(C.m)+"</b>":""}.</p><p class="lead">Ihre Angaben wurden nicht gespeichert und nicht übertragen.</p></div>`; }
