@@ -312,7 +312,7 @@ const PDF = (()=>{
     rect(x,y,w,h,color){ this.ops.push(`${rgb(color)} rg ${f(x)} ${f(y)} ${f(w)} ${f(h)} re f`); }
     box(x,y,s,checked,color){ this.ops.push(`${rgb("#6B7280")} RG .8 w ${f(x)} ${f(y)} ${f(s)} ${f(s)} re S`); if(checked){ this.ops.push(`${rgb(color)} RG 1.4 w ${f(x+2)} ${f(y+s*.5)} m ${f(x+s*.42)} ${f(y+2.2)} l ${f(x+s-1.8)} ${f(y+s-1.8)} l S`);} }
     image(img,x,y,w,h){ if(!this.images.includes(img)) this.images.push(img); this.ops.push(`q ${f(w)} 0 0 ${f(h)} ${f(x)} ${f(y)} cm /Im${this.images.indexOf(img)+1} Do Q`); }
-    watermark(){ const a=Math.PI/180*35, c=Math.cos(a).toFixed(4), s=Math.sin(a).toFixed(4); this.ops.push(`BT /F2 46 Tf ${rgb("#E6DED0")} rg ${c} ${s} -${s} ${c} 120 250 Tm (${lit("VORSCHAU – PERLAGE")}) Tj ET`); }
+    watermark(){ const a=Math.PI/180*35, c=Math.cos(a).toFixed(4), s=Math.sin(a).toFixed(4); this.ops.push(`BT /F2 40 Tf ${rgb("#E6DED0")} rg ${c} ${s} -${s} ${c} 110 250 Tm (${lit("VORSCHAU – MEMBERSHIP")}) Tj ET`); }
     runningHead(){ this.text(this.M,this.H-34,this.o.title,8,false,"#6B7280"); this.line(this.M,this.H-40,this.W-this.M,this.H-40,.4); this.y=this.H-62; }
     para(s,size=9.5,opt={}){ const lh=size*(opt.lh||1.42), lines=wrap(s,size,opt.bold,opt.w||(this.W-2*this.M-(opt.indent||0)));
       for(const l of lines){ this.ensure(lh); this.text(this.M+(opt.indent||0), this.y-size, l, size, opt.bold, opt.color); this.y-=lh; } }
@@ -335,7 +335,7 @@ const PDF = (()=>{
       objs[cat-1]=`<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
       objs[pagesId-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+" 0 R").join(" ")}] /Count ${kids.length} >>`;
       const d=new Date(), p=n=>String(n).padStart(2,"0");
-      const info=add(`<< /Title (${lit(this.o.title)}) /Creator (${lit(this.o.creator||"")})${this.o.watermark?" /Producer (Perlage Antrag)":""} /CreationDate (D:${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}) >>`);
+      const info=add(`<< /Title (${lit(this.o.title)}) /Creator (${lit(this.o.creator||"")})${this.o.watermark?" /Producer (Membership von Perlage)":""} /CreationDate (D:${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}) >>`);
       put("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n".replace(/[\xE2\xE3\xCF\xD3]/g,"A"));
       objs.forEach((o,i)=>{ offs.push(len); put(`${i+1} 0 obj\n`); if(typeof o==="string") put(o+"\n"); else { put(o.head+"\nstream\n"); put(o.data); put("\nendstream\n"); } put("endobj\n"); });
       const xref=len; put(`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`); offs.forEach(o=>put(String(o).padStart(10,"0")+" 00000 n \n"));
@@ -454,11 +454,11 @@ function shell(){
   $("#app").innerHTML = `
   <header class="club"><div class="emblem${C.__logo?" logo":""}">${logo}</div><div><h1>${esc(C.n)}</h1><div class="sub">Antrag auf Mitgliedschaft</div></div></header>
   ${inAppBanner()}
-  ${pv?`<div class="ribbon"><b>Vorschau – Perlage</b> · ${C.mode==="entwurf"?"Entwurf – Absenden nicht möglich":C.expired?"Test abgelaufen":`Test-Antrag bis ${dayStr(C.ex)}`}</div>`:""}
+  ${pv?`<div class="ribbon"><b>Vorschau – Membership</b> · ${C.mode==="entwurf"?"Entwurf – Absenden nicht möglich":C.expired?"Test abgelaufen":`Test-Antrag bis ${dayStr(C.ex)}`}</div>`:""}
   <div class="progress"><div class="bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" id="pbarw"><i id="pbar"></i></div><div class="lbl"><span id="plbl"></span><span id="pnum"></span></div></div>
   <main>${steps.map((s,i)=>`<section class="step" data-s="${s}" id="st${i}">${STEP[s]()}</section>`).join("")}</main>
   <div class="foot">Ihre Angaben bleiben auf diesem Gerät, bis Sie den Antrag selbst absenden. Es werden keine Daten an Dritte übertragen.<br>Verantwortlich für die Verarbeitung Ihrer Daten ist der ${esc(C.n.replace(/\.$/,""))}.
-    <div class="brand">${C.preview?"Digitaler Antrag mit <b>Perlage</b> · ":""}<a href="https://perlage-innovation.de/impressum/" rel="noopener">Impressum</a> · <a href="https://perlage-innovation.de/datenschutz/" rel="noopener">Datenschutz</a></div></div>
+    <div class="brand">${C.preview?"Digitaler Antrag mit <b>Membership</b>, einer App von Perlage · ":""}<a href="https://perlage-innovation.de/impressum/" rel="noopener">Impressum</a> · <a href="https://perlage-innovation.de/datenschutz/" rel="noopener">Datenschutz</a></div></div>
   ${demo?demoPanel():""}
   <div class="actions"><div class="in"><button class="btn back" id="back">Zurück</button><button class="btn pri next" id="next">Weiter</button></div></div>`;
   const li=$("#logo"); if(li){ li.onload=()=>{logoImg=li}; li.onerror=()=>{ li.replaceWith(Object.assign(document.createElementNS("http://www.w3.org/2000/svg","svg"))); }; }
@@ -484,7 +484,7 @@ function inAppBanner(){
       `<br><br>Tippen Sie oben rechts auf <b>•••</b> bzw. das Teilen-Symbol und wählen Sie <b>„In Safari öffnen“</b>.`}
     <button class="btn sec" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(url)}').then(()=>toast('Link kopiert – in Safari oder Chrome einfügen'))">Link kopieren</button></div>`;
 }
-const PALETTEN=[["Perlage Nachtblau","0B1F3A","D4B483"],["Feuerwehr","9E1B1B","F2C14E","4A0B0B"],["Waldgrün","1F4D3A","C9B37E"],["Vereinsblau","123E7C","F0B429","1E6FD9"],["Bordeaux","5B1A2E","D9B8A0"],["Anthrazit","2B2F36","E0A458","4A505A"]];
+const PALETTEN=[["Nachtblau","0B1F3A","D4B483"],["Feuerwehr","9E1B1B","F2C14E","4A0B0B"],["Waldgrün","1F4D3A","C9B37E"],["Vereinsblau","123E7C","F0B429","1E6FD9"],["Bordeaux","5B1A2E","D9B8A0"],["Anthrazit","2B2F36","E0A458","4A505A"]];
 function padHTML(id,title){
   return `${title?`<div class="k" style="margin-bottom:6px">${esc(title)}</div>`:""}<div class="sig" id="${id}box"><canvas id="${id}cv" role="img" aria-label="${esc(title||"Unterschrift")}: mit dem Finger oder der Maus unterschreiben"></canvas><span class="x">×</span><div class="base"></div><div class="hint">Mit dem Finger unterschreiben</div></div>
   <button class="linkbtn" type="button" data-clear="${id}">Unterschrift löschen</button>`;
