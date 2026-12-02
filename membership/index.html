@@ -138,7 +138,7 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 <div class="text">
 <p class="augenbraue">Membership · Mitgliedsantrag digital</p>
 <h1>In wenigen Minuten zur digitalen <em>Beitrittserklärung.</em></h1>
-<p class="lead">Schluss mit Zettelchaos: Euer Verein baut den Mitgliedsantrag in wenigen Minuten selbst – mit Logo, Farben, Beiträgen, SEPA-Mandat und Unterschrift mit dem Finger. Neue Mitglieder scannen nur einen QR-Code.</p>
+<p class="lead">Schluss mit Zettelchaos: Euer Verein baut den Mitgliedsantrag in wenigen Minuten selbst – mit Logo, Farben, Beiträgen, SEPA-Mandat und Unterschrift mit dem Finger. Das macht ihr einmal – danach scannen neue Mitglieder nur noch den QR-Code, füllen aus und schicken ab.</p>
 <div class="aktion"><span class="bald">Bald im App Store</span><a class="zweit" href="#funktionen">Was die App kann</a></div>
 <p class="klein">Keine Werbung · kein Tracking</p>
 </div>
@@ -200,10 +200,11 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){b.classList.add('da')}else if(x.boundingClientRect.top>0){b.classList.remove('da')}})},{threshold:.3}).observe(b)})();</script>
 <section id="so-gehts" class="ablauf-teil"><div class="wrap">
 <h2>So geht’s.</h2>
-<p class="unter">App laden, Antrag bauen, QR-Code aushängen – neue Mitglieder melden sich am Handy an.</p>
-<img class="gross" src="ablauf.jpg" alt="Die sechs Schritte von Membership auf einen Blick" width="1920" height="1080" loading="lazy">
+<p class="unter">Einmal einrichten – dann läuft es. Der Verein richtet den Antrag einmalig ein, danach scannen neue Mitglieder nur noch, füllen aus und schicken ab.</p>
+<img class="gross" src="ablauf.jpg" alt="Einmalig richtet der Verein ein: App laden, Antrag bauen, QR-Code aushängen. Danach jedes neue Mitglied: scannen, ausfüllen und unterschreiben, absenden." width="1920" height="1080" loading="lazy">
 <div id="video" class="video-teil">
 <h2>So funktioniert’s in 40 Sekunden.</h2>
+<p class="unter" style="margin-top:-6px">Erst die einmalige Einrichtung durch den Verein, dann der Ablauf für jedes neue Mitglied.</p>
 <video controls playsinline muted preload="none" poster="erklaervideo.jpg" width="1280" height="720" aria-label="Erklärvideo: Membership in 40 Sekunden, ohne Ton">
 <source src="erklaervideo-hoch.mp4" type="video/mp4" media="(max-width: 600px) and (orientation: portrait)">
 <source src="erklaervideo.mp4" type="video/mp4">
@@ -215,9 +216,11 @@ new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting
 .video-teil .fein{font-size:.9em;color:#777;margin-top:10px}
 @media (max-width:600px) and (orientation:portrait){.video-teil video{aspect-ratio:9/16;max-width:420px;margin:0 auto}}</style>
 <script>(function(){var v=document.querySelector('.video-teil video');if(v&&window.matchMedia&&matchMedia('(max-width: 600px) and (orientation: portrait)').matches){v.setAttribute('poster','erklaervideo-hoch.jpg');v.setAttribute('width','720');v.setAttribute('height','1280')}})();</script>
-<ol class="schritte"><li>App laden</li><li>Antrag bauen: Farben, Beiträge, Felder</li><li>QR-Code aushängen: Plakat, Flyer, Website</li><li>Mitglied scannt mit der Handykamera</li><li>Ausfüllen und mit dem Finger unterschreiben</li><li>PDF kommt per E-Mail beim Verein an</li></ol>
-<div class="zwei"><div><h3>Für den Verein</h3><ul><li>Antrag aus Bausteinen bauen, im eigenen Design</li><li>QR-Code für Plakat, Flyer und Vereinsheim, Link für die Website</li><li>Anträge kommen als fertiges PDF per E-Mail</li><li>Beiträge oder Texte ändern: neuer QR-Code in Sekunden</li></ul></div>
-<div><h3>Für das neue Mitglied – ohne App</h3><ul><li>QR-Code mit der normalen Handykamera scannen</li><li>Antrag öffnet sich im Browser, im Design des Vereins</li><li>Daten eintragen, Beitrag wählen, IBAN wird geprüft</li><li>Mit dem Finger unterschreiben und aus dem eigenen Postfach senden – die Kopie bleibt</li></ul></div></div>
+<div class="zwei phasen"><div><p class="phase-titel">Einmalig – der Verein richtet ein</p><ol class="schritte"><li>App laden</li><li>Antrag bauen: Logo, Farben, Beiträge, Felder</li><li>QR-Code aushängen: Plakat, Flyer, Website</li></ol></div>
+<div><p class="phase-titel mit">Danach – jedes neue Mitglied</p><ol class="schritte"><li>Mit der Handykamera scannen</li><li>Ausfüllen und mit dem Finger unterschreiben</li><li>Absenden – das PDF kommt beim Verein an</li></ol></div></div>
+<style>.phasen .phase-titel{display:inline-block;font-weight:700;font-size:.85em;letter-spacing:.05em;text-transform:uppercase;padding:6px 14px;border-radius:20px;background:#E0E7FF;color:#3730A3;margin:0 0 10px}.phasen .phase-titel.mit{background:#DCF2E3;color:#2F7D4F}</style>
+<div class="zwei"><div><h3>Für den Verein – einmal einrichten</h3><ul><li>Antrag aus Bausteinen bauen, im eigenen Design</li><li>QR-Code für Plakat, Flyer und Vereinsheim, Link für die Website</li><li>Anträge kommen als fertiges PDF per E-Mail</li><li>Beiträge oder Texte ändern: neuer QR-Code in Sekunden</li></ul></div>
+<div><h3>Für jedes neue Mitglied – ohne App</h3><ul><li>QR-Code mit der normalen Handykamera scannen</li><li>Antrag öffnet sich im Browser, im Design des Vereins</li><li>Daten eintragen, Beitrag wählen, IBAN wird geprüft</li><li>Mit dem Finger unterschreiben und aus dem eigenen Postfach senden – die Kopie bleibt</li></ul></div></div>
 <p class="tipp"><strong>Tipp:</strong> Legt auf eurer Vereins-Website einen Knopf „Mitglied werden“ mit dem Link an. Ändert ihr später etwas, tauscht ihr nur dort den Link.</p>
 </div></section>
 <section id="bilder" class="strecke-teil"><div class="wrap">
@@ -225,9 +228,9 @@ new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting
 <p class="unter">Zum Durchwischen.</p>
 <div class="strecke" tabindex="0" aria-label="Bildstrecke, waagerecht wischbar">
 <img src="strecke-1.jpg" alt="Digitale Mitgliedsanträge für Vereine" width="800" height="1000" loading="lazy">
-<img src="strecke-2.jpg" alt="Antrag bauen: Logo, Farben, Beiträge" width="800" height="1000" loading="lazy">
-<img src="strecke-3.jpg" alt="Unterschreiben mit dem Finger, auch fürs SEPA-Mandat" width="800" height="1000" loading="lazy">
-<img src="strecke-4.jpg" alt="Euer Verein, euer Look" width="800" height="1000" loading="lazy">
+<img src="strecke-2.jpg" alt="Einmalig: Antrag bauen mit Logo, Farben, Beiträgen" width="800" height="1000" loading="lazy">
+<img src="strecke-3.jpg" alt="Einmal eingerichtet – danach nur noch scannen, ausfüllen und unterschreiben, abschicken" width="800" height="1000" loading="lazy">
+<img src="strecke-4.jpg" alt="Das Mitglied unterschreibt mit dem Finger, auch fürs SEPA-Mandat" width="800" height="1000" loading="lazy">
 <img src="strecke-5.jpg" alt="Keine Daten bei uns: Mitglied → E-Mail → Verein" width="800" height="1000" loading="lazy">
 <img src="strecke-6.jpg" alt="Einmal 34,99 € – kein Server, keine teure Website, kein Abo" width="800" height="1000" loading="lazy">
 </div>
