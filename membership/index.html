@@ -216,11 +216,30 @@ new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting
 .video-teil .fein{font-size:.9em;color:#777;margin-top:10px}
 @media (max-width:600px) and (orientation:portrait){.video-teil video{aspect-ratio:9/16;max-width:420px;margin:0 auto}}</style>
 <script>(function(){var v=document.querySelector('.video-teil video');if(v&&window.matchMedia&&matchMedia('(max-width: 600px) and (orientation: portrait)').matches){v.setAttribute('poster','erklaervideo-hoch.jpg');v.setAttribute('width','720');v.setAttribute('height','1280')}})();</script>
-<div class="zwei phasen"><div><p class="phase-titel">Einmalig – der Verein</p><ol class="schritte"><li>Antrag bauen: Logo, Farben, Beiträge, Felder</li></ol><p class="qr-zeile">Dann den fertigen QR-Code einmal aushängen – Plakat, Website, WhatsApp. Fertig.</p></div>
-<div><p class="phase-titel mit">Danach – jedes neue Mitglied</p><ol class="schritte"><li>Mit der Handykamera scannen</li><li>Ausfüllen und abschicken – das PDF kommt beim Verein an</li></ol></div></div>
-<style>.phasen .phase-titel{display:flex;align-items:center;gap:12px;font-weight:600;font-size:.8em;letter-spacing:.12em;text-transform:uppercase;color:#3730A3;margin:0 0 12px}.phasen .phase-titel::before{content:"";width:28px;height:2px;background:currentColor}.phasen .phase-titel.mit{color:#2F7D4F}.phasen .qr-zeile{color:#555;margin-top:8px}</style>
-<div class="zwei"><div><h3>Für den Verein – einmal einrichten</h3><ul><li>Antrag aus Bausteinen bauen, im eigenen Design</li><li>QR-Code für Plakat, Flyer und Vereinsheim, Link für die Website</li><li>Anträge kommen als fertiges PDF per E-Mail</li><li>Beiträge oder Texte ändern: neuer QR-Code in Sekunden</li></ul></div>
-<div><h3>Für jedes neue Mitglied – ohne App</h3><ul><li>QR-Code mit der normalen Handykamera scannen</li><li>Antrag öffnet sich im Browser, im Design des Vereins</li><li>Daten eintragen, Beitrag wählen, IBAN wird geprüft</li><li>Mit dem Finger unterschreiben und aus dem eigenen Postfach senden – die Kopie bleibt</li></ul></div></div>
+<div class="phasen2">
+<div class="ph"><p class="ph-titel">Einmalig – der Verein</p><ol>
+<li><b>Antrag bauen.</b> Logo, Farben, Beiträge und Felder – im Design eures Vereins.</li>
+<li><b>QR-Code aushängen.</b> Auf Plakat, Flyer oder im Vereinsheim – oder als Link auf eurer Website.</li>
+<li><b>Fertig.</b> Ändert sich ein Beitrag, gibt es in Sekunden einen neuen QR-Code.</li>
+</ol></div>
+<div class="ph mit"><p class="ph-titel">Danach – jedes neue Mitglied, ohne App</p><ol>
+<li><b>Scannen.</b> QR-Code mit der Handykamera scannen – der Antrag öffnet sich im Browser.</li>
+<li><b>Ausfüllen.</b> Daten eintragen, Beitrag wählen, die IBAN wird geprüft.</li>
+<li><b>Unterschreiben und senden.</b> Mit dem Finger unterschreiben – das PDF geht an den Verein, das Mitglied behält eine Kopie.</li>
+</ol></div>
+</div>
+<style>.phasen2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:64px;text-align:left}
+.phasen2 .ph{background:#fff;border:1px solid #DCDBEC;border-radius:22px;padding:32px 30px}
+.phasen2 .ph-titel{display:flex;align-items:center;gap:12px;margin:0 0 20px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#3730A3}
+.phasen2 .ph-titel::before{content:"";width:28px;height:2px;background:currentColor;flex:none}
+.phasen2 .mit .ph-titel{color:#2F7D4F}
+.phasen2 ol{list-style:none;margin:0;padding:0;counter-reset:p}
+.phasen2 li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;padding:12px 0;border-top:1px solid #EEEDF6;font-size:16.5px;line-height:1.5;color:#4B4870}
+.phasen2 li:first-child{border-top:0;padding-top:0}
+.phasen2 li::before{content:counter(p);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#3730A3;color:#fff;font-weight:700;font-size:14px}
+.phasen2 .mit li::before{background:#2F7D4F}
+.phasen2 li b{color:#1E1B4B}
+@media (max-width:760px){.phasen2{grid-template-columns:minmax(0,1fr)}}</style>
 <p class="tipp"><strong>Tipp:</strong> Legt auf eurer Vereins-Website einen Knopf „Mitglied werden“ mit dem Link an. Ändert ihr später etwas, tauscht ihr nur dort den Link.</p>
 </div></section>
 <section id="bilder" class="strecke-teil"><div class="wrap">
