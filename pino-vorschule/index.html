@@ -37,7 +37,10 @@ a{color:var(--ak-text)}
 .aktion{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}
 .aktion a{font-size:19px;font-weight:600;text-decoration:none;color:var(--ak)}.held:not(.dunkel) .aktion a{color:var(--ak-text)}
 .aktion a.zweit{color:var(--ht)!important;font-weight:500}
-.aktion a::after{content:" \203A"}.aktion a:hover{text-decoration:underline;text-underline-offset:4px}
+.aktion a::after{content:" \203A"}
+.as-link{display:inline-flex!important;align-items:center;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;line-height:0}
+.as-link::after{content:none!important;display:none!important}.as-link:hover{opacity:.85;text-decoration:none!important}
+.as-badge{height:44px;width:auto;display:block}.aktion a:hover{text-decoration:underline;text-underline-offset:4px}
 .aktion .bald{font-size:15px;font-weight:600;border:1px solid currentColor;padding:6px 12px;color:var(--ak)}
 .held:not(.dunkel) .aktion .bald{color:var(--ak-text)}
 .held .klein{margin:22px 0 0;font-size:14px;color:var(--hn)}
@@ -75,6 +78,16 @@ h2{margin:0 0 14px;font-size:clamp(32px,4.6vw,44px);line-height:1.1;font-weight:
 .zeile .augenbraue{color:var(--ak-text)}
 .zeile h3{margin:0 0 14px;font-size:clamp(28px,3.4vw,36px);line-height:1.15;font-weight:700;letter-spacing:-.02em}
 .zeile p{margin:0;font-size:18px;color:var(--neben)}
+#funktionen:has(.galerie) h2{text-align:center;font-size:clamp(34px,5vw,56px);letter-spacing:-.025em;margin-bottom:40px}
+.galerie{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(16px,calc((100vw - 1120px)/2));padding:4px max(16px,calc((100vw - 1120px)/2)) 28px;margin:0 calc(50% - 50vw);scrollbar-width:none}
+.galerie::-webkit-scrollbar{display:none}
+.hl{margin:0;flex:none;width:min(372px,82vw);height:600px;scroll-snap-align:start;border-radius:28px;background:var(--weiss);border:1px solid var(--linie);overflow:hidden;display:flex;flex-direction:column}
+.hl figcaption{padding:32px 30px 0;font-size:19px;line-height:1.4;color:var(--neben);font-weight:500}
+.hl figcaption strong{color:var(--text);font-weight:700}
+.hl-bild{margin-top:auto;height:360px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
+.hl-bild .geraet{width:auto!important;height:420px!important;max-width:none;margin:0!important;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
+.hl-bild .geraet.tablet,.hl-bild .geraet.quer{height:auto!important;width:88%!important}
+@media (max-width:620px){.hl{height:540px}.hl figcaption{font-size:17px;padding:26px 24px 0}.hl-bild{height:320px}.hl-bild .geraet{height:380px!important}}
 .karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--linie);border:1px solid var(--linie);margin-top:88px}
 .karten > div{background:var(--weiss);padding:30px 28px}
 .karten .nr{margin:0 0 10px;font-size:30px;font-weight:700;color:var(--ak-text)}

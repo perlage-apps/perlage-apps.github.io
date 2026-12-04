@@ -37,7 +37,10 @@ a{color:var(--ak-text)}
 .aktion{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}
 .aktion a{font-size:19px;font-weight:600;text-decoration:none;color:var(--ak)}.held:not(.dunkel) .aktion a{color:var(--ak-text)}
 .aktion a.zweit{color:var(--ht)!important;font-weight:500}
-.aktion a::after{content:" \203A"}.aktion a:hover{text-decoration:underline;text-underline-offset:4px}
+.aktion a::after{content:" \203A"}
+.as-link{display:inline-flex!important;align-items:center;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;line-height:0}
+.as-link::after{content:none!important;display:none!important}.as-link:hover{opacity:.85;text-decoration:none!important}
+.as-badge{height:44px;width:auto;display:block}.aktion a:hover{text-decoration:underline;text-underline-offset:4px}
 .aktion .bald{font-size:15px;font-weight:600;border:1px solid currentColor;padding:6px 12px;color:var(--ak)}
 .held:not(.dunkel) .aktion .bald{color:var(--ak-text)}
 .held .klein{margin:22px 0 0;font-size:14px;color:var(--hn)}
@@ -75,6 +78,16 @@ h2{margin:0 0 14px;font-size:clamp(32px,4.6vw,44px);line-height:1.1;font-weight:
 .zeile .augenbraue{color:var(--ak-text)}
 .zeile h3{margin:0 0 14px;font-size:clamp(28px,3.4vw,36px);line-height:1.15;font-weight:700;letter-spacing:-.02em}
 .zeile p{margin:0;font-size:18px;color:var(--neben)}
+#funktionen:has(.galerie) h2{text-align:center;font-size:clamp(34px,5vw,56px);letter-spacing:-.025em;margin-bottom:40px}
+.galerie{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(16px,calc((100vw - 1120px)/2));padding:4px max(16px,calc((100vw - 1120px)/2)) 28px;margin:0 calc(50% - 50vw);scrollbar-width:none}
+.galerie::-webkit-scrollbar{display:none}
+.hl{margin:0;flex:none;width:min(372px,82vw);height:600px;scroll-snap-align:start;border-radius:28px;background:var(--weiss);border:1px solid var(--linie);overflow:hidden;display:flex;flex-direction:column}
+.hl figcaption{padding:32px 30px 0;font-size:19px;line-height:1.4;color:var(--neben);font-weight:500}
+.hl figcaption strong{color:var(--text);font-weight:700}
+.hl-bild{margin-top:auto;height:360px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
+.hl-bild .geraet{width:auto!important;height:420px!important;max-width:none;margin:0!important;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
+.hl-bild .geraet.tablet,.hl-bild .geraet.quer{height:auto!important;width:88%!important}
+@media (max-width:620px){.hl{height:540px}.hl figcaption{font-size:17px;padding:26px 24px 0}.hl-bild{height:320px}.hl-bild .geraet{height:380px!important}}
 .karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--linie);border:1px solid var(--linie);margin-top:88px}
 .karten > div{background:var(--weiss);padding:30px 28px}
 .karten .nr{margin:0 0 10px;font-size:30px;font-weight:700;color:var(--ak-text)}
@@ -131,7 +144,7 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 <div class="leiste"><div class="wrap">
 <a class="zurueck" href="../apps/">‹ Alle Apps</a>
 <a class="name" href="#start"><img src="icon.jpg" alt=""><span>Membership</span></a>
-<nav><a href="#baukasten">Baukasten</a><a href="#so-gehts">So geht’s</a><a href="#funktionen">Funktionen</a><a href="#preise">Preise</a><a href="#fragen">Fragen</a><a href="#support">Support</a><a href="#datenschutz">Datenschutz</a></nav>
+<nav><a href="#baukasten">Baukasten</a><a href="#so-gehts">So geht’s</a><a href="#funktionen">Funktionen</a><a href="#preise">Preise</a><a href="#fragen">Fragen</a><a href="#support">Support</a><a href="#datenschutz">Datenschutz</a><a class="laden" href="https://apps.apple.com/de/app/id6840981428">Laden</a></nav>
 </div></div>
 
 <header class="held dunkel" id="start"><div class="wrap">
@@ -139,7 +152,7 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 <p class="augenbraue">Membership · Mitgliedsantrag digital</p>
 <h1>In wenigen Minuten zur digitalen <em>Beitrittserklärung.</em></h1>
 <p class="lead">Schluss mit Zettelchaos: Euer Verein baut den Mitgliedsantrag in wenigen Minuten selbst – mit Logo, Farben, Beiträgen, SEPA-Mandat und Unterschrift mit dem Finger. Das macht ihr einmal – danach scannen neue Mitglieder nur noch den QR-Code, füllen aus und schicken ab.</p>
-<div class="aktion"><span class="bald">Bald im App Store</span><a class="zweit" href="#funktionen">Was die App kann</a></div>
+<div class="aktion"><a class="as-link" href="https://apps.apple.com/de/app/id6840981428"><img class="as-badge" src="/bilder/app-store-badge-de.svg" alt="Laden im App Store" width="135" height="40"></a><a class="zweit" href="#funktionen">Was die App kann</a></div>
 <p class="klein">Keine Werbung · kein Tracking</p>
 </div>
 <div class="geraete"><img class="flach" src="baukasten.jpg" alt="Antrag in der App bauen – fertiger Antrag am Handy" width="1400" height="1300"></div>
@@ -216,11 +229,30 @@ new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting
 .video-teil .fein{font-size:.9em;color:#777;margin-top:10px}
 @media (max-width:600px) and (orientation:portrait){.video-teil video{aspect-ratio:9/16;max-width:420px;margin:0 auto}}</style>
 <script>(function(){var v=document.querySelector('.video-teil video');if(v&&window.matchMedia&&matchMedia('(max-width: 600px) and (orientation: portrait)').matches){v.setAttribute('poster','erklaervideo-hoch.jpg');v.setAttribute('width','720');v.setAttribute('height','1280')}})();</script>
-<div class="zwei phasen"><div><p class="phase-titel">Einmalig – der Verein</p><ol class="schritte"><li>Antrag bauen: Logo, Farben, Beiträge, Felder</li></ol><p class="qr-zeile">Dann den fertigen QR-Code einmal aushängen – Plakat, Website, WhatsApp. Fertig.</p></div>
-<div><p class="phase-titel mit">Danach – jedes neue Mitglied</p><ol class="schritte"><li>Mit der Handykamera scannen</li><li>Ausfüllen und abschicken – das PDF kommt beim Verein an</li></ol></div></div>
-<style>.phasen .phase-titel{display:flex;align-items:center;gap:12px;font-weight:600;font-size:.8em;letter-spacing:.12em;text-transform:uppercase;color:#3730A3;margin:0 0 12px}.phasen .phase-titel::before{content:"";width:28px;height:2px;background:currentColor}.phasen .phase-titel.mit{color:#2F7D4F}.phasen .qr-zeile{color:#555;margin-top:8px}</style>
-<div class="zwei"><div><h3>Für den Verein – einmal einrichten</h3><ul><li>Antrag aus Bausteinen bauen, im eigenen Design</li><li>QR-Code für Plakat, Flyer und Vereinsheim, Link für die Website</li><li>Anträge kommen als fertiges PDF per E-Mail</li><li>Beiträge oder Texte ändern: neuer QR-Code in Sekunden</li></ul></div>
-<div><h3>Für jedes neue Mitglied – ohne App</h3><ul><li>QR-Code mit der normalen Handykamera scannen</li><li>Antrag öffnet sich im Browser, im Design des Vereins</li><li>Daten eintragen, Beitrag wählen, IBAN wird geprüft</li><li>Mit dem Finger unterschreiben und aus dem eigenen Postfach senden – die Kopie bleibt</li></ul></div></div>
+<div class="phasen2">
+<div class="ph"><p class="ph-titel">Einmalig – der Verein</p><ol>
+<li><span><b>Antrag bauen.</b> Logo, Farben, Beiträge und Felder – im Design eures Vereins.</span></li>
+<li><span><b>QR-Code aushängen.</b> Auf Plakat, Flyer oder im Vereinsheim – oder als Link auf eurer Website.</span></li>
+<li><span><b>Fertig.</b> Ändert sich ein Beitrag, gibt es in Sekunden einen neuen QR-Code.</span></li>
+</ol></div>
+<div class="ph mit"><p class="ph-titel">Danach – jedes neue Mitglied, ohne App</p><ol>
+<li><span><b>Scannen.</b> QR-Code mit der Handykamera scannen – der Antrag öffnet sich im Browser.</span></li>
+<li><span><b>Ausfüllen.</b> Daten eintragen, Beitrag wählen, die IBAN wird geprüft.</span></li>
+<li><span><b>Unterschreiben und senden.</b> Mit dem Finger unterschreiben – das PDF geht an den Verein, das Mitglied behält eine Kopie.</span></li>
+</ol></div>
+</div>
+<style>.phasen2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:64px;text-align:left}
+.phasen2 .ph{background:#fff;border:1px solid #DCDBEC;border-radius:22px;padding:32px 30px}
+.phasen2 .ph-titel{display:flex;align-items:center;gap:12px;margin:0 0 20px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#3730A3}
+.phasen2 .ph-titel::before{content:"";width:28px;height:2px;background:currentColor;flex:none}
+.phasen2 .mit .ph-titel{color:#2F7D4F}
+.phasen2 ol{list-style:none;margin:0;padding:0;counter-reset:p}
+.phasen2 li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;padding:12px 0;border-top:1px solid #EEEDF6;font-size:16.5px;line-height:1.5;color:#4B4870}
+.phasen2 li:first-child{border-top:0;padding-top:0}
+.phasen2 li::before{content:counter(p);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#3730A3;color:#fff;font-weight:700;font-size:14px}
+.phasen2 .mit li::before{background:#2F7D4F}
+.phasen2 li b{color:#1E1B4B}
+@media (max-width:760px){.phasen2{grid-template-columns:minmax(0,1fr)}}</style>
 <p class="tipp"><strong>Tipp:</strong> Legt auf eurer Vereins-Website einen Knopf „Mitglied werden“ mit dem Link an. Ändert ihr später etwas, tauscht ihr nur dort den Link.</p>
 </div></section>
 <section id="bilder" class="strecke-teil"><div class="wrap">
@@ -232,7 +264,7 @@ new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting
 <img src="strecke-3.jpg" alt="Euer QR-Code – einmal aushängen, fertig" width="800" height="1000" loading="lazy">
 <img src="strecke-4.jpg" alt="Einmal eingerichtet – danach nur noch scannen, ausfüllen und abschicken" width="800" height="1000" loading="lazy">
 <img src="strecke-5.jpg" alt="Das Mitglied füllt am Handy aus, unterschreibt mit dem Finger und schickt ab" width="800" height="1000" loading="lazy">
-<img src="strecke-6.jpg" alt="39,99 € pro Antrag, jeder weitere günstiger – kein Server, keine teure Website, kein Abo" width="800" height="1000" loading="lazy">
+<img src="strecke-6.jpg" alt="39,99 € einmal pro Antragsformular, nicht pro Mitglied, jedes weitere günstiger – kein Server, keine teure Website, kein Abo" width="800" height="1000" loading="lazy">
 </div>
 </div></section>
 <style>.strecke-teil .wrap{max-width:1200px}.strecke-teil h2{margin-bottom:6px}.strecke-teil .unter{color:#666;margin-bottom:18px}
@@ -247,9 +279,9 @@ new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting
 <div class="karten"><div><p class="nr">4</p><p>Jederzeit anpassbar: Beiträge, Texte oder Farben ändern – die App erzeugt in Sekunden einen neuen QR-Code, ohne Zusatzkosten.</p></div><div><p class="nr">5</p><p>Keine Mitgliedsdaten bei uns: kein Server, keine Datenbank – deshalb auch kein Vertrag zur Auftragsverarbeitung nötig.</p></div></div>
 </div></section>
 <section class="band dunkel"><div class="wrap"><p class="augenbraue">Für wen</p><h2>Vorstände und Kassenwarte von Vereinen</h2><p>Mitgliedsantrag digital · App für iPhone und iPad</p><p class="fein">Keine Werbung · kein Tracking · deine Daten bleiben bei dir</p></div></section>
-<section id="preise"><div class="wrap mitte"><h2>Preise</h2><div class="preise"><div><h3>Kostenlos testen</h3><p>App kostenlos laden und den Antrag ausprobieren.</p></div><div><h3>Pro Antrag einmalig</h3><p>1. Antrag 39,99 € · 2. Antrag 29,99 € · ab dem 3. Antrag je 24,99 € – per In-App-Kauf, kein Abo. Spätere Änderungen am selben Antrag sind kostenlos.</p></div></div><p class="hinweis">Preise in Euro für Deutschland; in anderen Ländern zeigt der App Store den Landespreis.</p></div></section>
-<section id="fragen" style="padding-top:0"><div class="wrap fragen"><h2>Häufige Fragen</h2><details><summary>Brauchen wir einen Server oder ein Konto?</summary><p>Nein. Der Antrag funktioniert ohne Server, ohne Datenbank und ohne Anmeldung.</p></details><details><summary>Braucht das neue Mitglied eine App?</summary><p>Nein. Es braucht nur die Handykamera und einen Browser.</p></details><details><summary>Wo landen die Daten?</summary><p>Nur beim Verein – per E-Mail, die das Mitglied selbst abschickt.</p></details><details><summary>Was passiert, wenn wir die Beiträge ändern?</summary><p>Die App erzeugt in Sekunden einen neuen QR-Code, ohne Zusatzkosten. Alte Codes zeigen weiter den alten Stand. Tipp: Auf der eigenen Vereins-Website einen Knopf „Mitglied werden“ mit dem Link anlegen – dann tauscht man nur dort den Link.</p></details><details><summary>Geht SEPA-Lastschrift?</summary><p>Ja, mit IBAN-Prüfung. Fragt vorher bei eurer Bank nach, ob sie online erteilte Mandate annimmt.</p></details><details><summary>Kann ich vorher testen?</summary><p>Ja, mit einem Test-Link (14 Tage, mit Wasserzeichen).</p></details><details><summary>Was kostet Membership?</summary><p>Die App ist kostenlos. Bezahlt wird einmal pro Antrag: der erste 39,99 €, der zweite 29,99 €, ab dem dritten je 24,99 €. Kein Abo – Änderungen am selben Antrag bleiben kostenlos.</p></details><details><summary>Was gilt als ein Antrag?</summary><p>Ein Antrag ist ein Formular für einen Verein. Nach dem Freischalten ist der Vereinsname fest; Beiträge, Texte, Farben und Felder könnt ihr jederzeit ändern. Freischaltungen werden in eurer iCloud gesichert und sind nach einer Neuinstallation wieder da.</p></details><details><summary>Ist der digitale Antrag rechtlich in Ordnung?</summary><p>Das prüft und entscheidet der Verein selbst – Perlage liefert die Software und erbringt keine Rechtsberatung. Unten auf dieser Seite gibt es Unterlagen zum Herunterladen, mit denen ihr Satzung, SEPA-Mandat und Datenschutz prüfen könnt.</p></details></div></section>
-<section id="support" style="padding-top:0"><div class="wrap"><div class="support"><div><h3>Support</h3><p>Fragen, Wünsche oder ein Fehler gefunden? Schreib uns – wir melden uns persönlich.</p><a class="mail" href="mailto:info@perlage-innovation.de?subject=Frage zu Membership">info@perlage-innovation.de</a></div><div><h3>Membership ausprobieren</h3><p>Digitale Mitgliedsanträge per QR-Code – ausfüllen und unterschreiben am Handy, ohne Server und ohne Abo.</p><div class="aktion"><span class="bald">Bald im App Store</span></div></div></div></div></section>
+<section id="preise"><div class="wrap mitte"><h2>Preise</h2><div class="preise"><div><h3>Kostenlos testen</h3><p>App kostenlos laden und den Antrag ausprobieren.</p></div><div><h3>Einmalig pro Verein – nicht pro Mitglied</h3><p>Ihr zahlt einmal 39,99 € für euer Antragsformular. Danach können sich beliebig viele neue Mitglieder darüber anmelden – ohne weitere Kosten, ohne Abo. Ändern könnt ihr das Formular jederzeit kostenlos. Richtet ihr einen zweiten Verein oder eine weitere Abteilung ein, wird es günstiger: das zweite Formular 29,99 €, ab dem dritten je 24,99 € (per In-App-Kauf, gilt pro Apple-Account).</p></div></div><p class="hinweis">Preise in Euro für Deutschland; in anderen Ländern zeigt der App Store den Landespreis.</p></div></section>
+<section id="fragen" style="padding-top:0"><div class="wrap fragen"><h2>Häufige Fragen</h2><details><summary>Brauchen wir einen Server oder ein Konto?</summary><p>Nein. Der Antrag funktioniert ohne Server, ohne Datenbank und ohne Anmeldung.</p></details><details><summary>Braucht das neue Mitglied eine App?</summary><p>Nein. Es braucht nur die Handykamera und einen Browser.</p></details><details><summary>Wo landen die Daten?</summary><p>Nur beim Verein – per E-Mail, die das Mitglied selbst abschickt.</p></details><details><summary>Was passiert, wenn wir die Beiträge ändern?</summary><p>Die App erzeugt in Sekunden einen neuen QR-Code, ohne Zusatzkosten. Alte Codes zeigen weiter den alten Stand. Tipp: Auf der eigenen Vereins-Website einen Knopf „Mitglied werden“ mit dem Link anlegen – dann tauscht man nur dort den Link.</p></details><details><summary>Geht SEPA-Lastschrift?</summary><p>Ja, mit IBAN-Prüfung. Fragt vorher bei eurer Bank nach, ob sie online erteilte Mandate annimmt.</p></details><details><summary>Kann ich vorher testen?</summary><p>Ja, mit einem Test-Link (14 Tage, mit Wasserzeichen).</p></details><details><summary>Was kostet Membership?</summary><p>Die App ist kostenlos. Für das Antragsformular eures Vereins zahlt ihr einmalig 39,99 € – nicht pro Mitglied. Wie viele Mitglieder sich darüber anmelden, ist egal, und ändern könnt ihr das Formular jederzeit ohne erneut zu bezahlen. Kein Abo. Für einen zweiten Verein oder eine weitere Abteilung wird es günstiger: 29,99 €, ab dem dritten Formular je 24,99 € (gilt pro Apple-Account).</p></details><details><summary>Was gilt als ein Antrag?</summary><p>Ein Antrag ist ein Formular für einen Verein. Nach dem Freischalten ist der Vereinsname fest; Beiträge, Texte, Farben und Felder könnt ihr jederzeit ändern. Freischaltungen werden in eurer iCloud gesichert und sind nach einer Neuinstallation wieder da.</p></details><details><summary>Ist der digitale Antrag rechtlich in Ordnung?</summary><p>Das prüft und entscheidet der Verein selbst – Perlage liefert die Software und erbringt keine Rechtsberatung. Unten auf dieser Seite gibt es Unterlagen zum Herunterladen, mit denen ihr Satzung, SEPA-Mandat und Datenschutz prüfen könnt.</p></details></div></section>
+<section id="support" style="padding-top:0"><div class="wrap"><div class="support"><div><h3>Support</h3><p>Fragen, Wünsche oder ein Fehler gefunden? Schreib uns – wir melden uns persönlich.</p><a class="mail" href="mailto:info@perlage-innovation.de?subject=Frage zu Membership">info@perlage-innovation.de</a></div><div><h3>Membership ausprobieren</h3><p>Digitale Mitgliedsanträge per QR-Code – ausfüllen und unterschreiben am Handy, ohne Server und ohne Abo.</p><div class="aktion"><a class="as-link" href="https://apps.apple.com/de/app/id6840981428"><img class="as-badge" src="/bilder/app-store-badge-de.svg" alt="Laden im App Store" width="135" height="40"></a></div></div></div></div></section>
 <section id="datenschutz" style="padding-top:0"><div class="wrap ds"><h2>Datenschutz</h2><ol><li>Membership arbeitet ohne Server und ohne Datenbank. Die Einstellungen des Vereins stehen im Link selbst.</li><li>Das neue Mitglied füllt den Antrag in seinem eigenen Browser aus; das PDF entsteht auf seinem Gerät.</li><li>Das Mitglied sendet den Antrag selbst per E-Mail an den Verein und behält eine Kopie.</li><li>Perlage erhält keine Mitgliedsdaten und ist kein Auftragsverarbeiter. Verantwortlich für die Daten im Antrag ist der Verein.</li><li>Beim Abruf der Antragsseite fallen nur die üblichen Server-Protokolle des Hostings an (GitHub Pages, siehe Datenschutzerklärung der Website).</li><li>Die App selbst erfasst keine Daten: kein Konto, keine Werbung, kein Tracking. Käufe laufen ausschließlich über Apple.</li><li>Welche Anträge freigeschaltet sind (nur interne Kennungen, keine Mitgliedsdaten), sichert die App im iCloud-Speicher des Nutzers bei Apple. Perlage hat darauf keinen Zugriff.</li></ol><p class="fein">Verantwortlich: Alexander Matthias Müller – Perlage Apps, Barnefeldstraße 12E, 31515 Wunstorf, Deutschland, E-Mail: <a href="mailto:info@perlage-innovation.de">info@perlage-innovation.de</a>. Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Widerspruch (Art. 15–21 DSGVO) und kannst dich bei einer Aufsichtsbehörde beschweren, z. B. bei Die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover. Stand: November 2026.</p></div></section>
 <section id="rechtliches" class="recht-teil"><div class="wrap">
 <p class="augenbraue">Rechtliches</p>

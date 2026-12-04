@@ -37,12 +37,23 @@ a{color:var(--ak-text)}
 .aktion{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}
 .aktion a{font-size:19px;font-weight:600;text-decoration:none;color:var(--ak)}.held:not(.dunkel) .aktion a{color:var(--ak-text)}
 .aktion a.zweit{color:var(--ht)!important;font-weight:500}
-.aktion a::after{content:" \203A"}.aktion a:hover{text-decoration:underline;text-underline-offset:4px}
+.aktion a::after{content:" \203A"}
+.as-link{display:inline-flex!important;align-items:center;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;line-height:0}
+.as-link::after{content:none!important;display:none!important}.as-link:hover{opacity:.85;text-decoration:none!important}
+.as-badge{height:44px;width:auto;display:block}.aktion a:hover{text-decoration:underline;text-underline-offset:4px}
 .aktion .bald{font-size:15px;font-weight:600;border:1px solid currentColor;padding:6px 12px;color:var(--ak)}
 .held:not(.dunkel) .aktion .bald{color:var(--ak-text)}
 .held .klein{margin:22px 0 0;font-size:14px;color:var(--hn)}
 .geraete{display:flex;justify-content:center;align-items:flex-end;gap:0;min-width:0}
 .geraet{border:7px solid #0E1012;background:#0E1012;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.flach{display:block;max-width:100%;height:auto;box-shadow:0 30px 70px -28px rgba(20,18,60,.45)}
+.geraete .flach{max-height:600px;width:auto;margin-bottom:-56px}
+.ablauf-teil{padding:120px 0 40px}.ablauf-teil h2{text-align:center}.ablauf-teil .unter{text-align:center;color:var(--neben);max-width:640px;margin:14px auto 48px;font-size:19px}
+.ablauf-teil .gross{width:100%;height:auto;border:1px solid var(--linie);box-shadow:0 40px 80px -40px rgba(20,18,60,.35)}
+.schritte{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;padding:0;margin:40px 0 0}
+.schritte li{counter-increment:s;font-size:15px;line-height:1.4;color:var(--text)}.schritte li::before{content:counter(s);display:block;font-weight:700;color:var(--ak);font-size:22px;margin-bottom:6px}
+.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--linie);border:1px solid var(--linie);margin-top:64px}.zwei > div{background:var(--weiss);padding:36px 34px}.zwei h3{margin:0 0 12px;font-size:21px}.zwei ul{margin:0;padding-left:1.1em}.zwei li{margin:6px 0}
+.tipp{margin-top:28px;padding:20px 24px;border-left:3px solid var(--ak);background:var(--weiss);font-size:16px}
 .geraet.hoch{border-radius:38px;width:min(270px,48%)}
 .geraet.hoch.tablet{border-radius:22px;width:min(330px,60%)}
 .geraet.quer{border-radius:30px;width:100%}
@@ -67,6 +78,16 @@ h2{margin:0 0 14px;font-size:clamp(32px,4.6vw,44px);line-height:1.1;font-weight:
 .zeile .augenbraue{color:var(--ak-text)}
 .zeile h3{margin:0 0 14px;font-size:clamp(28px,3.4vw,36px);line-height:1.15;font-weight:700;letter-spacing:-.02em}
 .zeile p{margin:0;font-size:18px;color:var(--neben)}
+#funktionen:has(.galerie) h2{text-align:center;font-size:clamp(34px,5vw,56px);letter-spacing:-.025em;margin-bottom:40px}
+.galerie{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(16px,calc((100vw - 1120px)/2));padding:4px max(16px,calc((100vw - 1120px)/2)) 28px;margin:0 calc(50% - 50vw);scrollbar-width:none}
+.galerie::-webkit-scrollbar{display:none}
+.hl{margin:0;flex:none;width:min(372px,82vw);height:600px;scroll-snap-align:start;border-radius:28px;background:var(--weiss);border:1px solid var(--linie);overflow:hidden;display:flex;flex-direction:column}
+.hl figcaption{padding:32px 30px 0;font-size:19px;line-height:1.4;color:var(--neben);font-weight:500}
+.hl figcaption strong{color:var(--text);font-weight:700}
+.hl-bild{margin-top:auto;height:360px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
+.hl-bild .geraet{width:auto!important;height:420px!important;max-width:none;margin:0!important;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
+.hl-bild .geraet.tablet,.hl-bild .geraet.quer{height:auto!important;width:88%!important}
+@media (max-width:620px){.hl{height:540px}.hl figcaption{font-size:17px;padding:26px 24px 0}.hl-bild{height:320px}.hl-bild .geraet{height:380px!important}}
 .karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--linie);border:1px solid var(--linie);margin-top:88px}
 .karten > div{background:var(--weiss);padding:30px 28px}
 .karten .nr{margin:0 0 10px;font-size:30px;font-weight:700;color:var(--ak-text)}
@@ -114,7 +135,7 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 @keyframes auftauchen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .held .text > *,.held .geraete{animation:auftauchen .9s cubic-bezier(.16,1,.3,1) both}.held .text > :nth-child(2){animation-delay:.08s}.held .text > :nth-child(3){animation-delay:.16s}.held .text > :nth-child(4){animation-delay:.24s}.held .geraete{animation-delay:.2s}
 @media (max-width:900px){.leiste nav a:not(.laden){display:none}.held .wrap{grid-template-columns:1fr;padding-top:48px;gap:8px}.held .text{padding-bottom:24px}.geraete{padding-bottom:0}
-.zeile{grid-template-columns:1fr;gap:32px}.zeile.rechts .bild{order:0}.zeile + .zeile{margin-top:80px}section{padding:80px 0}.support{grid-template-columns:1fr}.support > div{padding:32px 24px}}
+.schritte{grid-template-columns:repeat(2,minmax(0,1fr))}.zwei{grid-template-columns:1fr}.ablauf-teil{padding:80px 0 24px}.zeile{grid-template-columns:1fr;gap:32px}.zeile.rechts .bild{order:0}.zeile + .zeile{margin-top:80px}section{padding:80px 0}.support{grid-template-columns:1fr}.support > div{padding:32px 24px}}
 @media (max-width:520px){.leiste .name span{display:none}.geraete .geraet.hoch{width:58%}.geraete .geraet.hoch + .geraet.hoch{width:48%}.geschenk{align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.held .text > *,.held .geraete{animation:none}html{scroll-behavior:auto}}
 </style>
@@ -131,47 +152,14 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 <p class="augenbraue"><span data-l="de">25 Spieleklassiker · iPhone und iPad</span><span data-l="en">25 classic games · iPhone and iPad</span></p>
 <h1>Perlage Games</h1>
 <p class="lead"><span data-l="de">25 zeitlose Karten-, Brett- und Denkspiele in einer edlen App – ohne Konto und ohne fremde Werbung.</span><span data-l="en">25 timeless card, board and puzzle games in one elegant app – no account and no third-party ads.</span></p>
-<div class="aktion"><a href="https://apps.apple.com/de/app/id6835851725">Im App Store laden</a><a class="zweit" href="#funktionen"><span data-l="de">Was die App kann</span><span data-l="en">What the app does</span></a></div>
+<div class="aktion"><a class="as-link" href="https://apps.apple.com/de/app/id6835851725"><img class="as-badge" src="/bilder/app-store-badge-de.svg" alt="Laden im App Store" width="135" height="40"></a><a class="zweit" href="#funktionen"><span data-l="de">Was die App kann</span><span data-l="en">What the app does</span></a></div>
 
 </div>
 <div class="geraete"><img class="geraet quer " src="bild1.jpg" alt="Perlage Games" width="1200" height="750" loading="lazy"></div>
 </div></header>
 <section id="funktionen"><div class="wrap">
 <h2>Was Perlage Games kann.</h2>
-<div class="roh"><span id="spiele"></span><div class="grid">
-      <div class="card"><h3 data-l="de">Klassiker am Kartentisch</h3><h3 data-l="en">Classic card games</h3>Mau-Mau · <span data-l="de">Sieben raus · Schwimmen · Herzen</span><span data-l="en">Sevens · Thirty-One · Hearts</span> · Rommé · Canasta · Skat · Doppelkopf</div>
-      <div class="card"><h3 data-l="de">Patiencen</h3><h3 data-l="en">Solitaire</h3>Klondike · Spider · Four Cells · <span data-l="de">Pyramide</span><span data-l="en">Pyramid</span> · Golf</div>
-      <div class="card"><h3 data-l="de">Brettspiele</h3><h3 data-l="en">Board games</h3>Four in a Row · Reversi · <span data-l="de">Dame · Mühle · Schach</span><span data-l="en">Checkers · Mill · Chess</span></div>
-      <div class="card"><h3 data-l="de">Denkspiele</h3><h3 data-l="en">Puzzle games</h3>Sudoku · Mines · Merge · Snake · Mahjong · <span data-l="de">Nonogramm · Flipper</span><span data-l="en">Nonogram · Pinball</span></div>
-    </div>
-    <div class="card" data-l="de">
-      <h3>Jeden Tag etwas Neues</h3>
-      <ul>
-        <li>Herausforderung des Tages – weltweit dasselbe Spiel, mit Rangliste in Game Center</li>
-        <li>Perlen-Level, Erfolge und Statistiken für alle Spiele</li>
-        <li>Serien mit Joker-Tag und Wochen-Events mit exklusiven Kartendesigns</li>
-      </ul>
-      <h3>Zusammen spielen</h3>
-      <ul>
-        <li>Brettspiele zu zweit an einem Gerät, gegen den Computer, in der Nähe (ohne Internet), online über Game Center oder per SharePlay</li>
-        <li>Kartenspiele wie Rommé, Skat und Doppelkopf gegen unsere Computer-Gegner Carl, Frieda und Rudi – bei Canasta und den Brettspielen gegen Perla</li>
-      </ul>
-      <p class="muted">In 13 Sprachen. Spielregeln zu jedem Spiel kostenlos. Optional als Einmalkauf: „Perlage Games Pro“ mit Lernmodus, der dich Zug für Zug begleitet, oder „Werbefrei“. Bis 31. Dezember 2026 ist beides gratis – unser Weihnachtsgeschenk.</p>
-    </div>
-    <div class="card" data-l="en">
-      <h3>Something new every day</h3>
-      <ul>
-        <li>Challenge of the day – the same game worldwide, with a Game Center leaderboard</li>
-        <li>Pearl Levels, achievements and statistics for every game</li>
-        <li>Streaks with a joker day and weekly events with exclusive card designs</li>
-      </ul>
-      <h3>Play together</h3>
-      <ul>
-        <li>Board games for two on one device, against the computer, nearby (no internet), online via Game Center or with SharePlay</li>
-        <li>Card games like Rummy, Skat and Doppelkopf against our computer opponents Carl, Frieda and Rudi – and Perla in Canasta and the board games</li>
-      </ul>
-      <p class="muted">In 13 languages. Rules for every game, free. Optional one-time purchases: “Perlage Games Pro” with a learning mode that guides you move by move, or “Ad-free”. Both are free until 31 December 2026 – our Christmas gift.</p>
-    </div></div>
+<div class="roh"><span id="spiele"></span><div class="gm"><div class="gm-held"><img src="uebersicht.jpg" alt="Perlage Games auf iPhone und iPad" loading="lazy"></div><div class="gm-raster"><div class="gm-k"><p class="gm-zahl">8</p><h3><span data-l="de">Klassiker am Kartentisch</span><span data-l="en">Classic card games</span></h3><div class="gm-chips"><span>Mau-Mau</span><span><span data-l="de">Sieben raus</span><span data-l="en">Sevens</span></span><span><span data-l="de">Schwimmen</span><span data-l="en">Thirty-One</span></span><span><span data-l="de">Herzen</span><span data-l="en">Hearts</span></span><span><span data-l="de">Rommé</span><span data-l="en">Rummy</span></span><span>Canasta</span><span>Skat</span><span>Doppelkopf</span></div></div><div class="gm-k"><p class="gm-zahl">5</p><h3><span data-l="de">Patiencen</span><span data-l="en">Solitaire</span></h3><div class="gm-chips"><span>Klondike</span><span>Spider</span><span>Four Cells</span><span><span data-l="de">Pyramide</span><span data-l="en">Pyramid</span></span><span>Golf</span></div></div><div class="gm-k"><p class="gm-zahl">5</p><h3><span data-l="de">Brettspiele</span><span data-l="en">Board games</span></h3><div class="gm-chips"><span>Four in a Row</span><span>Reversi</span><span><span data-l="de">Dame</span><span data-l="en">Checkers</span></span><span><span data-l="de">Mühle</span><span data-l="en">Mill</span></span><span><span data-l="de">Schach</span><span data-l="en">Chess</span></span></div></div><div class="gm-k"><p class="gm-zahl">7</p><h3><span data-l="de">Denkspiele</span><span data-l="en">Puzzle games</span></h3><div class="gm-chips"><span>Sudoku</span><span>Mines</span><span>Merge</span><span>Snake</span><span>Mahjong</span><span><span data-l="de">Nonogramm</span><span data-l="en">Nonogram</span></span><span><span data-l="de">Flipper</span><span data-l="en">Pinball</span></span></div></div></div><div class="gm-zwei"><div class="gm-b"><h3><span data-l="de">Jeden Tag etwas Neues.</span><span data-l="en">Something new every day.</span></h3><p><span data-l="de">Die Herausforderung des Tages ist weltweit dasselbe Spiel – mit Rangliste in Game Center. Dazu Perlen-Level, Erfolge, Statistiken, Serien mit Joker-Tag und Wochen-Events mit exklusiven Kartendesigns.</span><span data-l="en">The challenge of the day is the same game worldwide – with a Game Center leaderboard. Plus Pearl Levels, achievements, statistics, streaks with a joker day and weekly events with exclusive card designs.</span></p></div><div class="gm-b"><h3><span data-l="de">Zusammen spielen.</span><span data-l="en">Play together.</span></h3><p><span data-l="de">Brettspiele zu zweit an einem Gerät, gegen den Computer, in der Nähe ohne Internet, online über Game Center oder per SharePlay. Rommé, Skat und Doppelkopf gegen Carl, Frieda und Rudi – bei Canasta und den Brettspielen gegen Perla.</span><span data-l="en">Board games for two on one device, against the computer, nearby without internet, online via Game Center or with SharePlay. Rummy, Skat and Doppelkopf against Carl, Frieda and Rudi – and Perla in Canasta and the board games.</span></p></div></div><p class="gm-fein"><span data-l="de">In 13 Sprachen. Spielregeln zu jedem Spiel kostenlos. Optional als Einmalkauf: „Perlage Games Pro“ mit Lernmodus, der dich Zug für Zug begleitet, oder „Werbefrei“.</span><span data-l="en">In 13 languages. Rules for every game, free. Optional one-time purchases: “Perlage Games Pro” with a learning mode that guides you move by move, or “Ad-free”.</span></p></div><style>#funktionen:has(.gm){background:linear-gradient(180deg,#0E4D39 0%,#123B2C 100%);color:#F3EEE2;padding-bottom:110px}#funktionen:has(.gm) h2{color:#fff;text-align:center;font-size:clamp(34px,5vw,56px);letter-spacing:-.025em}.gm-held{margin:36px auto 56px;max-width:980px}.gm-held img{width:100%;height:auto;border-radius:26px;box-shadow:0 40px 90px -40px rgba(0,0,0,.7)}.gm-raster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.gm-k{background:rgba(255,255,255,.06);border:1px solid rgba(212,180,131,.28);border-radius:24px;padding:26px 22px}#funktionen .gm-zahl{margin:0;font-size:46px;font-weight:700;line-height:1;color:#D4B483;letter-spacing:-.03em}.gm-k h3{margin:10px 0 16px;font-size:19px;color:#fff}.gm-chips{display:flex;flex-wrap:wrap;gap:7px}.gm-chips>span{font-size:13.5px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.09);color:#E9E2D0}.gm-zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}.gm-b{background:rgba(255,255,255,.06);border:1px solid rgba(212,180,131,.28);border-radius:24px;padding:30px 28px}.gm-b h3{margin:0 0 10px;font-size:24px;color:#fff;letter-spacing:-.01em}.gm-b p{margin:0;font-size:16.5px;line-height:1.55;color:#CFE3D8}.gm-fein{margin:30px auto 0;max-width:760px;text-align:center;font-size:15px;color:#BFD6C8}@media (max-width:980px){.gm-raster{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:620px){.gm-raster,.gm-zwei{grid-template-columns:minmax(0,1fr)}}</style></div>
 </div></section>
 <section id="support" style="padding-top:0"><div class="wrap"><h2>Support</h2><div class="roh"><div class="card" data-l="de">
       <p>Fragen, Ideen oder ein Fehler gefunden? Schreib uns an <a href="mailto:info@perlage-innovation.de?subject=Feedback%20zu%20Perlage%20Games">info@perlage-innovation.de</a>.</p>
