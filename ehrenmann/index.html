@@ -188,11 +188,10 @@ var els=[].slice.call(document.querySelectorAll(sel));
 els.forEach(function(e){var p=e.parentElement;e._i=Math.min(p?[].indexOf.call(p.children,e):0,4);e.classList.add('schwebt');
 e.addEventListener('transitionend',function(ev){if(ev.propertyName==='opacity')e.style.transitionDelay=''})});
 var io=new IntersectionObserver(function(es){es.forEach(function(x){var e=x.target;
-if(x.isIntersecting){e.style.transitionDelay=e._i*60+'ms';e.classList.add('da')}
-else{e.style.transitionDelay='';e.classList.remove('da')}})},{rootMargin:'8% 0px 0px 0px',threshold:0});
+if(x.isIntersecting){e.style.transitionDelay=e._i*60+'ms';e.classList.add('da');io.unobserve(e)}})},{rootMargin:'0px 0px -8% 0px',threshold:0});
 els.forEach(function(e){io.observe(e)});
 var bu=document.querySelector('.buehne'),zg=document.querySelector('.zeichen-gross svg'),t=false;
-function gleiten(){t=false;var y=window.scrollY||0;if(bu&&y<900){bu.style.transform='translateY('+(y*.22).toFixed(1)+'px)';bu.style.opacity=Math.max(0,1-y/520).toFixed(3)}
+function gleiten(){t=false;var y=window.scrollY||0;
 if(zg){var r=zg.getBoundingClientRect(),m=(r.top+r.height/2-innerHeight/2)/innerHeight;zg.style.transform='translateY('+(m*-46).toFixed(1)+'px)'}}
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(gleiten)}},{passive:true});gleiten()})();</script>
 <script>(function(){var d=new Date();if(d>new Date(2027,0,1)){document.querySelectorAll('[data-geschenk]').forEach(function(x){x.remove()})}})();</script></body></html>
