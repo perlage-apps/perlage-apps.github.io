@@ -361,7 +361,25 @@ main .titel h2{font-size:clamp(38px,5.6vw,68px)!important;letter-spacing:-.035em
 main .titel>p,main .titel div+p{margin:16px auto 0!important;max-width:36rem;font-size:20px}
 main .titel .label{margin-bottom:10px}
 @media(max-width:700px){main>section#fuer-wen,main>section#leistungen,main>section#ablauf,main>section#preise,main>section#anfrage{margin:0 0 10px!important;padding-block:80px!important}}
-</style><link rel="canonical" href="https://perlage-innovation.de/internetseiten/">
+main .preise.drei{display:flex!important;flex-direction:column;gap:28px!important;max-width:980px;margin:0 auto!important}
+main .preise.drei .preis{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:clamp(28px,5vw,72px);padding:clamp(36px,5vw,64px)!important;border-radius:32px!important;transform:scale(var(--fs,.9));transform-origin:50% 50%;transition:transform .15s linear,box-shadow .4s;will-change:transform}
+main .preise.drei .preis>*{grid-column:1}
+main .preise.drei .preis .haken{grid-column:2;grid-row:1 / span 5;align-self:center;margin:0!important;font-size:18px}
+main .preise.drei .preis .haken li{padding-block:7px}
+main .preise.drei .preis h3{font-size:clamp(26px,3vw,36px)!important;letter-spacing:-.025em;margin-bottom:6px}
+main .preise.drei .preis .betrag{font-size:clamp(64px,9vw,112px)!important;line-height:1!important;letter-spacing:-.05em;margin:18px 0 16px!important;font-weight:800}
+main .preise.drei .preis .betrag span{font-size:.3em!important;letter-spacing:0}
+main .preise.drei .preis .preis-satz{font-size:19px;line-height:1.5}
+main .preise.drei .preis .paket-link{align-self:end;justify-self:start;margin-top:22px;padding:13px 26px;border-radius:999px!important;background:#D4B483;color:#0F1A31!important;font-weight:700;text-decoration:none}
+main .preise.drei .preis.edel{box-shadow:0 0 0 2px #D4B483,0 60px 120px -50px rgba(212,180,131,.45)}
+main .preise.drei .preis.im-fokus{box-shadow:0 40px 100px -40px rgba(0,0,0,.7)}
+main .preise.drei .preis.edel.im-fokus{box-shadow:0 0 0 2px #D4B483,0 60px 140px -40px rgba(212,180,131,.55)}
+@media(max-width:760px){main .preise.drei .preis{grid-template-columns:1fr;display:flex!important;flex-direction:column}main .preise.drei .preis .haken{margin:18px 0 0!important}}
+@media(prefers-reduced-motion:reduce){main .preise.drei .preis{transform:none}}
+</style>
+<script>addEventListener("DOMContentLoaded",()=>{const K=[...document.querySelectorAll(".preise.drei .preis")];if(!K.length||matchMedia("(prefers-reduced-motion: reduce)").matches)return;let w=false;
+function los(){w=false;const H=innerHeight;K.forEach(k=>{const r=k.getBoundingClientRect();const mitte=r.top+r.height/2;let p=1-Math.min(1,Math.abs(mitte-H*.5)/(H*.75));if(r.top<H*.2)p=Math.max(p,k._max||0);k._max=Math.max(k._max||0,p);const s=.9+.1*Math.pow(p,.8);k.style.setProperty("--fs",s.toFixed(4));k.classList.toggle("im-fokus",p>.75)})}
+addEventListener("scroll",()=>{if(!w){w=true;requestAnimationFrame(los)}},{passive:true});addEventListener("resize",los);los()});</script><link rel="canonical" href="https://perlage-innovation.de/internetseiten/">
 </head>
 <body>
 <header class="kopf">
