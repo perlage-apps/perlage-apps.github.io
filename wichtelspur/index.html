@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wichtelspur – eine App von Perlage</title>
+<title>Wichtelspur – App für Eltern und Großeltern von Kindern ab ca.</title>
 <meta name="description" content="Filmt, wie euer Weihnachtswichtel nachts durchs Wohnzimmer läuft, und zeigt es am Morgen den Kindern.">
 <link rel="icon" href="../logo/favicon.svg">
 <style>
@@ -157,8 +157,33 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 </div>
 <div class="geraete"></div>
 </div></header>
-<section id="funktionen"><div class="wrap">
-<h2>Was Wichtelspur kann.</h2>
+<section id="funktionen" class="ab-sek"><div class="wrap">
+<h2 class="ab-gross">Was Wichtelspur<br><span>alles kann.</span></h2>
+<style>
+#funktionen.ab-sek{overflow:hidden}
+#funktionen .ab-gross{font-size:clamp(46px,8vw,96px)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:800;text-align:left!important;margin:0 0 30px!important;max-width:none!important;text-wrap:balance}
+#funktionen .ab-gross span{color:var(--ak-text)}
+.ab-zeile{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,7vw,110px);align-items:center;padding:64px 0}
+.ab-zeile.um{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.ab-zeile.um .ab-geraet{order:2}
+.ab-geraet{display:flex;justify-content:center;transform:translateY(90px) scale(.93);opacity:0;transition:transform 1.3s cubic-bezier(.2,.8,.2,1),opacity 1s ease}
+.ab-geraet img{max-width:100%;height:auto}
+.ab-geraet img.flach{width:min(480px,100%);border-radius:28px;box-shadow:0 50px 80px -40px rgba(0,0,0,.35)}
+.ab-geraet img.geraet{margin:0!important;border-width:10px}
+.ab-geraet img.geraet.hoch{width:min(360px,74vw);border-radius:54px}
+.ab-geraet img.geraet.hoch.tablet{width:min(460px,100%);border-radius:30px}
+.ab-geraet img.geraet.quer{width:100%;max-width:680px;border-radius:40px}
+.ab-zeile:has(img.quer){grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr)}
+.ab-zeile.um:has(img.quer){grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr)}
+.ab-text{max-width:340px;transform:translateY(40px);opacity:0;transition:transform 1.1s .15s cubic-bezier(.2,.8,.2,1),opacity 1s .15s ease}
+.ab-nr{margin:0 0 14px!important;font-size:15px!important;font-weight:800;letter-spacing:.08em;color:var(--ak-text)}
+.ab-text h3{margin:0 0 14px;font-size:clamp(27px,3vw,36px);line-height:1.1;letter-spacing:-.028em;font-weight:800}
+.ab-text p:last-child{margin:0;font-size:clamp(18px,1.9vw,21px);line-height:1.5;font-weight:600;color:#86868B;letter-spacing:-.01em}
+.ab-zeile.da .ab-geraet{transform:none;opacity:1}.ab-zeile.da .ab-text{transform:none;opacity:1}
+@media(max-width:760px){.ab-zeile,.ab-zeile.um,.ab-zeile:has(img.quer),.ab-zeile.um:has(img.quer){grid-template-columns:1fr;gap:30px;padding:40px 0}.ab-zeile.um .ab-geraet{order:0}.ab-text{max-width:none}}
+@media(prefers-reduced-motion:reduce){.ab-geraet,.ab-text{transition:none;transform:none;opacity:1}}
+</style>
+<script>addEventListener("DOMContentLoaded",()=>{const z=document.querySelectorAll(".ab-zeile");if(!("IntersectionObserver" in window)){z.forEach(e=>e.classList.add("da"));return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("da");o.unobserve(e.target)}}),{threshold:.15});z.forEach(e=>o.observe(e))});</script>
 <div class="karten"><div><p class="nr">1</p><p>Einen von 12 Wichteln auswählen und mit Mützenfarbe und Laterne gestalten.</p></div><div><p class="nr">2</p><p>Den Weg des Wichtels mit ein paar Punkten auf dem Boden festlegen, zum Beispiel von der Wichteltür zum Adventskalender.</p></div><div><p class="nr">3</p><p>Ein kurzes, flüssiges Video aufnehmen, in dem der Wichtel den Weg abläuft.</p></div><div><p class="nr">4</p><p>Mit dem Nachtlook wird aus einer Aufnahme im Hellen eine gemütliche Nachtszene.</p></div><div><p class="nr">5</p><p>Das Video landet direkt in „Fotos“ und lässt sich teilen.</p></div></div>
 </div></section>
 <section class="band dunkel"><div class="wrap"><p class="augenbraue">Für wen</p><h2>Eltern und Großeltern von Kindern ab ca. 3 Jahren</h2><p>iPhone und iPad mit A12-Chip oder neuer (ab iOS 17) · Deutsch, Englisch</p><p class="fein">Keine Werbung · kein Tracking · deine Daten bleiben bei dir</p></div></section>
@@ -176,11 +201,10 @@ var els=[].slice.call(document.querySelectorAll(sel));
 els.forEach(function(e){var p=e.parentElement;e._i=Math.min(p?[].indexOf.call(p.children,e):0,4);e.classList.add('schwebt');
 e.addEventListener('transitionend',function(ev){if(ev.propertyName==='opacity')e.style.transitionDelay=''})});
 var io=new IntersectionObserver(function(es){es.forEach(function(x){var e=x.target;
-if(x.isIntersecting){e.style.transitionDelay=e._i*60+'ms';e.classList.add('da')}
-else{e.style.transitionDelay='';e.classList.remove('da')}})},{rootMargin:'8% 0px 0px 0px',threshold:0});
+if(x.isIntersecting){e.style.transitionDelay=e._i*60+'ms';e.classList.add('da');io.unobserve(e)}})},{rootMargin:'0px 0px -8% 0px',threshold:0});
 els.forEach(function(e){io.observe(e)});
 var bu=document.querySelector('.buehne'),zg=document.querySelector('.zeichen-gross svg'),t=false;
-function gleiten(){t=false;var y=window.scrollY||0;if(bu&&y<900){bu.style.transform='translateY('+(y*.22).toFixed(1)+'px)';bu.style.opacity=Math.max(0,1-y/520).toFixed(3)}
+function gleiten(){t=false;var y=window.scrollY||0;
 if(zg){var r=zg.getBoundingClientRect(),m=(r.top+r.height/2-innerHeight/2)/innerHeight;zg.style.transform='translateY('+(m*-46).toFixed(1)+'px)'}}
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(gleiten)}},{passive:true});gleiten()})();</script>
 <script>(function(){var d=new Date();if(d>new Date(2027,0,1)){document.querySelectorAll('[data-geschenk]').forEach(function(x){x.remove()})}})();</script></body></html>

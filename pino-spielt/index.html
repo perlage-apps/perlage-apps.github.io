@@ -167,11 +167,36 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 </div>
 <div class="geraete"><img class="geraet quer " src="bild1.jpg" alt="Die Spielinsel" width="900" height="414" loading="lazy"></div>
 </div></header>
-<section id="funktionen"><div class="wrap">
-<h2>Was Pino spielt kann.</h2>
-<div class="zeile"><div class="bild"><img class="geraet quer " src="bild1.jpg" alt="Die Spielinsel" width="900" height="414" loading="lazy"></div><div><p class="augenbraue">Die Spielinsel</p><h3>10 Mini-Spiele</h3><p>rodeln, fischen, Memory, werfen, hüpfen, tauchen, bauen, trommeln, puzzeln, suchen</p></div></div>
-<div class="zeile rechts"><div class="bild"><img class="geraet quer " src="bild2.jpg" alt="Pino wirft" width="900" height="414" loading="lazy"></div><div><p class="augenbraue">Pino wirft</p><h3>Zwei Modi</h3><p>„Gemütlich“ ohne Verlieren (ab 4) und „Ehrgeiz“ mit Herzen, Zeit und Rekorden</p></div></div>
-<div class="zeile"><div class="bild"><img class="geraet quer " src="bild3.jpg" alt="Pino taucht" width="900" height="414" loading="lazy"></div><div><p class="augenbraue">Pino taucht</p><h3>Pino taucht</h3><p>15 Stufen pro Spiel, Sterne, Bestenliste für die Familie und ein Stickerbuch</p></div></div>
+<section id="funktionen" class="ab-sek"><div class="wrap">
+<h2 class="ab-gross">Was Pino spielt<br><span>alles kann.</span></h2>
+<style>
+#funktionen.ab-sek{overflow:hidden}
+#funktionen .ab-gross{font-size:clamp(46px,8vw,96px)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:800;text-align:left!important;margin:0 0 30px!important;max-width:none!important;text-wrap:balance}
+#funktionen .ab-gross span{color:var(--ak-text)}
+.ab-zeile{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,7vw,110px);align-items:center;padding:64px 0}
+.ab-zeile.um{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.ab-zeile.um .ab-geraet{order:2}
+.ab-geraet{display:flex;justify-content:center;transform:translateY(90px) scale(.93);opacity:0;transition:transform 1.3s cubic-bezier(.2,.8,.2,1),opacity 1s ease}
+.ab-geraet img{max-width:100%;height:auto}
+.ab-geraet img.flach{width:min(480px,100%);border-radius:28px;box-shadow:0 50px 80px -40px rgba(0,0,0,.35)}
+.ab-geraet img.geraet{margin:0!important;border-width:10px}
+.ab-geraet img.geraet.hoch{width:min(360px,74vw);border-radius:54px}
+.ab-geraet img.geraet.hoch.tablet{width:min(460px,100%);border-radius:30px}
+.ab-geraet img.geraet.quer{width:100%;max-width:680px;border-radius:40px}
+.ab-zeile:has(img.quer){grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr)}
+.ab-zeile.um:has(img.quer){grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr)}
+.ab-text{max-width:340px;transform:translateY(40px);opacity:0;transition:transform 1.1s .15s cubic-bezier(.2,.8,.2,1),opacity 1s .15s ease}
+.ab-nr{margin:0 0 14px!important;font-size:15px!important;font-weight:800;letter-spacing:.08em;color:var(--ak-text)}
+.ab-text h3{margin:0 0 14px;font-size:clamp(27px,3vw,36px);line-height:1.1;letter-spacing:-.028em;font-weight:800}
+.ab-text p:last-child{margin:0;font-size:clamp(18px,1.9vw,21px);line-height:1.5;font-weight:600;color:#86868B;letter-spacing:-.01em}
+.ab-zeile.da .ab-geraet{transform:none;opacity:1}.ab-zeile.da .ab-text{transform:none;opacity:1}
+@media(max-width:760px){.ab-zeile,.ab-zeile.um,.ab-zeile:has(img.quer),.ab-zeile.um:has(img.quer){grid-template-columns:1fr;gap:30px;padding:40px 0}.ab-zeile.um .ab-geraet{order:0}.ab-text{max-width:none}}
+@media(prefers-reduced-motion:reduce){.ab-geraet,.ab-text{transition:none;transform:none;opacity:1}}
+</style>
+<script>addEventListener("DOMContentLoaded",()=>{const z=document.querySelectorAll(".ab-zeile");if(!("IntersectionObserver" in window)){z.forEach(e=>e.classList.add("da"));return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("da");o.unobserve(e.target)}}),{threshold:.15});z.forEach(e=>o.observe(e))});</script>
+<div class="ab-zeile"><div class="ab-geraet"><img class="geraet quer " src="bild1.jpg" alt="Die Spielinsel" width="900" height="414" loading="lazy"></div><div class="ab-text"><p class="ab-nr">01</p><h3>10 Mini-Spiele</h3><p>rodeln, fischen, Memory, werfen, hüpfen, tauchen, bauen, trommeln, puzzeln, suchen</p></div></div>
+<div class="ab-zeile um"><div class="ab-geraet"><img class="geraet quer " src="bild2.jpg" alt="Pino wirft" width="900" height="414" loading="lazy"></div><div class="ab-text"><p class="ab-nr">02</p><h3>Zwei Modi</h3><p>„Gemütlich“ ohne Verlieren (ab 4) und „Ehrgeiz“ mit Herzen, Zeit und Rekorden</p></div></div>
+<div class="ab-zeile"><div class="ab-geraet"><img class="geraet quer " src="bild3.jpg" alt="Pino taucht" width="900" height="414" loading="lazy"></div><div class="ab-text"><p class="ab-nr">03</p><h3>Pino taucht</h3><p>15 Stufen pro Spiel, Sterne, Bestenliste für die Familie und ein Stickerbuch</p></div></div>
 <div class="karten"><div><p class="nr">4</p><p>Mehrere Kinderprofile auf einem Gerät, Linkshänder- und Neigen-Steuerung</p></div><div><p class="nr">5</p><p>Funktioniert komplett offline</p></div></div>
 </div></section>
 <section class="band"><div class="wrap"><p class="augenbraue">Für wen</p><h2>Kinder von 4 bis 8 Jahren</h2><p>iPhone und iPad im Querformat (ab iOS 16) · 12 Sprachen · komplett offline</p><p class="fein">Keine Werbung · kein Tracking · deine Daten bleiben bei dir</p></div></section>
