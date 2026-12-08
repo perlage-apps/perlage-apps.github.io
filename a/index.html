@@ -148,7 +148,48 @@ details.note[open] summary{margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .fatal{max-width:520px;margin:60px auto;padding:0 22px;text-align:center}
 .fatal h2{margin-bottom:10px}
-</style>
+
+/* ===== Neuer Look 2026-12 (Membership): weiß, eckig, Vereinsfarbe als Akzent, wellige Linie ===== */
+body.tpl-n{--bg:#FFFFFF;--line:#E3E8ED;--mute:#5E7480;--ink:#14212B;background:#FFFFFF}
+.tpl-n header.club{background:#FFFFFF;color:var(--p);padding:calc(26px + env(safe-area-inset-top)) 22px 20px;border:0;border-bottom:1px solid var(--line);align-items:flex-start;gap:14px}
+.tpl-n .emblem{width:44px;height:44px;border:0;background:var(--p)}
+.tpl-n .emblem svg{fill:#FFFFFF;width:24px;height:24px}
+.tpl-n .emblem.logo{background:transparent;width:52px;height:52px}
+.tpl-n .club h1{font-size:15px;font-weight:800;color:var(--p);letter-spacing:0;line-height:1.25}
+.tpl-n .club .sub{font-size:27px;font-weight:800;letter-spacing:-.02em;text-transform:none;color:var(--ink);margin-top:8px;line-height:1.1}
+.tpl-n .club .sub::after{content:"";display:block;width:120px;height:12px;margin-top:7px;background:var(--a);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cpath d='M3 9 C22 1 42 16 62 8 C82 0 100 14 117 6' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cpath d='M3 9 C22 1 42 16 62 8 C82 0 100 14 117 6' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center/contain}
+.tpl-n.hell .club .sub::after{background:var(--p)}
+.tpl-n .progress{background:#FFFFFF;border-bottom:0;padding-top:16px}
+.tpl-n .progress .bar,.tpl-n .progress .bar i{height:4px}
+.tpl-n .progress .bar{background:var(--line)}
+.tpl-n .progress .lbl{font-weight:600}
+.tpl-n h2{font-size:25px;font-weight:800;letter-spacing:-.02em}
+.tpl-n .f label,.tpl-n .k{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--mute);margin-bottom:6px}
+.tpl-n .f input{border:1.5px solid var(--line);padding:12px;background:#FFFFFF}
+.tpl-n .f input:focus{border:1.5px solid var(--p)}
+.tpl-n .f.bad input{border-color:var(--err)}
+.tpl-n .opt-list{border-top:0;display:grid;gap:8px}
+.tpl-n .choice{border:1.5px solid var(--line);padding:14px}
+.tpl-n .choice:has(input:checked){border-color:var(--p)}
+.tpl-n .note{background:#F4F7F9;border-left:4px solid var(--a)}
+.tpl-n.hell .note{border-left-color:var(--p)}
+.tpl-n .btn{border-radius:0;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:15px}
+.tpl-n .btn.sec{border-width:1.5px}
+.tpl-n .actions{background:rgba(255,255,255,.94);border-top:1px solid var(--line)}
+.tpl-n .actions .back{border:1.5px solid var(--line)}
+.tpl-n .sig{border:1.5px solid var(--line)}
+.tpl-n .pdfcard{border:1.5px solid var(--line)}
+.tpl-n .foot .brand b{color:var(--p)}
+.tpl-n .foot .brand b.mb{color:#002941}.tpl-n .foot .brand .msig{width:16px;height:12px;vertical-align:-1px;margin-right:4px}
+body.tpl-n{--bg:var(--g,#FFFFFF);background:var(--g,#FFFFFF)}
+.tpl-n header.club,.tpl-n .progress{background:var(--g,#FFFFFF)}
+.tpl-n .actions{background:color-mix(in srgb,var(--g,#FFFFFF) 94%,transparent)}
+.tpl-n .note{background:rgba(255,255,255,.65)}
+.tpl-n header.club{border-bottom:0}
+.tpl-n .progress .bar{height:10px;background:var(--line);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 10'%3E%3Cpath d='M0 5 C9.8 -1.5 18.2 11.5 28 5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center/28px 10px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 10'%3E%3Cpath d='M0 5 C9.8 -1.5 18.2 11.5 28 5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center/28px 10px}
+.tpl-n .progress .bar i{height:10px}
+.tpl-n .actions{border-top:0}
+/* wellen2 */.tpl-n .check,.tpl-n .sum div{border-bottom:0;position:relative}.tpl-n .sum{border-top:0}.tpl-n .check::before,.tpl-n .sum div::before,.tpl-n .demo::before{content:'';position:absolute;left:0;right:0;bottom:-4px;height:8px;background:var(--line);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8'%3E%3Cpath d='M0 4 C9.8 -1 18.2 9 28 4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left center/28px 8px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8'%3E%3Cpath d='M0 4 C9.8 -1 18.2 9 28 4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left center/28px 8px}.tpl-n .demo{border-top:0;position:relative}.tpl-n .demo::before{top:-4px;bottom:auto}.tpl-n .sig .base{border-bottom:0;height:8px;bottom:40px;background:#C9C5BC;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8'%3E%3Cpath d='M0 4 C9.8 -1 18.2 9 28 4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left center/28px 8px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8'%3E%3Cpath d='M0 4 C9.8 -1 18.2 9 28 4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left center/28px 8px}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -308,7 +349,13 @@ const PDF = (()=>{
     newPage(){ this.ops=[]; this.pages.push(this.ops); this.y=this.H-this.M; if(this.o.watermark) this.watermark(); if(this.pages.length>1 && this.o.runningHead) this.runningHead(); }
     ensure(h){ if(this.y-h<this.bottom){ this.newPage(); return true;} return false; }
     text(x,y,s,size,bold,color="#111827"){ this.ops.push(`BT /${bold?"F2":"F1"} ${f(size)} Tf ${rgb(color)} rg ${f(x)} ${f(y)} Td (${lit(s)}) Tj ET`); }
-    line(x1,y1,x2,y2,w=.5,color="#D9D6CF"){ this.ops.push(`${rgb(color)} RG ${f(w)} w ${f(x1)} ${f(y1)} m ${f(x2)} ${f(y2)} l S`); }
+    line(x1,y1,x2,y2,w=.5,color="#D9D6CF"){
+      // Membership: waagerechte Linien als sanfte Welle statt gerade
+      if(y1===y2 && Math.abs(x2-x1)>30){ const L=18, n=Math.max(1,Math.round(Math.abs(x2-x1)/L)), st=(x2-x1)/n, h=w>=.7?1.7:.9;
+        let o=`${rgb(color)} RG ${f(w)} w 1 J ${f(x1)} ${f(y1)} m`;
+        for(let i=0;i<n;i++){ const a=x1+i*st; o+=` ${f(a+st*.35)} ${f(y1+h*1.3)} ${f(a+st*.65)} ${f(y1-h*1.3)} ${f(a+st)} ${f(y1)} c`; }
+        this.ops.push(o+" S 0 J"); return; }
+      this.ops.push(`${rgb(color)} RG ${f(w)} w ${f(x1)} ${f(y1)} m ${f(x2)} ${f(y2)} l S`); }
     rect(x,y,w,h,color){ this.ops.push(`${rgb(color)} rg ${f(x)} ${f(y)} ${f(w)} ${f(h)} re f`); }
     box(x,y,s,checked,color){ this.ops.push(`${rgb("#6B7280")} RG .8 w ${f(x)} ${f(y)} ${f(s)} ${f(s)} re S`); if(checked){ this.ops.push(`${rgb(color)} RG 1.4 w ${f(x+2)} ${f(y+s*.5)} m ${f(x+s*.42)} ${f(y+2.2)} l ${f(x+s-1.8)} ${f(y+s-1.8)} l S`);} }
     image(img,x,y,w,h){ if(!this.images.includes(img)) this.images.push(img); this.ops.push(`q ${f(w)} 0 0 ${f(h)} ${f(x)} ${f(y)} cm /Im${this.images.indexOf(img)+1} Do Q`); }
@@ -321,7 +368,7 @@ const PDF = (()=>{
       const put = x => { const b = typeof x==="string" ? enc.encode(x) : x; chunks.push(b); len+=b.length; };
       const objs=[]; const add = body => { objs.push(body); return objs.length; };
       const total=this.pages.length;
-      this.pages.forEach((ops,i)=>{ const pn=`Seite ${i+1} von ${total}`; let ft=this.o.footer; const maxF=this.W-2*this.M-width(pn,7.5)-16;
+      this.pages.forEach((ops,i)=>{ const pn=`Seite ${i+1} von ${total}`; if(this.o.farben){ const [p,a,g]=this.o.farben, bw=this.W-2*this.M, y=this.H-22; ops.push(`${rgb(p)} rg ${f(this.M)} ${f(y)} ${f(bw*.62)} 4 re f`, `${rgb(a)} rg ${f(this.M+bw*.62)} ${f(y)} ${f(bw*.24)} 4 re f`, `${rgb(g)} rg ${f(this.M+bw*.86)} ${f(y)} ${f(bw*.14)} 4 re f`, `${rgb("#D9E1E7")} RG .4 w ${f(this.M+bw*.86)} ${f(y)} ${f(bw*.14)} 4 re S`); } let ft=this.o.footer; const maxF=this.W-2*this.M-width(pn,7.5)-16;
         while(width(ft,7.5)>maxF && ft.length>10) ft=ft.slice(0,-2).trimEnd()+"…"; if(ft.endsWith("……")) ft=ft.slice(0,-1);
         ops.push(`BT /F1 7.5 Tf ${rgb("#9CA3AF")} rg ${this.M} 34 Td (${lit(ft)}) Tj ET`); ops.push(`BT /F1 7.5 Tf ${rgb("#9CA3AF")} rg ${f(this.W-this.M-width(pn,7.5))} 34 Td (${lit(pn)}) Tj ET`);
         this.line.call({ops},this.M,46,this.W-this.M,46,.4); });
@@ -350,35 +397,21 @@ const PDF = (()=>{
 function canvasJpeg(cv){ const u=cv.toDataURL("image/jpeg",.92); return {w:cv.width,h:cv.height,bytes:b64uDec(u.split(",")[1].replace(/\+/g,"-").replace(/\//g,"_"))}; }
 function wrapCanvas(ctx,s,maxW){ const w=s.split(" "),out=[];let l=""; for(const x of w){const t=l?l+" "+x:x; if(ctx.measureText(t).width>maxW&&l){out.push(l);l=x}else l=t} out.push(l); return out; }
 function renderHeader(c, logoImg){
-  const S=3, W=595, H=104, cv=document.createElement("canvas"); cv.width=W*S; cv.height=H*S;
+  // Neuer Look: weißer Kopf, Zeichen/Logo links, Vereinsname in Vereinsfarbe, große Überschrift, wellige Linie
+  const S=3, W=595, H=112, cv=document.createElement("canvas"); cv.width=W*S; cv.height=H*S;
   const x=cv.getContext("2d"); x.scale(S,S);
-  const P="#"+c.c[0], A="#"+c.c[1], t=c.t;
-  if(t!=="m" && c.c[2]){ const g=x.createLinearGradient(0,0,W,H*2); g.addColorStop(0,P); g.addColorStop(1,"#"+c.c[2]); x.fillStyle=g; } else x.fillStyle = t==="m" ? "#FFFFFF" : P;
-  x.fillRect(0,0,W,H);
-  if(t==="s"){ x.fillStyle=A; x.beginPath(); x.moveTo(W-150,0); x.lineTo(W,0); x.lineTo(W,H); x.lineTo(W-188,H); x.closePath(); x.fill(); }
-  if(t==="m"){ x.fillStyle=A; x.fillRect(0,0,7,H); x.fillStyle="#D9D6CF"; x.fillRect(0,H-1,W,1); }
-  if(t==="k"){ x.fillStyle=A; x.fillRect(0,H-2.2,W,2.2); }
-  // Emblem / Logo
-  const ex=50, ey=24, es=52;
-  if(logoImg){ const r=Math.min(es/logoImg.width,es/logoImg.height); x.drawImage(logoImg,ex+(es-logoImg.width*r)/2,ey+(es-logoImg.height*r)/2,logoImg.width*r,logoImg.height*r); }
-  else {
-    if(t==="k"){ x.strokeStyle=A; x.lineWidth=.8; x.strokeRect(ex,ey,es,es); }
-    if(t==="m"){ x.fillStyle=P; x.fillRect(ex,ey,es,es); }
-    x.save(); x.translate(ex+es/2-14.5,ey+es/2-14.5); x.scale(29/24,29/24); x.fillStyle=A; x.fill(new Path2D(EMBLEMS[c.e]||EMBLEMS.f),"evenodd"); x.restore();
-  }
-  // Name
-  const nameFont = t==="k" ? '650 20px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif'
-                 : t==="m" ? '650 20px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif'
-                 : 'italic 800 18px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif';
-  const hellK = istHell(c.c[0]);
-  x.fillStyle = t==="m" ? (hellK ? A : P) : (hellK ? "#1F2333" : "#FFFFFF"); x.textBaseline="alphabetic";
-  const nm0 = c.n, nm = t==="s" ? nm0.toUpperCase() : nm0, maxW = t==="s"?300:410;
-  let size = t==="s"?18:21, lines;   // Schrift verkleinern, bis der Name in 2 Zeilen passt (lange Vereinsnamen)
-  for(;;){ x.font=nameFont.replace(/\d+px/,size+"px"); lines=wrapCanvas(x,nm,maxW); if(lines.length<=2||size<=12) break; size-=1; }
-  lines=lines.slice(0,3); const lh=size*1.15, top = 52 - (lines.length-1)*lh/2 + size*.35 - 4;
-  lines.forEach((l,i)=>x.fillText(l,118,top+i*lh));
-  x.font='600 8.5px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif'; x.fillStyle = t==="m" ? "#8A7350" : A;
-  const sub="ANTRAG AUF MITGLIEDSCHAFT"; let sx=118; for(const ch of sub){ x.fillText(ch,sx,top+(lines.length-1)*lh+17); sx+=x.measureText(ch).width+1.6; }
+  const hell=istHell(c.c[0]), P="#"+(hell?c.c[1]:c.c[0]), A="#"+c.c[1];
+  const FONT='-apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif';
+  x.fillStyle="#FFFFFF"; x.fillRect(0,0,W,H);
+  const ex=50, ey=26, es=46;
+  if(logoImg){ const r=Math.min(52/logoImg.width,52/logoImg.height); x.drawImage(logoImg,ex+(es-logoImg.width*r)/2,ey+(es-logoImg.height*r)/2,logoImg.width*r,logoImg.height*r); }
+  const tx=logoImg?112:50;   // ohne Logo: Text bündig links x.textBaseline="alphabetic";
+  x.font=`800 8.5px ${FONT}`; x.fillStyle=P; let sx=tx; for(const ch of "MITGLIEDSANTRAG"){ x.fillText(ch,sx,ey+11); sx+=x.measureText(ch).width+1.6; }
+  let size=22; for(;;){ x.font=`800 ${size}px ${FONT}`; if(x.measureText(c.n).width<=430||size<=11) break; size-=.5; }
+  x.fillStyle="#14212B"; x.fillText(c.n,tx,ey+38);
+  x.strokeStyle=hell?P:A; x.lineWidth=2.4; x.lineCap="round";
+  x.beginPath(); const ly=ey+50; x.moveTo(tx,ly); x.bezierCurveTo(tx+20,ly-7,tx+40,ly+7,tx+60,ly); x.bezierCurveTo(tx+80,ly-7,tx+98,ly+6,tx+116,ly-3); x.stroke();
+  x.strokeStyle="#E3E8ED"; x.lineWidth=1; x.beginPath(); { const y=H-3, L=18, n=Math.round((W-100)/L), st=(W-100)/n; x.moveTo(50,y); for(let i=0;i<n;i++){ const a=50+i*st; x.bezierCurveTo(a+st*.35,y-2.2,a+st*.65,y+2.2,a+st,y); } } x.stroke();
   return canvasJpeg(cv);
 }
 
@@ -442,23 +475,24 @@ const STEP = {
 function istHell(hex){ const v=parseInt(hex,16), r=(v>>16&255)/255, g=(v>>8&255)/255, b=(v&255)/255; return (.2126*r+.7152*g+.0722*b) > .55; }
 function shell(){
   const pv = C.preview;
-  document.body.className = "tpl-"+(C.t||"k");
+  document.body.className = "tpl-n";   // ein moderner Look für alle (alte Vorlagen k/m/s bleiben lesbar)
   const hell = istHell(C.c[0]);   // Pastellkopf: Kopf hell, Knöpfe/Linien in der kräftigen Zweitfarbe
   if(hell) document.body.classList.add("hell");
   document.documentElement.style.setProperty("--p","#"+(hell?C.c[1]:C.c[0])); document.documentElement.style.setProperty("--a","#"+C.c[1]);
+  { const g=C.c[2]; document.documentElement.style.setProperty("--g", (g && istHell(g)) ? "#"+g : "#FFFFFF"); }   // heller Grundton (3. Farbe)
   document.documentElement.style.setProperty("--hbg", C.c[2] ? `linear-gradient(120deg,#${C.c[0]} 0%,#${C.c[2]} 100%)` : "#"+C.c[0]);
   $('meta[name="theme-color"]').content="#"+C.c[0];
   document.title = "Mitgliedsantrag – "+(C.sn||C.n);
-  const logo = C.__logo ? `<img src="${C.__logo}" alt="" id="logo">` : (!C.preview && C.lg) ? `<img src="${esc(C.lg)}" alt="" referrerpolicy="no-referrer" crossorigin="anonymous" id="logo">` : `<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${EMBLEMS[C.e]||EMBLEMS.f}"/></svg>`;
+  const logo = C.__logo ? `<img src="${C.__logo}" alt="" id="logo">` : (!C.preview && C.lg) ? `<img src="${esc(C.lg)}" alt="" referrerpolicy="no-referrer" crossorigin="anonymous" id="logo">` : "";   // ohne eigenes Logo kein Ersatzzeichen
   steps = [...C.o.replace(/[^PBSEU]/g,""), "X"];
   $("#app").innerHTML = `
-  <header class="club"><div class="emblem${C.__logo?" logo":""}">${logo}</div><div><h1>${esc(C.n)}</h1><div class="sub">Antrag auf Mitgliedschaft</div></div></header>
+  <header class="club">${logo?`<div class="emblem logo">${logo}</div>`:""}<div><h1>${esc(C.n)}</h1><div class="sub">Antrag auf Mitgliedschaft</div></div></header>
   ${inAppBanner()}
   ${pv?`<div class="ribbon"><b>Vorschau – Membership</b> · ${C.mode==="entwurf"?"Entwurf – Absenden nicht möglich":C.expired?"Test abgelaufen":`Test-Antrag bis ${dayStr(C.ex)}`}</div>`:""}
   <div class="progress"><div class="bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" id="pbarw"><i id="pbar"></i></div><div class="lbl"><span id="plbl"></span><span id="pnum"></span></div></div>
   <main>${steps.map((s,i)=>`<section class="step" data-s="${s}" id="st${i}">${STEP[s]()}</section>`).join("")}</main>
   <div class="foot">Ihre Angaben bleiben auf diesem Gerät, bis Sie den Antrag selbst absenden. Es werden keine Daten an Dritte übertragen.<br>Verantwortlich für die Verarbeitung Ihrer Daten ist der ${esc(C.n.replace(/\.$/,""))}.
-    <div class="brand">${C.preview?"Digitaler Antrag mit <b>Membership</b>, einer App von Perlage · ":""}<a href="https://perlage-innovation.de/impressum/" rel="noopener">Impressum</a> · <a href="https://perlage-innovation.de/datenschutz/" rel="noopener">Datenschutz</a></div></div>
+    <div class="brand">Digitaler Antrag mit <svg class="msig" viewBox="250 320 532 396" aria-hidden="true"><path d="M262 690 C300 600 318 380 360 352 C398 328 418 560 470 640 C505 540 540 350 585 348 C628 346 610 600 650 652 C690 704 740 640 770 600" fill="none" stroke="#FD6E6E" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="mb">Membership</b> · <a href="https://perlage-innovation.de/impressum/" rel="noopener">Impressum</a> · <a href="https://perlage-innovation.de/datenschutz/" rel="noopener">Datenschutz</a></div></div>
   ${demo?demoPanel():""}
   <div class="actions"><div class="in"><button class="btn back" id="back">Zurück</button><button class="btn pri next" id="next">Weiter</button></div></div>`;
   const li=$("#logo"); if(li){ li.onload=()=>{logoImg=li}; li.onerror=()=>{ li.replaceWith(Object.assign(document.createElementNS("http://www.w3.org/2000/svg","svg"))); }; }
@@ -484,16 +518,16 @@ function inAppBanner(){
       `<br><br>Tippen Sie oben rechts auf <b>•••</b> bzw. das Teilen-Symbol und wählen Sie <b>„In Safari öffnen“</b>.`}
     <button class="btn sec" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(url)}').then(()=>toast('Link kopiert – in Safari oder Chrome einfügen'))">Link kopieren</button></div>`;
 }
-const PALETTEN=[["Nachtblau","0B1F3A","D4B483"],["Feuerwehr","9E1B1B","F2C14E","4A0B0B"],["Waldgrün","1F4D3A","C9B37E"],["Vereinsblau","123E7C","F0B429","1E6FD9"],["Bordeaux","5B1A2E","D9B8A0"],["Anthrazit","2B2F36","E0A458","4A505A"]];
+const PALETTEN=[["Burgunder & Butter","741029","FDC109","FAEDD4"],["Mitternacht & Koralle","002941","FD6E6E","CFE8E1"],["Petrol & Magenta","0E3B2E","C0168C","F2E8D5"],["Navy & Sonnengelb","0D1F45","FFD60A","8FC1E8"],["Rabenschwarz & Feuerrot","060200","DF091F","B3DFF2"],["Tanne & Pink","1F5C45","FF2E93","DDEFEA"],["Traube","44085C","8E34B3","F3EBFE"],["Wald & Mandarine","005A48","FD5208","DFF051"],["Kakao & Zinnober","5D4037","FF521C","FFAB76"]];
 function padHTML(id,title){
   return `${title?`<div class="k" style="margin-bottom:6px">${esc(title)}</div>`:""}<div class="sig" id="${id}box"><canvas id="${id}cv" role="img" aria-label="${esc(title||"Unterschrift")}: mit dem Finger oder der Maus unterschreiben"></canvas><span class="x">×</span><div class="base"></div><div class="hint">Mit dem Finger unterschreiben</div></div>
   <button class="linkbtn" type="button" data-clear="${id}">Unterschrift löschen</button>`;
 }
 function demoPanel(){
   return `<div class="demo"><div class="k">Muster-Steuerung (nur in diesem Muster sichtbar)</div>
-   <div class="seg" id="dtpl">${[["k","Klassisch"],["m","Modern"],["s","Sportlich"]].map(([k,l])=>`<button data-v="${k}" class="${C.t===k?"on":""}">${l}</button>`).join("")}</div>
+   <div class="seg" id="dtpl" style="display:none">${[["k","Klassisch"],["m","Modern"],["s","Sportlich"]].map(([k,l])=>`<button data-v="${k}" class="${C.t===k?"on":""}">${l}</button>`).join("")}</div>
    <div class="k" style="margin-top:4px">Farbmuster</div>
-   <div id="dpal" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px">${PALETTEN.map((p,i)=>`<button data-i="${i}" aria-label="${p[0]}" style="border:1px solid ${C.c[0]===p[1]?"var(--ink)":"var(--line)"};background:#fff;padding:6px;cursor:pointer;font:inherit;font-size:12px;color:var(--ink);text-align:left"><span style="display:block;height:26px;background:${p[3]?`linear-gradient(120deg,#${p[1]},#${p[3]})`:"#"+p[1]};border-bottom:3px solid #${p[2]};margin-bottom:5px"></span>${p[0]}${p[3]?" · Verlauf":""}</button>`).join("")}</div>
+   <div id="dpal" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px">${PALETTEN.map((p,i)=>`<button data-i="${i}" aria-label="${p[0]}" style="border:2px solid ${C.c[0]===p[1]?"var(--ink)":"var(--line)"};background:#fff;padding:6px;cursor:pointer;font:inherit;font-size:11.5px;font-weight:700;color:var(--ink);text-align:left"><span style="display:flex;gap:3px;height:26px;margin-bottom:5px;pointer-events:none"><i style="flex:3;background:#${p[1]}"></i><i style="flex:1;background:#${p[2]}"></i><i style="flex:1;background:#${p[3]};outline:1px solid #E3E8ED"></i></span>${p[0]}</button>`).join("")}</div>
    <div class="seg" id="dsig"><button data-v="voll" class="${C.mode==="voll"?"on":""}">Freigeschaltet</button><button data-v="test" class="${C.mode==="test"?"on":""}">Test-Link</button><button data-v="entwurf" class="${C.mode==="entwurf"?"on":""}">Entwurf</button></div>
    <button class="btn sec" id="dfill" style="margin-top:0;min-height:44px;font-size:15px">Beispieldaten einfüllen</button></div>`;
 }
@@ -547,6 +581,7 @@ const padDone=p=>!!p && p.strokes.some(st=>st.length>2);
 function padJpeg(p){ const W=900,H=Math.round(900*(190/Math.max(1,p.box.getBoundingClientRect().width||340))); const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const x=cv.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,W,H); drawStrokes(x,W,H,5,"#10213F",p.strokes); return canvasJpeg(cv); }
 
 function validate(s){
+  if(window.__vorschauFrei) return true;   // Vorschau in der App: frei durchblättern ohne Pflichtfelder
   let ok=true; const sec=$(`[data-s="${s}"]`);
   sec.querySelectorAll('.f[data-req="true"] input').forEach(i=>{ if(!i.value.trim()){ i.closest(".f").classList.add("bad"); i.closest(".f").querySelector(".msg").textContent="Bitte ausfüllen."; ok=false; } });
   const em=sec.querySelector("#em"); if(em && em.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){ em.closest(".f").classList.add("bad"); em.closest(".f").querySelector(".msg").textContent="Bitte gültige E-Mail-Adresse eingeben."; ok=false; }
@@ -590,7 +625,7 @@ function fmtDate(iso){ if(!iso) return ""; const [y,m,d]=iso.split("-"); return 
 function makePdf(d0, opts={}){
   const d = C.preview ? {...d0, em:maskMail(d0.em), iban:maskIban(d0.iban)} : d0;
   const P="#"+(istHell(C.c[0])?C.c[1]:C.c[0]), A="#"+C.c[1], name=[d.vn,d.nn].filter(Boolean).join(" ");   // Pastell: Überschriften in der kräftigen Zweitfarbe
-  const doc=new PDF.Doc({watermark:C.preview, creator:C.n, runningHead:true, title:`Mitgliedsantrag ${C.sn||C.n} - ${name}`, footer:`${C.preview?"VORSCHAU – nicht freigeschaltet · ":""}Digital ausgefüllt und unterschrieben am ${opts.date||new Date().toLocaleDateString("de-DE")} · ${C.n}`});
+  const doc=new PDF.Doc({farben:[P, A, "#"+((C.c[2]&&istHell(C.c[2]))?C.c[2]:"FFFFFF")], watermark:C.preview, creator:C.n, runningHead:true, title:`Mitgliedsantrag ${C.sn||C.n} - ${name}`, footer:`${C.preview?"VORSCHAU – nicht freigeschaltet · ":""}Digital ausgefüllt und unterschrieben am ${opts.date||new Date().toLocaleDateString("de-DE")} · ${C.n} · erstellt mit Membership`});
   const M=doc.M, CW=doc.W-2*M;
   // Kopf
   const head=opts.header; doc.image(head,0,doc.H-104,doc.W,104); doc.y=doc.H-104-30;
@@ -598,7 +633,7 @@ function makePdf(d0, opts={}){
   doc.para(text(C,"b"),9.5,{color:"#374151"}); doc.y-=6;
   if(C.preview){ doc.ensure(30); doc.rect(doc.M,doc.y-26,doc.W-2*doc.M,24,"#F9EEDA"); doc.text(doc.M+10,doc.y-16.5,VOLL_HINWEIS,8.6,true,"#8A5A00"); doc.y-=34; }
 
-  const section=(t,minH=60)=>{ doc.ensure(minH+30); doc.y-=12; doc.text(M,doc.y-9,t.toUpperCase(),8.5,true,P); doc.y-=14; doc.line(M,doc.y,M+CW,doc.y,.8,A); doc.y-=12; };
+  const section=(t,minH=60)=>{ doc.ensure(minH+30); doc.y-=12; doc.rect(M,doc.y-9.2,6.5,6.5,A); doc.text(M+12,doc.y-9,t.toUpperCase(),8.5,true,P); doc.y-=14; doc.line(M,doc.y,M+CW,doc.y,.8,A); doc.y-=12; };
   const cell=(x,w,l,v,draw)=>{ const lines=PDF.wrap(v||"–",10.5,false,w); const h=20+(lines.length-1)*13;
     if(draw){ doc.text(x,doc.y-7,l,7,false,"#6B7280"); lines.forEach((ln,k)=>doc.text(x,doc.y-20-k*13,ln,10.5,false,"#111827")); doc.line(x,doc.y-h-5,x+w,doc.y-h-5,.4); }
     return h; };
@@ -691,8 +726,10 @@ function done(){ $(`[data-s="X"]`).innerHTML=`<div class="done"><div class="mk">
 /* Schnittstelle für die Perlage-App (WKWebView-Vorschau): Muster-PDF als Base64 */
 window.PerlageAntrag = {
   async samplePdfBase64(){ const s={vn:"Erika",nn:"Mustermann",gb:"1990-01-01",st:"Musterweg 1",plz:"12345",ort:"Musterstadt",tel:"",em:"erika@example.de",kh:"Erika Mustermann",iban:"DE89370400440532013000",bank:"",uo:"Musterstadt",cD:true,cF:true};
-    const blob=makePdf(s,{header:renderHeader(C,null),sigs:{a:blankSig(),k:null}}); const b=new Uint8Array(await blob.arrayBuffer()); let str=""; for(let i=0;i<b.length;i+=8192) str+=String.fromCharCode.apply(null,b.subarray(i,i+8192)); return btoa(str); },
-  config:()=>C
+    const blob=makePdf(s,{header:renderHeader(C,logoReady()),sigs:{a:blankSig(),k:null}}); const b=new Uint8Array(await blob.arrayBuffer()); let str=""; for(let i=0;i<b.length;i+=8192) str+=String.fromCharCode.apply(null,b.subarray(i,i+8192)); return btoa(str); },
+  config:()=>C,
+  /* Vorschau im Einrichten-Schritt: direkt den bearbeiteten Baustein zeigen (P, B, S, E, U) */
+  zeigeSchritt(b){ window.__vorschauFrei=true; const i=steps.indexOf(b); if(i>=0) go(i); return i; }
 };
 
 /* ---------- Start ---------- */
@@ -706,7 +743,7 @@ window.PerlageAntrag = {
   catch(e){ console.error(e); $("#app").innerHTML=`<div class="fatal"><h2>Link unvollständig</h2><p class="lead">Dieser Antragslink konnte nicht gelesen werden. Bitte scannen Sie den QR-Code erneut oder wenden Sie sich an Ihren Verein.</p></div>`; return; }
   if(C.preview){ C.lg=null; }
   if(C.lb && C.mode!=="test") C.__logo = await logoAusLink(C);
-  if(demo) C.t = C.t||"k";
+  if(demo){ C.t = C.t||"k"; C.c = ["741029","FDC109","FAEDD4"]; }   // Muster im neuen Look: Burgunder & Butter
   shell();
   if(C.expired && !demo){ const hd=$("#app header.club"); $("#app").innerHTML=(hd?hd.outerHTML:"")+`<div class="fatal"><h2>Antrag nicht mehr verfügbar</h2><p class="lead">Dieser Online-Antrag ist abgelaufen. Bitte wenden Sie sich an den Verein${C.m?": <b>"+esc(C.m)+"</b>":""}.</p><p class="lead">Ihre Angaben wurden nicht gespeichert und nicht übertragen.</p></div>`; }
   if(demo) window.PerlageAntrag.demo=true;
