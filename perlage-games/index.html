@@ -169,30 +169,38 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 <section id="funktionen" class="ab-sek"><div class="wrap">
 <h2 class="ab-gross">Was Perlage Games<br><span>alles kann.</span></h2>
 <style>
-#funktionen.ab-sek{overflow:hidden}
-#funktionen .ab-gross{font-size:clamp(46px,8vw,96px)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:800;text-align:left!important;margin:0 0 30px!important;max-width:none!important;text-wrap:balance}
+#funktionen.ab-sek{overflow:visible}
+#funktionen .ab-gross{font-size:clamp(46px,8vw,96px)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:800;text-align:left!important;margin:0 0 10px!important;max-width:none!important;text-wrap:balance}
 #funktionen .ab-gross span{color:var(--ak-text)}
-.ab-zeile{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,7vw,110px);align-items:center;padding:64px 0}
-.ab-zeile.um{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-.ab-zeile.um .ab-geraet{order:2}
-.ab-geraet{display:flex;justify-content:center;transform:translateY(90px) scale(.93);opacity:0;transition:transform 1.3s cubic-bezier(.2,.8,.2,1),opacity 1s ease}
-.ab-geraet img{max-width:100%;height:auto}
-.ab-geraet img.flach{width:min(480px,100%);border-radius:28px;box-shadow:0 50px 80px -40px rgba(0,0,0,.35)}
-.ab-geraet img.geraet{margin:0!important;border-width:10px}
-.ab-geraet img.geraet.hoch{width:min(360px,74vw);border-radius:54px}
-.ab-geraet img.geraet.hoch.tablet{width:min(460px,100%);border-radius:30px}
-.ab-geraet img.geraet.quer{width:100%;max-width:680px;border-radius:40px}
-.ab-zeile:has(img.quer){grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr)}
-.ab-zeile.um:has(img.quer){grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr)}
-.ab-text{max-width:340px;transform:translateY(40px);opacity:0;transition:transform 1.1s .15s cubic-bezier(.2,.8,.2,1),opacity 1s .15s ease}
-.ab-nr{margin:0 0 14px!important;font-size:15px!important;font-weight:800;letter-spacing:.08em;color:var(--ak-text)}
-.ab-text h3{margin:0 0 14px;font-size:clamp(27px,3vw,36px);line-height:1.1;letter-spacing:-.028em;font-weight:800}
-.ab-text p:last-child{margin:0;font-size:clamp(18px,1.9vw,21px);line-height:1.5;font-weight:600;color:#86868B;letter-spacing:-.01em}
-.ab-zeile.da .ab-geraet{transform:none;opacity:1}.ab-zeile.da .ab-text{transform:none;opacity:1}
-@media(max-width:760px){.ab-zeile,.ab-zeile.um,.ab-zeile:has(img.quer),.ab-zeile.um:has(img.quer){grid-template-columns:1fr;gap:30px;padding:40px 0}.ab-zeile.um .ab-geraet{order:0}.ab-text{max-width:none}}
-@media(prefers-reduced-motion:reduce){.ab-geraet,.ab-text{transition:none;transform:none;opacity:1}}
+.sb{position:relative;height:calc(var(--n) * 80vh + 60vh)}
+.sb-stick{position:sticky;top:52px;height:calc(100vh - 52px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,6vw,96px);align-items:center}
+.sb-geraet{position:relative;height:min(76vh,800px);will-change:transform}
+.sb-b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(60px) scale(.94);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sb-b.an{opacity:1;transform:none}
+.sb-b.weg{opacity:0;transform:translateY(-60px) scale(.94)}
+.sb-b img{max-height:100%!important;max-width:100%!important;width:auto!important;height:auto!important;margin:0!important}
+.sb-b img.flach{border-radius:28px;box-shadow:0 50px 80px -40px rgba(0,0,0,.4)}
+.sb-b img.geraet{border-width:10px;box-shadow:0 50px 90px -40px rgba(0,0,0,.5)}
+.sb-b img.geraet.hoch{border-radius:52px}
+.sb-b img.geraet.quer{border-radius:36px}
+.sb-seite{max-width:380px}
+.sb-punkte{display:flex;gap:14px;margin-bottom:26px}
+.sb-punkte span{font-size:14px;font-weight:800;letter-spacing:.08em;color:#C7C7CC;transition:color .4s}
+.sb-punkte span.an{color:var(--ak-text)}
+.sb-texte{position:relative;min-height:240px}
+.sb-t{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.sb-t{transition:opacity .25s ease,transform .4s ease}.sb-t.an{opacity:1;transform:none;transition:opacity .6s ease .25s,transform .8s cubic-bezier(.2,.8,.2,1) .25s}
+.sb-t h3{margin:0 0 14px;font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.sb-t p{margin:0;font-size:clamp(18px,1.9vw,21px);line-height:1.5;font-weight:600;color:#86868B;letter-spacing:-.01em}
+@media(max-width:760px){.sb{height:calc(var(--n) * 75vh + 50vh)}.sb-stick{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:18px}.sb-geraet{height:52vh}.sb-seite{max-width:none}.sb-texte{min-height:170px}.sb-punkte{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.sb-b,.sb-t{transition:none}}
 </style>
-<script>addEventListener("DOMContentLoaded",()=>{const z=document.querySelectorAll(".ab-zeile");if(!("IntersectionObserver" in window)){z.forEach(e=>e.classList.add("da"));return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("da");o.unobserve(e.target)}}),{threshold:.15});z.forEach(e=>o.observe(e))});</script>
+<script>addEventListener("DOMContentLoaded",()=>{const B=[...document.querySelectorAll(".sb")];if(!B.length)return;const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;let w=false;
+function los(){w=false;const H=innerHeight;B.forEach(sb=>{const r=sb.getBoundingClientRect(),n=+getComputedStyle(sb).getPropertyValue("--n")||1;const lauf=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-H)));const i=Math.min(n-1,Math.floor(lauf*n*0.999));
+if(sb._i!==i){sb._i=i;sb.querySelectorAll(".sb-b").forEach((e,k)=>{e.classList.toggle("an",k===i);e.classList.toggle("weg",k<i)});sb.querySelectorAll(".sb-t").forEach((e,k)=>e.classList.toggle("an",k===i));sb.querySelectorAll(".sb-punkte span").forEach((e,k)=>e.classList.toggle("an",k===i))}
+if(ruhig)return;const g=sb.querySelector(".sb-geraet");const rein=Math.min(1,Math.max(0,1-r.top/H));const e=1-Math.pow(1-rein,3);const lok=(lauf*n)%1;
+g.style.transform=`translateY(${(1-e)*120}px) scale(${.8+.2*e}) rotate(${(1-e)*-9+(lok-.5)*2.4}deg)`})}
+addEventListener("scroll",()=>{if(!w){w=true;requestAnimationFrame(los)}},{passive:true});addEventListener("resize",los);los()});</script>
 <div class="roh"><span id="spiele"></span><div class="gm"><div class="gm-held"><img src="uebersicht.jpg" alt="Perlage Games auf iPhone und iPad" loading="lazy"></div><div class="gm-raster"><div class="gm-k"><p class="gm-zahl">8</p><h3><span data-l="de">Klassiker am Kartentisch</span><span data-l="en">Classic card games</span></h3><div class="gm-chips"><span>Mau-Mau</span><span><span data-l="de">Sieben raus</span><span data-l="en">Sevens</span></span><span><span data-l="de">Schwimmen</span><span data-l="en">Thirty-One</span></span><span><span data-l="de">Herzen</span><span data-l="en">Hearts</span></span><span><span data-l="de">Rommé</span><span data-l="en">Rummy</span></span><span>Canasta</span><span>Skat</span><span>Doppelkopf</span></div></div><div class="gm-k"><p class="gm-zahl">5</p><h3><span data-l="de">Patiencen</span><span data-l="en">Solitaire</span></h3><div class="gm-chips"><span>Klondike</span><span>Spider</span><span>Four Cells</span><span><span data-l="de">Pyramide</span><span data-l="en">Pyramid</span></span><span>Golf</span></div></div><div class="gm-k"><p class="gm-zahl">5</p><h3><span data-l="de">Brettspiele</span><span data-l="en">Board games</span></h3><div class="gm-chips"><span>Four in a Row</span><span>Reversi</span><span><span data-l="de">Dame</span><span data-l="en">Checkers</span></span><span><span data-l="de">Mühle</span><span data-l="en">Mill</span></span><span><span data-l="de">Schach</span><span data-l="en">Chess</span></span></div></div><div class="gm-k"><p class="gm-zahl">7</p><h3><span data-l="de">Denkspiele</span><span data-l="en">Puzzle games</span></h3><div class="gm-chips"><span>Sudoku</span><span>Mines</span><span>Merge</span><span>Snake</span><span>Mahjong</span><span><span data-l="de">Nonogramm</span><span data-l="en">Nonogram</span></span><span><span data-l="de">Flipper</span><span data-l="en">Pinball</span></span></div></div></div><div class="gm-zwei"><div class="gm-b"><h3><span data-l="de">Jeden Tag etwas Neues.</span><span data-l="en">Something new every day.</span></h3><p><span data-l="de">Die Herausforderung des Tages ist weltweit dasselbe Spiel – mit Rangliste in Game Center. Dazu Perlen-Level, Erfolge, Statistiken, Serien mit Joker-Tag und Wochen-Events mit exklusiven Kartendesigns.</span><span data-l="en">The challenge of the day is the same game worldwide – with a Game Center leaderboard. Plus Pearl Levels, achievements, statistics, streaks with a joker day and weekly events with exclusive card designs.</span></p></div><div class="gm-b"><h3><span data-l="de">Zusammen spielen.</span><span data-l="en">Play together.</span></h3><p><span data-l="de">Brettspiele zu zweit an einem Gerät, gegen den Computer, in der Nähe ohne Internet, online über Game Center oder per SharePlay. Rommé, Skat und Doppelkopf gegen Carl, Frieda und Rudi – bei Canasta und den Brettspielen gegen Perla.</span><span data-l="en">Board games for two on one device, against the computer, nearby without internet, online via Game Center or with SharePlay. Rummy, Skat and Doppelkopf against Carl, Frieda and Rudi – and Perla in Canasta and the board games.</span></p></div></div><p class="gm-fein"><span data-l="de">In 13 Sprachen. Spielregeln zu jedem Spiel kostenlos. Optional als Einmalkauf: „Perlage Games Pro“ mit Lernmodus, der dich Zug für Zug begleitet, oder „Werbefrei“.</span><span data-l="en">In 13 languages. Rules for every game, free. Optional one-time purchases: “Perlage Games Pro” with a learning mode that guides you move by move, or “Ad-free”.</span></p></div><style>#funktionen:has(.gm){background:linear-gradient(180deg,#0E4D39 0%,#123B2C 100%);color:#F3EEE2;padding-bottom:110px}#funktionen:has(.gm) h2{color:#fff;text-align:center;font-size:clamp(34px,5vw,56px);letter-spacing:-.025em}.gm-held{margin:36px auto 56px;max-width:980px}.gm-held img{width:100%;height:auto;border-radius:26px;box-shadow:0 40px 90px -40px rgba(0,0,0,.7)}.gm-raster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.gm-k{background:rgba(255,255,255,.06);border:1px solid rgba(212,180,131,.28);border-radius:24px;padding:26px 22px}#funktionen .gm-zahl{margin:0;font-size:46px;font-weight:700;line-height:1;color:#D4B483;letter-spacing:-.03em}.gm-k h3{margin:10px 0 16px;font-size:19px;color:#fff}.gm-chips{display:flex;flex-wrap:wrap;gap:7px}.gm-chips>span{font-size:13.5px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.09);color:#E9E2D0}.gm-zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}.gm-b{background:rgba(255,255,255,.06);border:1px solid rgba(212,180,131,.28);border-radius:24px;padding:30px 28px}.gm-b h3{margin:0 0 10px;font-size:24px;color:#fff;letter-spacing:-.01em}.gm-b p{margin:0;font-size:16.5px;line-height:1.55;color:#CFE3D8}.gm-fein{margin:30px auto 0;max-width:760px;text-align:center;font-size:15px;color:#BFD6C8}@media (max-width:980px){.gm-raster{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:620px){.gm-raster,.gm-zwei{grid-template-columns:minmax(0,1fr)}}</style></div>
 </div></section>
 <section id="support" style="padding-top:0"><div class="wrap"><h2>Support</h2><div class="roh"><div class="card" data-l="de">

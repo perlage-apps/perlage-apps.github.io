@@ -226,33 +226,39 @@ new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting
 <section id="farben" class="mfa"><div class="wrap"><div class="mfa-kopf"><div><p class="mw-aug">Jeder Verein in seinen Farben</p><h2 class="mw-h2">Euer Verein.<br>Eure Farben.</h2><svg class="mw-sw" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8 C 14 1, 26 1, 38 8 S 62 15, 74 8 S 98 1, 110 8 S 134 15, 148 8" fill="none" stroke="#FD6E6E" stroke-width="3" stroke-linecap="round"/></svg><p class="mw-unter">60 Farbkombis zur Auswahl – dazu euer Logo. Ob Roller Derby, Musikverein oder Kita-Förderverein: Der Antrag sieht aus wie von euch.</p></div><figure class="mfa-video"><video controls playsinline muted loop preload="none" poster="video-farben.jpg" width="720" height="900" aria-label="Video: Farbkombis, ohne Ton"><source src="video-farben.mp4" type="video/mp4"></video></figure></div><div class="mw-strecke" tabindex="0" aria-label="Musterdesigns zum Durchwischen"><img src="muster-roller-derby.jpg" alt="Musterdesign Schwarz und Knallpink – Roller Derby" width="800" height="1000" loading="lazy"><img src="muster-tanzsport.jpg" alt="Musterdesign Galaxie und Magenta – Tanzsport" width="800" height="1000" loading="lazy"><img src="muster-musikverein.jpg" alt="Musterdesign Burgunder und Butter – Musikverein" width="800" height="1000" loading="lazy"><img src="muster-kita.jpg" alt="Musterdesign Himbeere und Buttergelb – Kita-Förderverein" width="800" height="1000" loading="lazy"><img src="muster-kanuclub.jpg" alt="Musterdesign Wald und Mandarine – Kanuclub" width="800" height="1000" loading="lazy"><img src="muster-feuerwehr.jpg" alt="Musterdesign Rabenschwarz und Feuerrot – Förderverein der Feuerwehr" width="800" height="1000" loading="lazy"><img src="alle-farbkombis.jpg" alt="Welche ist eure? Alle 60 Farbkombis" width="800" height="1000" loading="lazy"></div><p class="mfa-fein">Alle Vereine in den Bildern sind erfunden.</p><div class="mfa-cta"><div><p class="mfa-cta-t">Probiert’s aus.</p><p class="mfa-cta-u">Kostenlos testen im App Store. Bezahlt wird einmal pro Verein – kein Abo.</p></div><a class="as-link" href="https://apps.apple.com/de/app/id6840981428"><img class="as-badge" src="/bilder/app-store-badge-de.svg" alt="Laden im App Store" width="135" height="40"></a></div></div></section><style>.mfa{padding:110px 0 100px;background:#002941;color:#fff;position:relative}.mfa .mw-h2{color:#fff}.mfa .mw-unter{color:#CFE8E1}.mfa-kopf{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center;margin-bottom:40px}.mfa-video{margin:0}.mfa-video video{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#00203A;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}.mfa-fein{font-size:13px;color:#8FB3C2;margin:6px 0 0}.mfa-cta{margin-top:56px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;padding:30px 32px;background:#FD6E6E;color:#002941}.mfa-cta-t{margin:0;font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.02em}.mfa-cta-u{margin:4px 0 0;font-size:17px;font-weight:500}.mfa-cta .as-badge{height:48px;width:auto}@media(max-width:860px){.mfa-kopf{grid-template-columns:minmax(0,1fr)}.mfa-video{max-width:420px}.mfa{padding:80px 0}}</style><section id="funktionen" class="ab-sek"><div class="wrap">
 <h2 class="ab-gross">Was Membership<br><span>alles kann.</span></h2>
 <style>
-#funktionen.ab-sek{overflow:hidden}
-#funktionen .ab-gross{font-size:clamp(46px,8vw,96px)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:800;text-align:left!important;margin:0 0 30px!important;max-width:none!important;text-wrap:balance}
+#funktionen.ab-sek{overflow:visible}
+#funktionen .ab-gross{font-size:clamp(46px,8vw,96px)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:800;text-align:left!important;margin:0 0 10px!important;max-width:none!important;text-wrap:balance}
 #funktionen .ab-gross span{color:var(--ak-text)}
-.ab-zeile{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,7vw,110px);align-items:center;padding:64px 0}
-.ab-zeile.um{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-.ab-zeile.um .ab-geraet{order:2}
-.ab-geraet{display:flex;justify-content:center;transform:translateY(90px) scale(.93);opacity:0;transition:transform 1.3s cubic-bezier(.2,.8,.2,1),opacity 1s ease}
-.ab-geraet img{max-width:100%;height:auto}
-.ab-geraet img.flach{width:min(480px,100%);border-radius:28px;box-shadow:0 50px 80px -40px rgba(0,0,0,.35)}
-.ab-geraet img.geraet{margin:0!important;border-width:10px}
-.ab-geraet img.geraet.hoch{width:min(360px,74vw);border-radius:54px}
-.ab-geraet img.geraet.hoch.tablet{width:min(460px,100%);border-radius:30px}
-.ab-geraet img.geraet.quer{width:100%;max-width:680px;border-radius:40px}
-.ab-zeile:has(img.quer){grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr)}
-.ab-zeile.um:has(img.quer){grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr)}
-.ab-text{max-width:340px;transform:translateY(40px);opacity:0;transition:transform 1.1s .15s cubic-bezier(.2,.8,.2,1),opacity 1s .15s ease}
-.ab-nr{margin:0 0 14px!important;font-size:15px!important;font-weight:800;letter-spacing:.08em;color:var(--ak-text)}
-.ab-text h3{margin:0 0 14px;font-size:clamp(27px,3vw,36px);line-height:1.1;letter-spacing:-.028em;font-weight:800}
-.ab-text p:last-child{margin:0;font-size:clamp(18px,1.9vw,21px);line-height:1.5;font-weight:600;color:#86868B;letter-spacing:-.01em}
-.ab-zeile.da .ab-geraet{transform:none;opacity:1}.ab-zeile.da .ab-text{transform:none;opacity:1}
-@media(max-width:760px){.ab-zeile,.ab-zeile.um,.ab-zeile:has(img.quer),.ab-zeile.um:has(img.quer){grid-template-columns:1fr;gap:30px;padding:40px 0}.ab-zeile.um .ab-geraet{order:0}.ab-text{max-width:none}}
-@media(prefers-reduced-motion:reduce){.ab-geraet,.ab-text{transition:none;transform:none;opacity:1}}
+.sb{position:relative;height:calc(var(--n) * 80vh + 60vh)}
+.sb-stick{position:sticky;top:52px;height:calc(100vh - 52px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,6vw,96px);align-items:center}
+.sb-geraet{position:relative;height:min(76vh,800px);will-change:transform}
+.sb-b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(60px) scale(.94);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sb-b.an{opacity:1;transform:none}
+.sb-b.weg{opacity:0;transform:translateY(-60px) scale(.94)}
+.sb-b img{max-height:100%!important;max-width:100%!important;width:auto!important;height:auto!important;margin:0!important}
+.sb-b img.flach{border-radius:28px;box-shadow:0 50px 80px -40px rgba(0,0,0,.4)}
+.sb-b img.geraet{border-width:10px;box-shadow:0 50px 90px -40px rgba(0,0,0,.5)}
+.sb-b img.geraet.hoch{border-radius:52px}
+.sb-b img.geraet.quer{border-radius:36px}
+.sb-seite{max-width:380px}
+.sb-punkte{display:flex;gap:14px;margin-bottom:26px}
+.sb-punkte span{font-size:14px;font-weight:800;letter-spacing:.08em;color:#C7C7CC;transition:color .4s}
+.sb-punkte span.an{color:var(--ak-text)}
+.sb-texte{position:relative;min-height:240px}
+.sb-t{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.sb-t{transition:opacity .25s ease,transform .4s ease}.sb-t.an{opacity:1;transform:none;transition:opacity .6s ease .25s,transform .8s cubic-bezier(.2,.8,.2,1) .25s}
+.sb-t h3{margin:0 0 14px;font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.sb-t p{margin:0;font-size:clamp(18px,1.9vw,21px);line-height:1.5;font-weight:600;color:#86868B;letter-spacing:-.01em}
+@media(max-width:760px){.sb{height:calc(var(--n) * 75vh + 50vh)}.sb-stick{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:18px}.sb-geraet{height:52vh}.sb-seite{max-width:none}.sb-texte{min-height:170px}.sb-punkte{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.sb-b,.sb-t{transition:none}}
 </style>
-<script>addEventListener("DOMContentLoaded",()=>{const z=document.querySelectorAll(".ab-zeile");if(!("IntersectionObserver" in window)){z.forEach(e=>e.classList.add("da"));return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("da");o.unobserve(e.target)}}),{threshold:.15});z.forEach(e=>o.observe(e))});</script>
-<div class="ab-zeile"><div class="ab-geraet"><img class="flach" src="bild1.jpg" alt="Für neue Mitglieder" width="1600" height="1156" loading="lazy"></div><div class="ab-text"><p class="ab-nr">01</p><h3>Ohne App, ohne Konto</h3><p>Neue Mitglieder scannen den QR-Code mit der Handykamera, füllen aus und schicken ab.</p></div></div>
-<div class="ab-zeile um"><div class="ab-geraet"><img class="flach" src="bild2.jpg" alt="Unterschrift" width="1300" height="1401" loading="lazy"></div><div class="ab-text"><p class="ab-nr">02</p><h3>Unterschrift und SEPA-Mandat</h3><p>Direkt auf dem Bildschirm unterschreiben – mit SEPA-Lastschriftmandat und IBAN-Prüfung, auch für ein fremdes Konto.</p></div></div>
-<div class="ab-zeile"><div class="ab-geraet"><img class="flach" src="bild3.jpg" alt="Für den Verein" width="1400" height="1009" loading="lazy"></div><div class="ab-text"><p class="ab-nr">03</p><h3>Direkt in euer Postfach</h3><p>Das PDF entsteht auf dem Handy und kommt per E-Mail beim Verein an – vollständig, lesbar, unterschrieben. Das Mitglied behält eine Kopie.</p></div></div>
+<script>addEventListener("DOMContentLoaded",()=>{const B=[...document.querySelectorAll(".sb")];if(!B.length)return;const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;let w=false;
+function los(){w=false;const H=innerHeight;B.forEach(sb=>{const r=sb.getBoundingClientRect(),n=+getComputedStyle(sb).getPropertyValue("--n")||1;const lauf=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-H)));const i=Math.min(n-1,Math.floor(lauf*n*0.999));
+if(sb._i!==i){sb._i=i;sb.querySelectorAll(".sb-b").forEach((e,k)=>{e.classList.toggle("an",k===i);e.classList.toggle("weg",k<i)});sb.querySelectorAll(".sb-t").forEach((e,k)=>e.classList.toggle("an",k===i));sb.querySelectorAll(".sb-punkte span").forEach((e,k)=>e.classList.toggle("an",k===i))}
+if(ruhig)return;const g=sb.querySelector(".sb-geraet");const rein=Math.min(1,Math.max(0,1-r.top/H));const e=1-Math.pow(1-rein,3);const lok=(lauf*n)%1;
+g.style.transform=`translateY(${(1-e)*120}px) scale(${.8+.2*e}) rotate(${(1-e)*-9+(lok-.5)*2.4}deg)`})}
+addEventListener("scroll",()=>{if(!w){w=true;requestAnimationFrame(los)}},{passive:true});addEventListener("resize",los);los()});</script>
+<div class="sb" style="--n:3"><div class="sb-stick"><div class="sb-geraet"><div class="sb-b an"><img class="flach" src="bild1.jpg" alt="Für neue Mitglieder" width="1600" height="1156" loading="lazy"></div><div class="sb-b"><img class="flach" src="bild2.jpg" alt="Unterschrift" width="1300" height="1401" loading="lazy"></div><div class="sb-b"><img class="flach" src="bild3.jpg" alt="Für den Verein" width="1400" height="1009" loading="lazy"></div></div><div class="sb-seite"><div class="sb-punkte"><span class=an>01</span><span>02</span><span>03</span></div><div class="sb-texte"><div class="sb-t an"><h3>Ohne App, ohne Konto</h3><p>Neue Mitglieder scannen den QR-Code mit der Handykamera, füllen aus und schicken ab.</p></div><div class="sb-t"><h3>Unterschrift und SEPA-Mandat</h3><p>Direkt auf dem Bildschirm unterschreiben – mit SEPA-Lastschriftmandat und IBAN-Prüfung, auch für ein fremdes Konto.</p></div><div class="sb-t"><h3>Direkt in euer Postfach</h3><p>Das PDF entsteht auf dem Handy und kommt per E-Mail beim Verein an – vollständig, lesbar, unterschrieben. Das Mitglied behält eine Kopie.</p></div></div></div></div></div>
 <div class="karten"><div><p class="nr">4</p><p>Antrag nach Maß: Der Verein baut seinen Mitgliedsantrag aus Bausteinen – Beiträge, Einwilligungen, 60 Farbkombis und euer Logo.</p></div><div><p class="nr">5</p><p>Jederzeit anpassbar: Beiträge, Texte oder Farben ändern – die App erzeugt in Sekunden einen neuen QR-Code, ohne Zusatzkosten.</p></div><div><p class="nr">6</p><p>Keine Mitgliedsdaten bei uns: kein Server, keine Datenbank – deshalb auch kein Vertrag zur Auftragsverarbeitung nötig.</p></div></div>
 </div></section>
 <section class="band dunkel"><div class="wrap"><p class="augenbraue">Für wen</p><h2>Vorstände und Kassenwarte von Vereinen</h2><p>Mitgliedsantrag digital · App für iPhone und iPad</p><p class="fein">Keine Werbung · kein Tracking · deine Daten bleiben bei dir</p></div></section>
