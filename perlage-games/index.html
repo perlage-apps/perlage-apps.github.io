@@ -172,7 +172,7 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 #funktionen.ab-sek{overflow:visible}
 #funktionen .ab-gross{font-size:clamp(46px,8vw,96px)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:800;text-align:left!important;margin:0 0 10px!important;max-width:none!important;text-wrap:balance}
 #funktionen .ab-gross span{color:var(--ak-text)}
-.sb{position:relative;height:calc(var(--n) * 80vh + 60vh)}
+.sb{position:relative;height:calc(var(--n) * 62vh + 70vh)}
 .sb-stick{position:sticky;top:52px;height:calc(100vh - 52px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,6vw,96px);align-items:center}
 .sb-geraet{position:relative;height:min(76vh,800px);will-change:transform}
 .sb-b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(60px) scale(.94);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
@@ -192,7 +192,7 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 .sb-t{transition:opacity .25s ease,transform .4s ease}.sb-t.an{opacity:1;transform:none;transition:opacity .6s ease .25s,transform .8s cubic-bezier(.2,.8,.2,1) .25s}
 .sb-t h3{margin:0 0 14px;font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
 .sb-t p{margin:0;font-size:clamp(18px,1.9vw,21px);line-height:1.5;font-weight:600;color:#86868B;letter-spacing:-.01em}
-@media(max-width:760px){.sb{height:calc(var(--n) * 75vh + 50vh)}.sb-stick{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:18px}.sb-geraet{height:52vh}.sb-seite{max-width:none}.sb-texte{min-height:170px}.sb-punkte{margin-bottom:12px}}
+@media(max-width:760px){.sb{height:calc(var(--n) * 60vh + 60vh)}.sb-stick{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:18px}.sb-geraet{height:52vh}.sb-seite{max-width:none}.sb-texte{min-height:170px}.sb-punkte{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.sb-b,.sb-t{transition:none}}
 </style>
 <script>addEventListener("DOMContentLoaded",()=>{const B=[...document.querySelectorAll(".sb")];if(!B.length)return;const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;let w=false;
