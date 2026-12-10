@@ -26,6 +26,11 @@ a{color:var(--ak-text)}
 .lang{display:flex;gap:4px}.lang button{background:none;border:1px solid rgba(127,127,127,.4);color:var(--ht);font:inherit;font-size:13px;padding:3px 9px;cursor:pointer}.lang button[aria-pressed="true"]{background:var(--ak);border-color:var(--ak);color:#14181D}
 /* Kopf */
 .held{background:linear-gradient(180deg,var(--held1),var(--held2));color:var(--ht);overflow:hidden}
+.held{position:relative}.held>.wrap{position:relative;z-index:1}
+.held-icon{display:block;width:88px;height:88px;border-radius:22%;margin:0 0 22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45),0 0 0 1px rgba(127,127,127,.15)}
+.wz{position:absolute;z-index:0;right:-4vw;top:50%;width:min(78vw,900px);aspect-ratio:1;transform:translateY(-46%) rotate(-8deg);background:var(--ht);opacity:.07;-webkit-mask:url(wasserzeichen.png) center/contain no-repeat;mask:url(wasserzeichen.png) center/contain no-repeat;pointer-events:none}
+.held.dunkel .wz{opacity:.08}
+@media(max-width:760px){.held-icon{width:68px;height:68px;margin-bottom:16px}.wz{width:120vw;right:-30vw;top:30%;opacity:.06}}
 .held .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:end;padding-top:72px}
 .held .text{padding-bottom:80px;min-width:0}
 .held .symbol{width:84px;height:84px;border-radius:19px;margin-bottom:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -139,16 +144,6 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 @media (max-width:520px){.leiste .name span{display:none}.geraete .geraet.hoch{width:58%}.geraete .geraet.hoch + .geraet.hoch{width:48%}.geschenk{align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.held .text > *,.held .geraete{animation:none}html{scroll-behavior:auto}}
 </style>
-<link rel="canonical" href="https://perlage-innovation.de/pino-doodle/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Perlage Innovation">
-<meta property="og:title" content="Pino Doodle – Mal-App für Kinder ab 1 Jahr">
-<meta property="og:description" content="Die erste Mal-App für Kinder von 1 bis 4: dicke Wachsmalstifte, 150 Ausmalbilder und Pino, der Pinguin. Ohne Werbung, ohne Datensammlung, ohne Abo.">
-<meta property="og:url" content="https://perlage-innovation.de/pino-doodle/">
-<meta property="og:image" content="https://perlage-innovation.de/pino-doodle/hero.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pino Doodle", "operatingSystem": "iOS, iPadOS", "applicationCategory": "EducationalApplication", "description": "Die erste Mal-App für Kinder von 1 bis 4: dicke Wachsmalstifte, 150 Ausmalbilder und Pino, der Pinguin. Ohne Werbung, ohne Datensammlung, ohne Abo.", "url": "https://perlage-innovation.de/pino-doodle/", "image": "https://perlage-innovation.de/pino-doodle/icon.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Perlage Innovation", "url": "https://perlage-innovation.de/"}, "downloadUrl": "https://apps.apple.com/de/app/id6830373938"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie komme ich in den Elternbereich?", "acceptedAnswer": {"@type": "Answer", "text": "Oben links auf das Zahnrad tippen und die Rechenaufgabe lösen. Dort gibt es Einstellungen, eigene Ausmalbilder, Sichern, Drucken und die Vollversion."}}, {"@type": "Question", "name": "Ich habe gekauft, aber es ist nicht freigeschaltet.", "acceptedAnswer": {"@type": "Answer", "text": "Im Elternbereich auf „Käufe wiederherstellen“ tippen. Dieselbe Apple-ID oder ein Mitglied derselben Familienfreigabe muss angemeldet sein."}}, {"@type": "Question", "name": "Kostet der 7-Tage-Test etwas?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der Test endet von selbst, es entsteht kein Abo und nichts wird abgebucht."}}, {"@type": "Question", "name": "Wie radiert mein Kind?", "acceptedAnswer": {"@type": "Answer", "text": "Pino unten in der Ecke antippen, er legt den Radiergummi aufs Blatt. Zum Aufhören den Radiergummi zu Pino zurückschieben oder einen Stift antippen."}}, {"@type": "Question", "name": "Wo sind die Bilder gespeichert und wie lösche ich sie?", "acceptedAnswer": {"@type": "Answer", "text": "Nur auf dem Gerät. Löschen im Elternbereich oder, wenn eingeschaltet, mit dem Mülleimer in „Meine Bilder“."}}, {"@type": "Question", "name": "Wie drehe ich das Blatt?", "acceptedAnswer": {"@type": "Answer", "text": "Auf dem Malblatt oben auf das Symbol „Blatt hochkant/quer“ tippen, solange noch nichts gemalt wurde. Sonst iPhone seitlich halten."}}, {"@type": "Question", "name": "Braucht die App Internet?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die App sendet selbst nichts ins Internet."}}]}</script>
 </head>
 <body>
 <div class="leiste"><div class="wrap">
@@ -157,9 +152,9 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 <nav><a href="#funktionen">Funktionen</a><a href="#warum">Warum</a><a href="#so-gehts">So geht’s</a><a href="#preise">Preise</a><a href="#fragen">Fragen</a><a href="#support">Support</a><a href="#datenschutz">Datenschutz</a><a class="laden" href="https://apps.apple.com/de/app/id6830373938">Laden</a></nav>
 </div></div>
 
-<header class="held" id="start"><div class="wrap">
+<header class="held" id="start"><div class="wz" aria-hidden="true"></div><div class="wrap">
 <div class="text">
-<p class="augenbraue">Mal-App für Kinder von 1 bis 4</p>
+<img class="held-icon" src="icon.jpg" alt="" width="88" height="88"><p class="augenbraue">Mal-App für Kinder von 1 bis 4</p>
 <h1>Malen, das schon die <em>Kleinsten</em> können</h1>
 <p class="lead">Dicke Wachsmalstifte, 150 Ausmalbilder und Pino, der Pinguin – ohne Werbung und ohne Datensammlung.</p>
 <div class="aktion"><a class="as-link" href="https://apps.apple.com/de/app/id6830373938"><img class="as-badge" src="/bilder/app-store-badge-de.svg" alt="Laden im App Store" width="135" height="40"></a><a class="zweit" href="#funktionen">Was die App kann</a></div>

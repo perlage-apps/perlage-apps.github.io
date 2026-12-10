@@ -26,6 +26,11 @@ a{color:var(--ak-text)}
 .lang{display:flex;gap:4px}.lang button{background:none;border:1px solid rgba(127,127,127,.4);color:var(--ht);font:inherit;font-size:13px;padding:3px 9px;cursor:pointer}.lang button[aria-pressed="true"]{background:var(--ak);border-color:var(--ak);color:#14181D}
 /* Kopf */
 .held{background:linear-gradient(180deg,var(--held1),var(--held2));color:var(--ht);overflow:hidden}
+.held{position:relative}.held>.wrap{position:relative;z-index:1}
+.held-icon{display:block;width:88px;height:88px;border-radius:22%;margin:0 0 22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45),0 0 0 1px rgba(127,127,127,.15)}
+.wz{position:absolute;z-index:0;right:-4vw;top:50%;width:min(78vw,900px);aspect-ratio:1;transform:translateY(-46%) rotate(-8deg);background:var(--ht);opacity:.07;-webkit-mask:url(wasserzeichen.png) center/contain no-repeat;mask:url(wasserzeichen.png) center/contain no-repeat;pointer-events:none}
+.held.dunkel .wz{opacity:.08}
+@media(max-width:760px){.held-icon{width:68px;height:68px;margin-bottom:16px}.wz{width:120vw;right:-30vw;top:30%;opacity:.06}}
 .held .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:end;padding-top:72px}
 .held .text{padding-bottom:80px;min-width:0}
 .held .symbol{width:84px;height:84px;border-radius:19px;margin-bottom:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -139,16 +144,6 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 @media (max-width:520px){.leiste .name span{display:none}.geraete .geraet.hoch{width:58%}.geraete .geraet.hoch + .geraet.hoch{width:48%}.geschenk{align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.held .text > *,.held .geraete{animation:none}html{scroll-behavior:auto}}
 </style>
-<link rel="canonical" href="https://perlage-innovation.de/pino-rechnet/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Perlage Innovation">
-<meta property="og:title" content="Pino rechnet – Mathe Grundschule Klasse 1–4">
-<meta property="og:description" content="Mathe-App für die Grundschule: 63 Inseln von Klasse 1 bis 4 mit Pino, dem Pinguin. Rechnen üben ohne Werbung und ohne Datensammlung – iPhone und iPad.">
-<meta property="og:url" content="https://perlage-innovation.de/pino-rechnet/">
-<meta property="og:image" content="https://perlage-innovation.de/pino-rechnet/icon.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pino rechnet", "operatingSystem": "iOS, iPadOS", "applicationCategory": "EducationalApplication", "description": "Mathe-App für die Grundschule: 63 Inseln von Klasse 1 bis 4 mit Pino, dem Pinguin. Rechnen üben ohne Werbung und ohne Datensammlung – iPhone und iPad.", "url": "https://perlage-innovation.de/pino-rechnet/", "image": "https://perlage-innovation.de/pino-rechnet/icon.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Perlage Innovation", "url": "https://perlage-innovation.de/"}, "downloadUrl": "https://apps.apple.com/de/app/id6831796861"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie stelle ich ein, wie unsere Schule rechnet?", "acceptedAnswer": {"@type": "Answer", "text": "Elternbereich (Zahnrad, Elternfrage) → im Profil des Kindes, z. B. das Verfahren beim schriftlichen Minus oder die Schreibweise der 4 und 7."}}, {"@type": "Question", "name": "Mein Kind schreibt mit links – geht das?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Im Elternbereich „Mein Kind schreibt mit links“ einschalten; dann stehen Schreibfeld und Knöpfe auf der linken Seite."}}, {"@type": "Question", "name": "Wie stelle ich Käufe wieder her?", "acceptedAnswer": {"@type": "Answer", "text": "Elternbereich → Vollversion → „Käufe wiederherstellen“."}}, {"@type": "Question", "name": "Wie kündige ich das Jahres-Abo?", "acceptedAnswer": {"@type": "Answer", "text": "In den Einstellungen des iPhone oder iPad → dein Name → Abonnements. Wird in der Gratiswoche gekündigt, fällt nichts an."}}]}</script>
 </head>
 <body>
 <div class="leiste"><div class="wrap">
@@ -157,9 +152,9 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 <nav><a href="#funktionen">Funktionen</a><a href="#preise">Preise</a><a href="#fragen">Fragen</a><a href="#support">Support</a><a href="#datenschutz">Datenschutz</a><a class="laden" href="https://apps.apple.com/de/app/id6831796861">Laden</a></nav>
 </div></div>
 
-<header class="held dunkel" id="start"><div class="wrap">
+<header class="held dunkel" id="start"><div class="wz" aria-hidden="true"></div><div class="wrap">
 <div class="text">
-<p class="augenbraue">iPhone und iPad, hochkant und quer</p>
+<img class="held-icon" src="icon.jpg" alt="" width="88" height="88"><p class="augenbraue">iPhone und iPad, hochkant und quer</p>
 <h1>Pino rechnet</h1>
 <p class="lead">Mit Pinguin Pino durch die Grundschul-Mathe: 63 Inseln von Klasse 1 bis 4 – ohne Werbung, ohne Datensammlung.</p>
 <div class="aktion"><a class="as-link" href="https://apps.apple.com/de/app/id6831796861"><img class="as-badge" src="/bilder/app-store-badge-de.svg" alt="Laden im App Store" width="135" height="40"></a><a class="zweit" href="#funktionen">Was die App kann</a></div>
