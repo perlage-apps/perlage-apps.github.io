@@ -114,6 +114,14 @@ details.note[open] summary{margin-bottom:8px}
 .btn[disabled]{opacity:.45}
 .btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
 .addr{font-size:14px;color:var(--mute);text-align:center;margin-top:12px;word-break:break-all}
+.sendsteps{list-style:none;padding:0;margin:0 0 16px;counter-reset:st}
+.sendsteps li{counter-increment:st;display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.4;padding:14px 0;border-top:1px solid var(--line)}
+.sendsteps .sb{flex:1;min-width:0}.sendsteps .sb>b{display:block}.sendsteps .sm{display:block;font-size:13px;color:var(--mute);margin:2px 0 0;word-break:break-all}
+.sendsteps .btn{margin:10px 0 0;width:100%}
+.sendsteps li.ok::before{content:"";background:var(--a) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E") center/18px no-repeat}
+.sendsteps li:first-child{border-top:0}
+.sendsteps li::before{content:counter(st);flex:none;width:28px;height:28px;background:var(--p);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.tpl-n.hell .sendsteps li::before{color:var(--ink)}
 .done{text-align:center;padding:10px 0}
 .done .mk{width:56px;height:56px;margin:0 auto 14px;border:1.5px solid var(--a);display:flex;align-items:center;justify-content:center}
 .done .mk::after{content:"";width:20px;height:10px;border-left:2px solid var(--p);border-bottom:2px solid var(--p);transform:rotate(-45deg) translateY(-3px)}
@@ -461,11 +469,15 @@ const STEP = {
     ${C.preview?`<div class="note" style="border-left-color:#C08A2E">${esc(VOLL_HINWEIS)}</div>`:""}
     <div class="sum" id="sum"></div>
     <div class="pdfcard"><div class="ic"></div><div><div class="n" id="pdfname">PDF wird erstellt …</div><div class="s" id="pdfsize"></div></div></div>
-    <button class="btn pri" id="share" disabled><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Per E-Mail senden</button>
-    <button class="btn sec" id="copy"><svg viewBox="0 0 24 24"><path d="M8 8h11v12H8z"/><path d="M5 16V4h11"/></svg>Vereinsadresse kopieren</button>
-    <div class="addr">An: <b>${esc(C.m)}</b></div>
+    <ol class="sendsteps" id="steps">
+      <li><div class="sb"><b>Vereinsadresse kopieren</b><span class="sm">${esc(C.m)}</span>
+        <button class="btn sec" id="copy"><svg viewBox="0 0 24 24"><path d="M8 8h11v12H8z"/><path d="M5 16V4h11"/></svg><span id="copyl">Adresse kopieren</span></button></div></li>
+      <li><div class="sb"><b>E-Mail öffnen</b><span class="sm">Text und PDF sind schon drin. Mail-App auswählen.</span>
+        <button class="btn pri" id="share" disabled><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>E-Mail mit PDF öffnen</button></div></li>
+      <li><div class="sb"><b>Adresse einfügen und senden</b><span class="sm">In der Mail bei „An“ tippen, „Einfügen“ wählen, dann „Senden“.</span></div></li>
+    </ol>
     <div id="fallback" style="display:none">
-      <div class="note">Ihr Browser kann die Datei nicht direkt an die Mail-App übergeben. So geht es trotzdem:<br>1. PDF speichern &nbsp;2. E-Mail öffnen &nbsp;3. PDF anhängen</div>
+      <div class="note">Ihr Browser kann die Datei nicht direkt an die Mail-App übergeben. So geht es trotzdem:<br>1. PDF speichern &nbsp;2. E-Mail öffnen – Vereinsadresse und Text sind schon eingetragen &nbsp;3. PDF anhängen und senden</div>
       <a class="btn pri" id="dl" download>1. PDF speichern</a>
       <a class="btn sec" id="mailto">2. E-Mail öffnen</a>
     </div>
@@ -698,15 +710,18 @@ async function finish(){
   pdfFile = new File([blob], fn, {type:"application/pdf"});
   $("#pdfname").textContent=fn; $("#pdfsize").textContent=`${Math.max(1,Math.round(blob.size/1024))} KB · bereit zum Senden`;
   const subject=`${C.preview?"TEST – ":""}Mitgliedsantrag – ${name}`;
-  const body=`Hallo,\n\nanbei mein Mitgliedsantrag für den ${C.n}.\n\nViele Grüße\n${name}`;
+  const body=`Hallo,\n\nanbei mein Mitgliedsantrag für den ${C.n.replace(/\.$/,"")}.\n\nViele Grüße\n${name}`;
   const url=URL.createObjectURL(blob);
   const canFiles = !!(navigator.canShare && navigator.canShare({files:[pdfFile]}));
   const sh=$("#share"); sh.disabled=false;
   sh.onclick=()=>{ // synchron im Klick – sonst verfällt die Nutzer-Aktivierung (wichtig für Safari)
     if(!canFiles){ showFallback(); return; }
+    if(adresseKopieren()) kopiert(); // Teilen kann keinen Empfänger setzen: Adresse liegt danach sicher in der Zwischenablage
+    $("#share").closest("li").classList.add("ok");
     navigator.share({files:[pdfFile],title:subject,text:body}).then(()=>done()).catch(e=>{ if(e.name!=="AbortError"){ console.warn(e); showFallback(); } });
   };
-  $("#copy").onclick=()=>{ const ok=()=>toast("Adresse kopiert – in der Mail bei „An“ einfügen"); if(navigator.clipboard) navigator.clipboard.writeText(C.m).then(ok,()=>legacyCopy(C.m)&&ok()); else legacyCopy(C.m)&&ok(); };
+  const kopiert=()=>{ const li=$("#copy").closest("li"); li.classList.add("ok"); $("#copyl").textContent="Kopiert"; };
+  $("#copy").onclick=()=>{ if(adresseKopieren()){ kopiert(); toast("Adresse kopiert – gleich bei „An“ einfügen"); } };
   $("#view").onclick=()=>{ const w=window.open(url,"_blank"); if(!w) location.href=url; };
   const dl=$("#dl"); dl.href=url; dl.download=fn;
   $("#mailto").href=`mailto:${encodeURIComponent(C.m)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body+"\n\n(PDF bitte anhängen: "+fn+")")}`;
@@ -717,11 +732,12 @@ async function finish(){
     showFallback(); $("#dl").removeAttribute("href"); $("#dl").textContent="PDF speichern / teilen"; $("#dl").onclick=e=>{e.preventDefault(); save();};
     $("#view").onclick=save; }).catch(()=>{}); }catch(e){}
 }
-function showFallback(){ $("#fallback").style.display="block"; $("#share").style.display="none"; }
-function legacyCopy(s){ const t=document.createElement("textarea"); t.value=s; t.style.position="fixed"; t.style.opacity=0; document.body.appendChild(t); t.select(); let ok=false; try{ok=document.execCommand("copy")}catch(e){} t.remove(); return ok; }
+function showFallback(){ $("#fallback").style.display="block"; $("#share").style.display="none"; const st=$("#steps"); if(st) st.style.display="none"; }
+function legacyCopy(s){ const t=document.createElement("textarea"); t.value=s; t.setAttribute("readonly",""); t.style.position="fixed"; t.style.top="0"; t.style.opacity=0; t.style.fontSize="16px"; document.body.appendChild(t); t.focus(); t.select(); try{t.setSelectionRange(0,s.length)}catch(e){} let ok=false; try{ok=document.execCommand("copy")}catch(e){} t.remove(); return ok; }
+function adresseKopieren(){ const ok=legacyCopy(C.m); try{ if(navigator.clipboard) navigator.clipboard.writeText(C.m).catch(()=>{}); }catch(e){} return ok || !!navigator.clipboard; }
 function logoReady(){ try{ if(logoImg && logoImg.naturalWidth){ const c=document.createElement("canvas"); c.width=1;c.height=1; const x=c.getContext("2d"); x.drawImage(logoImg,0,0); x.getImageData(0,0,1,1); return logoImg; } }catch(e){} return null; } // ohne CORS: Logo nur auf der Seite, im PDF Emblem
 function blankSig(){ const c=document.createElement("canvas"); c.width=10;c.height=3; const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,10,3); return canvasJpeg(c); }
-function done(){ $(`[data-s="X"]`).innerHTML=`<div class="done"><div class="mk"></div><h2>Vielen Dank!</h2><p class="lead" style="margin-top:8px">Ihr Antrag wurde an Ihre Mail-App übergeben. Bitte prüfen Sie, ob er im Ordner „Gesendet“ liegt.<br><br>Empfänger: <b>${esc(C.m)}</b></p></div>`; }
+function done(){ $(`[data-s="X"]`).innerHTML=`<div class="done"><div class="mk"></div><h2>Vielen Dank!</h2><p class="lead" style="margin-top:8px">Ihr Antrag wurde an Ihre Mail-App übergeben. Bitte prüfen Sie, ob er im Ordner „Gesendet“ liegt.<br><br>Empfänger: <b>${esc(C.m)}</b><br><span style="font-size:13px">War das Feld „An“ leer? Die Adresse ist kopiert – einfach einfügen.</span></p></div>`; }
 
 /* Schnittstelle für die Perlage-App (WKWebView-Vorschau): Muster-PDF als Base64 */
 window.PerlageAntrag = {
