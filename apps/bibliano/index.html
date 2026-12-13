@@ -35,7 +35,7 @@ details{border-top:1px solid #E4DCCB;padding:12px 0}details summary{cursor:point
 footer{padding-block:36px;font-size:14px;color:var(--grau)}
 .bilder{background:var(--papier);padding-block:40px 20px}
 .bilder figure{margin:0 auto 28px;max-width:1100px;padding-inline:max(16px,env(safe-area-inset-left,0px))}
-.bilder img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 30px 60px -34px rgba(29,78,87,.55)}
+.bilder .wrap{margin-bottom:24px}.bilder .wrap p{color:var(--grau)}.bilder img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 30px 60px -34px rgba(29,78,87,.55)}
 .warum{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:8px}
 .warum div{background:#fff;border:1px solid #E4DCCB;border-radius:16px;padding:18px 18px 14px}
 .warum b{display:block;color:var(--petrol);font-size:18px;margin-bottom:4px}
@@ -45,7 +45,7 @@ footer{padding-block:36px;font-size:14px;color:var(--grau)}
 <body>
 <div class="leiste"><div class="wrap">
 <a href="/apps/">‹ Alle Apps</a>
-<nav><a href="#warum">Warum</a><a href="#funktionen">Funktionen</a><a href="#support">Support</a><a href="#datenschutz">Datenschutz</a><a href="#impressum">Impressum</a></nav>
+<nav><a href="#warum">Warum</a><a href="#mac">Mac</a><a href="#funktionen">Funktionen</a><a href="#support">Support</a><a href="#datenschutz">Datenschutz</a><a href="#impressum">Impressum</a></nav>
 </div></div>
 
 <header class="kopf" id="start"><div class="wrap">
@@ -59,6 +59,7 @@ footer{padding-block:36px;font-size:14px;color:var(--grau)}
 
 <main>
 <section class="bilder" aria-label="Bibliano in Bildern"><figure><img src="store-1.jpg" alt="Ausleihen mit zwei Scans" width="1376" height="1032" loading="eager"></figure><figure><img src="store-2.jpg" alt="Jedes Buch hat seinen Platz – farbige Regale" width="1376" height="1032" loading="eager"></figure><figure><img src="store-3.jpg" alt="Klassenzimmer für jede Klasse" width="1376" height="1032" loading="lazy"></figure><figure><img src="store-4.jpg" alt="Erinnerungen auf Knopfdruck" width="1376" height="1032" loading="lazy"></figure><figure><img src="store-5.jpg" alt="Büchereidienst mit eigener PIN" width="1376" height="1032" loading="lazy"></figure><figure><img src="store-6.jpg" alt="Einmal 129 €, kein Abo – Bibliano Scan fürs iPhone kostenlos" width="1376" height="1032" loading="lazy"></figure></section>
+<section class="bilder" id="mac" aria-label="Bibliano auf dem Mac"><div class="wrap"><h2>Auch auf dem Mac.</h2><p>Bibliano läuft auf dem iPad und auf dem Mac – mit derselben Ausleihe, denselben Regalen und Klassenzimmern.</p></div><figure><img src="mac-1.jpg" alt="Ausleihen mit zwei Scans – am Mac" width="1440" height="900" loading="lazy"></figure><figure><img src="mac-2.jpg" alt="Farbige Regale mit Covern – der ganze Bestand" width="1440" height="900" loading="lazy"></figure><figure><img src="mac-3.jpg" alt="Klassenzimmer für jede Klasse" width="1440" height="900" loading="lazy"></figure><figure><img src="mac-4.jpg" alt="Erinnerungen auf Knopfdruck" width="1440" height="900" loading="lazy"></figure><figure><img src="mac-5.jpg" alt="Büchereidienst mit eigener PIN" width="1440" height="900" loading="lazy"></figure></section>
 <section id="warum"><div class="wrap">
 <h2>Warum Bibliano?</h2>
 <div class="warum">
