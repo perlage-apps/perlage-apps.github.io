@@ -2,238 +2,229 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Perlage Games – Rommé, Skat, Solitär & Schach</title>
-<meta name="description" content="Rommé, Skat, Doppelkopf, Patiencen, Schach, Mühle, Mahjong und mehr – mit täglicher Herausforderung, ohne Konto und ohne fremde Werbung.">
-<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perlage Games – Skat, Schafkopf, Bridge, Solitär & Flipper</title>
+<meta name="description" content="27 Klassiker in einer edlen App: Skat, Schafkopf, Doppelkopf, Bridge, Solitär, Schach, Mahjong, Flipper und Snake. Ohne Konto und ohne fremde Werbung.">
+<meta name="theme-color" content="#07130E">
+<link rel="canonical" href="https://perlage-innovation.de/perlage-games/">
+<meta property="og:title" content="Perlage Games – 27 Spiele. Eine App."><meta property="og:description" content="Skat, Schafkopf, Bridge, Solitär, Schach, Flipper und mehr. Ohne Konto, ohne fremde Werbung."><meta property="og:image" content="https://perlage-innovation.de/perlage-games/teilen.jpg"><meta property="og:url" content="https://perlage-innovation.de/perlage-games/"><meta property="og:type" content="website">
+<link rel="icon" href="icon.png?v=2">
+<link rel="preload" href="playfair.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--held1:#0E4D39;--held2:#1E3428;--ht:#FFFFFF;--hn:rgba(255,255,255,.78);--ak:#D4B483;--ak-text:#7E5F28;--grund:#F5F6F8;--weiss:#FFFFFF;--text:#1D2733;--neben:#525D6E;--linie:#DDE2E8;color-scheme:light}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--grund);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--ak-text)}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+@font-face{font-family:"Playfair P";src:url(playfair.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--nacht:#07130E;--gruen:#0D2D21;--perle:#F7F3EA;--leise:#B9C4BB;--gold:#E3C38A;--rubin:#C22B45;--linie:rgba(227,195,138,.24);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--nacht)}
+body{margin:0;background:var(--nacht);color:var(--perle);font:18px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[lang=de] [data-l=en],html[lang=en] [data-l=de]{display:none!important}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--gold)}p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(24px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-right,0px))}
+.schmal{max-width:820px}
+h1,h2,.paket h3,.preis,.pano figcaption,.knoepfe button{font-family:"Playfair P",Georgia,serif;font-weight:800;font-variant-numeric:lining-nums}
+h1 b,h2 b,.pano b{font-weight:800;color:var(--gold)}
+h2{margin:0;font-size:clamp(38px,5.6vw,76px);line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+section{position:relative}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+
 /* Leiste */
-.leiste{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--held1) 88%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(127,127,127,.18);color:var(--ht);padding-top:env(safe-area-inset-top,0px)}
-.leiste .wrap{display:flex;align-items:center;gap:14px 26px;min-height:52px}
-.leiste a{color:var(--ht);text-decoration:none}
-.zurueck{font-size:15px;opacity:.85;white-space:nowrap}.zurueck:hover{opacity:1}
-.leiste .name{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;white-space:nowrap}
-.leiste .name img,.leiste .name svg{width:26px;height:26px;border-radius:6px}
-.leiste nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14px}
-.leiste nav a{opacity:.8}.leiste nav a:hover{opacity:1}
-.leiste .laden{color:var(--ak);opacity:1;font-weight:600}
-.lang{display:flex;gap:4px}.lang button{background:none;border:1px solid rgba(127,127,127,.4);color:var(--ht);font:inherit;font-size:13px;padding:3px 9px;cursor:pointer}.lang button[aria-pressed="true"]{background:var(--ak);border-color:var(--ak);color:#14181D}
+.leiste{position:sticky;top:0;z-index:30;background:rgba(7,19,14,.72);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);padding-top:env(safe-area-inset-top,0px)}
+.leiste .wrap{display:flex;align-items:center;gap:24px;min-height:56px;font-size:15px}
+.leiste a{color:var(--perle);text-decoration:none;white-space:nowrap}
+.zurueck,.leiste .m{opacity:.78}.zurueck:hover,.leiste .m:hover{opacity:1}
+.name{display:flex;align-items:center;gap:10px;font-weight:600}.name img{border-radius:7px}
+.leiste nav{margin-left:auto;display:flex;align-items:center;gap:22px}
+.leiste .laden{background:var(--gold);color:#1B1408;font-weight:650;padding:6px 16px;border-radius:99px}
+.lang{display:flex}.lang button{background:none;border:0;color:var(--perle);opacity:.55;font:inherit;font-size:14px;padding:8px 6px;cursor:pointer}.lang button[aria-pressed=true]{opacity:1;color:var(--gold);font-weight:650}
+
 /* Kopf */
-.held{background:linear-gradient(180deg,var(--held1),var(--held2));color:var(--ht);overflow:hidden}
-.held{position:relative}.held>.wrap{position:relative;z-index:1}
-.held-icon{display:block;width:88px;height:88px;border-radius:22%;margin:0 0 22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45),0 0 0 1px rgba(127,127,127,.15)}
-.wz{position:absolute;z-index:0;right:-4vw;top:50%;width:min(78vw,900px);aspect-ratio:1;transform:translateY(-46%) rotate(-8deg);background:var(--ht);opacity:.07;-webkit-mask:url(wasserzeichen.png) center/contain no-repeat;mask:url(wasserzeichen.png) center/contain no-repeat;pointer-events:none}
-.held.dunkel .wz{opacity:.08}
-@media(max-width:760px){.held-icon{width:68px;height:68px;margin-bottom:16px}.wz{width:120vw;right:-30vw;top:30%;opacity:.06}}
-.held .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:end;padding-top:72px}
-.held .text{padding-bottom:80px;min-width:0}
-.held .symbol{width:84px;height:84px;border-radius:19px;margin-bottom:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.held .symbol.svg{background:#fff;padding:16px;display:flex}.held .symbol svg{width:100%;height:100%}
-.augenbraue{margin:0 0 14px;color:var(--ak);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
-.held:not(.dunkel) .augenbraue{color:var(--ak-text)}
-.held h1{margin:0 0 18px;font-size:clamp(44px,7vw,72px);line-height:1.02;font-weight:700;letter-spacing:-.03em}
-.held .lead{margin:0 0 30px;font-size:clamp(18px,2.2vw,21px);color:var(--hn);max-width:34em}
-.aktion{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}
-.aktion a{font-size:19px;font-weight:600;text-decoration:none;color:var(--ak)}.held:not(.dunkel) .aktion a{color:var(--ak-text)}
-.aktion a.zweit{color:var(--ht)!important;font-weight:500}
-.aktion a::after{content:" \203A"}
-.as-link{display:inline-flex!important;align-items:center;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;line-height:0}
-.as-link::after{content:none!important;display:none!important}.as-link:hover{opacity:.85;text-decoration:none!important}
-.as-badge{height:44px;width:auto;display:block}.aktion a:hover{text-decoration:underline;text-underline-offset:4px}
-.aktion .bald{font-size:15px;font-weight:600;border:1px solid currentColor;padding:6px 12px;color:var(--ak)}
-.held:not(.dunkel) .aktion .bald{color:var(--ak-text)}
-.held .klein{margin:22px 0 0;font-size:14px;color:var(--hn)}
-.geraete{display:flex;justify-content:center;align-items:flex-end;gap:0;min-width:0}
-.geraet{border:7px solid #0E1012;background:#0E1012;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
-.flach{display:block;max-width:100%;height:auto;box-shadow:0 30px 70px -28px rgba(20,18,60,.45)}.flach.frei{box-shadow:none}
-.geraete .flach{max-height:600px;width:auto;margin-bottom:-56px}
-.ablauf-teil{padding:120px 0 40px}.ablauf-teil h2{text-align:center}.ablauf-teil .unter{text-align:center;color:var(--neben);max-width:640px;margin:14px auto 48px;font-size:19px}
-.ablauf-teil .gross{width:100%;height:auto;border:1px solid var(--linie);box-shadow:0 40px 80px -40px rgba(20,18,60,.35)}
-.schritte{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;padding:0;margin:40px 0 0}
-.schritte li{counter-increment:s;font-size:15px;line-height:1.4;color:var(--text)}.schritte li::before{content:counter(s);display:block;font-weight:700;color:var(--ak);font-size:22px;margin-bottom:6px}
-.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--linie);border:1px solid var(--linie);margin-top:64px}.zwei > div{background:var(--weiss);padding:36px 34px}.zwei h3{margin:0 0 12px;font-size:21px}.zwei ul{margin:0;padding-left:1.1em}.zwei li{margin:6px 0}
-.tipp{margin-top:28px;padding:20px 24px;border-left:3px solid var(--ak);background:var(--weiss);font-size:16px}
-.geraet.hoch{border-radius:38px;width:min(270px,48%)}
-.geraet.hoch.tablet{border-radius:22px;width:min(330px,60%)}
-.geraet.quer{border-radius:30px;width:100%}
-.geraet.quer.tablet{border-radius:20px}
-.geraete .geraet{margin-bottom:-56px}
-.geraete .geraet.hoch + .geraet.hoch{margin-left:-34px;margin-bottom:-90px;width:min(230px,42%);position:relative;z-index:-0}
-.geraete .geraet.hoch:first-child{position:relative;z-index:1}
-.geraete .geraet.quer{margin-bottom:-40px}
-/* Geschenk */
-.geschenk{display:flex;gap:16px;align-items:center;padding:20px 24px;margin:48px 0 0;color:#F7EDE6;background:#5E1020;border:1px solid rgba(212,180,131,.55)}
-.geschenk .schleife{flex:none;width:36px;height:36px}.geschenk p{margin:0;font-size:16px}.geschenk strong{color:#F3E3C3}
-/* Abschnitte */
-section{padding:104px 0}
-h2{margin:0 0 14px;font-size:clamp(32px,4.6vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.025em}
-.einleitung{margin:0 0 44px;font-size:clamp(18px,2vw,20px);color:var(--neben);max-width:40em}
-.zeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.zeile + .zeile{margin-top:104px}
-.zeile.rechts .bild{order:2}
-.zeile .bild{display:flex;justify-content:center;min-width:0}
-.zeile .bild .geraet.hoch{width:min(290px,72%)}
-.zeile .bild .geraet.hoch.tablet{width:min(380px,90%)}
-.zeile .augenbraue{color:var(--ak-text)}
-.zeile h3{margin:0 0 14px;font-size:clamp(28px,3.4vw,36px);line-height:1.15;font-weight:700;letter-spacing:-.02em}
-.zeile p{margin:0;font-size:18px;color:var(--neben)}
-#funktionen:has(.galerie) h2{text-align:center;font-size:clamp(34px,5vw,56px);letter-spacing:-.025em;margin-bottom:40px}
-.galerie{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(16px,calc((100vw - 1120px)/2));padding:4px max(16px,calc((100vw - 1120px)/2)) 28px;margin:0 calc(50% - 50vw);scrollbar-width:none}
-.galerie::-webkit-scrollbar{display:none}
-.hl{margin:0;flex:none;width:min(372px,82vw);height:600px;scroll-snap-align:start;border-radius:28px;background:var(--weiss);border:1px solid var(--linie);overflow:hidden;display:flex;flex-direction:column}
-.hl figcaption{padding:32px 30px 0;font-size:19px;line-height:1.4;color:var(--neben);font-weight:500}
-.hl figcaption strong{color:var(--text);font-weight:700}
-.hl-bild{margin-top:auto;height:360px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
-.hl-bild .geraet{width:auto!important;height:420px!important;max-width:none;margin:0!important;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
-.hl-bild .geraet.tablet,.hl-bild .geraet.quer{height:auto!important;width:88%!important}
-@media (max-width:620px){.hl{height:540px}.hl figcaption{font-size:17px;padding:26px 24px 0}.hl-bild{height:320px}.hl-bild .geraet{height:380px!important}}
-.karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--linie);border:1px solid var(--linie);margin-top:88px}
-.karten > div{background:var(--weiss);padding:30px 28px}
-.karten .nr{margin:0 0 10px;font-size:30px;font-weight:700;color:var(--ak-text)}
-.karten p{margin:0;color:var(--neben)}
-.band{background:linear-gradient(180deg,var(--held1),var(--held2));color:var(--ht)}
-.band .wrap{max-width:860px;text-align:center}
-.band .augenbraue{color:var(--ak)}.band:not(.dunkel) .augenbraue{color:var(--ak-text)}
-.band h2{font-size:clamp(30px,4.2vw,40px)}.band p{margin:0 auto;font-size:19px;color:var(--hn);max-width:36em}
-.band .fein{margin-top:22px;font-size:15px}
-.mitte{text-align:center}.mitte .einleitung{margin-left:auto;margin-right:auto}
-.preise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--linie);border:1px solid var(--linie);text-align:left}
-.preise > div{background:var(--weiss);padding:30px 28px;display:flex;flex-direction:column;gap:10px}
-.preise h3{margin:0;font-size:20px}.preise p{margin:0;color:var(--neben);font-size:16px}
-.preise .hervor{outline:2px solid var(--ak-text);outline-offset:-2px}
-.hinweis{margin:22px auto 0;font-size:14px;color:var(--neben);max-width:46em}
-details{border-top:1px solid var(--linie);padding:20px 0}details:last-of-type{border-bottom:1px solid var(--linie)}
-summary{font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}summary::after{content:"+";font-weight:300;font-size:24px;line-height:1;color:var(--ak-text);transition:transform .25s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{margin:12px 0 0;color:var(--neben)}
-.fragen{max-width:820px}
-.support{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--linie);border:1px solid var(--linie)}
-.support > div{background:var(--weiss);padding:40px 36px}
-.support > div:last-child{background:linear-gradient(180deg,var(--held1),var(--held2));color:var(--ht)}
-.support h3{margin:0 0 10px;font-size:26px}.support p{margin:0 0 14px;color:var(--neben)}.support > div:last-child p{color:var(--hn)}
-.support .mail{font-size:19px;font-weight:600;text-decoration:none;word-break:break-word}.support .mail::after{content:" \203A"}
-.support > div:last-child .aktion a{font-size:18px}
-.ds{max-width:860px}
-.ds h2{font-size:32px}
-.ds ol,.ds ul{padding-left:22px}.ds li{margin:8px 0;color:var(--text)}
-.ds .fein,.ds p{color:var(--neben);font-size:15px}
-.roh h3{margin:28px 0 8px;font-size:18px}.roh h3:first-child{margin-top:0}.roh p,.roh li{color:var(--neben)}
-.roh .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--linie);border:1px solid var(--linie);margin-bottom:28px}
-.roh .grid .card{background:var(--weiss);padding:28px;color:var(--neben)}.roh .grid .card h3{margin:0 0 8px;color:var(--text);font-size:20px}
-.roh > .card,.roh .card:not(.grid .card){background:var(--weiss);border:1px solid var(--linie);padding:32px;margin-bottom:24px}
-.roh .muted{color:var(--neben);font-size:15px}
-footer{background:#14213D;color:#AEB8C9;font-size:14px;padding-block:34px calc(34px + env(safe-area-inset-bottom,0px))}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:space-between;align-items:center}
-footer a{color:#E8ECF3;text-decoration:none}footer a:hover{text-decoration:underline}
-footer .absender{display:flex;align-items:center;gap:10px}footer .absender svg{width:18px;height:auto}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
-[data-l]{display:none}html[lang="de"] [data-l="de"],html[lang="en"] [data-l="en"]{display:revert}
-html:not([lang="en"]) [data-l="de"]{display:revert}
-.schwebt{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.25,.1,.25,1),transform .9s cubic-bezier(.16,1,.3,1)!important}.schwebt.da{opacity:1;transform:none}
-@keyframes auftauchen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.held .text > *,.held .geraete{animation:auftauchen .9s cubic-bezier(.16,1,.3,1) both}.held .text > :nth-child(2){animation-delay:.08s}.held .text > :nth-child(3){animation-delay:.16s}.held .text > :nth-child(4){animation-delay:.24s}.held .geraete{animation-delay:.2s}
-@media (max-width:900px){.leiste nav a:not(.laden){display:none}.held .wrap{grid-template-columns:1fr;padding-top:48px;gap:8px}.held .text{padding-bottom:24px}.geraete{padding-bottom:0}
-.schritte{grid-template-columns:repeat(2,minmax(0,1fr))}.zwei{grid-template-columns:1fr}.ablauf-teil{padding:80px 0 24px}.zeile{grid-template-columns:1fr;gap:32px}.zeile.rechts .bild{order:0}.zeile + .zeile{margin-top:80px}section{padding:80px 0}.support{grid-template-columns:1fr}.support > div{padding:32px 24px}}
-@media (max-width:520px){.leiste .name span{display:none}.geraete .geraet.hoch{width:58%}.geraete .geraet.hoch + .geraet.hoch{width:48%}.geschenk{align-items:flex-start}}
-@media (prefers-reduced-motion:reduce){.held .text > *,.held .geraete{animation:none}html{scroll-behavior:auto}}
+.held{position:relative;height:max(660px,min(calc(100svh - 56px),940px));overflow:clip;isolation:isolate}
+.held::before{content:"";position:absolute;inset:0;z-index:-2;background:url(w-theater.webp) 50% 34%/cover}
+.held::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,19,14,.2),rgba(7,19,14,.1) 45%,var(--nacht) 98%),linear-gradient(90deg,rgba(7,19,14,.86),rgba(7,19,14,.35) 52%,transparent 75%)}
+.held .wrap{position:relative;z-index:3;height:100%;display:flex;align-items:center}
+.held .text{max-width:560px;padding-bottom:9vh}
+h1{margin:0;font-size:clamp(56px,8.6vw,124px);line-height:.98;letter-spacing:-.02em}
+h1 b{display:block}
+.lead{margin:26px 0 30px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:#E4E3D8;max-width:26em}
+.badge{display:inline-block}.badge img{height:54px;width:auto}.badge:hover{opacity:.86}
+.bald{margin-top:20px;font-size:15px;color:var(--gold);max-width:30em}
+.kette{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.kopf{position:absolute;z-index:2;width:clamp(330px,43vw,690px);right:max(2vw,calc(50vw - 660px));top:23%;filter:drop-shadow(0 34px 34px rgba(0,0,0,.55))}
+
+/* Panorama */
+.pano{padding:7vh 0 0}
+.steh{overflow:hidden}
+.zug{display:flex;width:max-content;will-change:transform}
+.zug:focus-visible{outline-offset:-4px}
+.pano figure{margin:0;flex:none;width:calc(var(--h,70vh)*.572)}
+.pano figcaption{height:3.7em;padding:0 8%;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-size:clamp(23px,calc(var(--h,70vh)*.047),36px);line-height:1.14;padding-bottom:.5em}
+.pano figcaption b{display:block}
+.pano img{width:100%;height:var(--h,70vh);-webkit-mask:linear-gradient(transparent,#000 9%,#000 90%,transparent);mask:linear-gradient(transparent,#000 9%,#000 90%,transparent)}
+@media(min-width:900px) and (prefers-reduced-motion:no-preference){.pano.fest{height:var(--weg)}.pano.fest .steh{position:sticky;top:56px;height:calc(100vh - 56px);display:flex;align-items:center}}
+.pano:not(.fest) .steh{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.pano:not(.fest) .steh::-webkit-scrollbar{display:none}
+.pano:not(.fest) figure{scroll-snap-align:center}
+
+/* Spiele */
+.spiele{padding:clamp(90px,13vw,180px) 0;background:radial-gradient(ellipse 80% 55% at 50% 42%,rgba(7,19,14,0),var(--nacht) 100%),url(w-tuch.webp) 50%/cover}
+.spiele::before,.gaeste::before{content:"";position:absolute;inset:0 0 auto;height:160px;background:linear-gradient(var(--nacht),transparent)}
+.spiele .wrap{position:relative}
+.reihe{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:130px minmax(0,1fr);gap:24px}
+.reihe h3{margin:0;padding-top:46px;font-size:19px;font-weight:600;color:var(--gold)}
+.reihe ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 18px}
+.reihe li{text-align:center;font-size:17px;font-weight:550;line-height:1.25}
+.reihe img{width:min(100%,168px);margin:0 auto 8px;filter:drop-shadow(0 16px 14px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.2,.9,.25,1.2)}
+@media(hover:hover){.reihe li:hover img{transform:translateY(-12px) scale(1.07) rotate(-2deg)}}
+
+/* Mitspieler */
+.gaeste{padding:clamp(80px,11vw,150px) 0;background:linear-gradient(rgba(7,19,14,.55),rgba(7,19,14,.5) 60%,var(--nacht)),url(w-salon.webp) 50% 60%/cover}
+.gaeste .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,5vw,80px);align-items:center}
+.satz p,.gebot p,.snake p{margin-top:20px;font-size:21px;line-height:1.45;color:#DAD9CD}
+.bilder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bilder figure{margin:0}.bilder figure:nth-child(2){transform:translateY(-34px)}
+.bilder img{width:100%;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 7px rgba(7,19,14,.75),0 0 0 8px var(--linie),0 30px 50px -12px rgba(0,0,0,.8)}
+.bilder figcaption{margin-top:24px;text-align:center;font-size:17px;line-height:1.35;color:#DAD9CD}.bilder b{display:block;font-size:22px;color:var(--perle)}
+
+/* Gebot */
+.gebot{padding:clamp(90px,12vw,170px) 0}
+.gebot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.karte{background:var(--perle);color:#17211B;border-radius:22px;padding:clamp(22px,3vw,40px);box-shadow:0 50px 90px -40px #000}
+.knoepfe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.knoepfe button{border:1.5px solid #D9D2C0;background:#fff;color:#17211B;border-radius:14px;font-size:clamp(26px,3vw,40px);line-height:1;padding:.62em 0;cursor:pointer;transition:transform .25s,background .25s,color .25s}
+.knoepfe i{font-style:normal;margin-left:.06em}.knoepfe .rot{color:var(--rubin)}
+.knoepfe button:hover{transform:translateY(-4px)}
+.knoepfe button[aria-pressed=true]{background:var(--gruen);border-color:var(--gruen);color:var(--perle)}.knoepfe [aria-pressed=true] .rot{color:#FF8FA2}
+.antwort{min-height:6.2em;margin-top:26px}.gebot .antwort p{margin:0;color:#26332B;font-size:clamp(20px,1.9vw,24px)}
+
+/* Flipper */
+.flipper{padding:20px 0 clamp(80px,10vw,140px)}
+.tische{display:flex;gap:10px;height:min(74vh,720px);margin-top:44px;padding-inline:10px}
+.tisch{flex:1 1 0;min-width:0;border:0;padding:0;position:relative;border-radius:18px;background:#111 50% 50%/cover;cursor:pointer;overflow:hidden;transition:flex-grow .8s cubic-bezier(.2,.8,.2,1);color:var(--perle);font:inherit}
+.tisch::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(4,10,8,.88));opacity:.35;transition:opacity .5s}
+.tisch span{position:absolute;z-index:1;left:22px;right:10px;bottom:20px;text-align:left;font-size:clamp(20px,2vw,28px);font-weight:650;line-height:1.15;opacity:0;transition:opacity .3s}
+.tisch span span{position:static;opacity:inherit;font-size:inherit}
+.tisch.an{flex-grow:4.4}.tisch.an::after{opacity:1}.tisch.an span{opacity:1;transition-delay:.35s}
+
+/* Snake */
+.snake{height:min(92vh,820px);overflow:hidden;background:url(w-bucht.webp) 0 0/520px;cursor:crosshair}
+.snake::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--nacht),transparent 22%,transparent 78%,var(--nacht))}
+.snake canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.snake .wrap{position:relative;z-index:2;pointer-events:none;padding-top:clamp(70px,9vw,120px);text-shadow:0 2px 22px rgba(0,0,0,.75)}
+.snake p{max-width:27em}.snake .stand{color:var(--gold);font-weight:650;font-variant-numeric:tabular-nums}
+
+/* Pakete */
+.pakete{padding:clamp(80px,11vw,150px) 0 clamp(70px,9vw,120px)}
+.drei{display:grid;grid-template-columns:1fr 1fr 1.15fr;margin-top:56px;border:1px solid var(--linie);border-radius:26px;overflow:hidden}
+.paket{padding:clamp(26px,3vw,42px);border-right:1px solid var(--linie)}.paket:last-child{border:0}
+.paket h3{margin:0;font-size:26px}.preis{margin-top:18px;font-size:clamp(34px,3.6vw,48px);line-height:1.1;color:var(--gold)}.preis small{font:400 17px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--leise)}
+.oder{margin-top:8px;font-size:16px;color:var(--leise)}
+.paket ul{margin:24px 0 0;padding:0;list-style:none}.paket li{padding:9px 0 9px 30px;position:relative;line-height:1.4}
+.paket li::before{content:"";position:absolute;left:0;top:13px;width:16px;height:16px;background:url(perle.webp) center/cover}
+.gc{background:linear-gradient(150deg,rgba(7,19,14,.35),rgba(7,19,14,.86)),url(w-seide.webp) 50%/cover}
+.einzeln{margin-top:26px;font-size:16px;color:var(--leise);max-width:62em}
+
+/* Support, Datenschutz */
+.ruhig{padding:0 0 clamp(60px,8vw,100px)}
+.ruhig h2{font-size:clamp(30px,4vw,48px);margin-bottom:28px}
+.ruhig .card a{white-space:nowrap}.ruhig .card>p:first-child{font-size:20px;margin-bottom:20px}
+details{border-top:1px solid var(--linie)}.card details:last-of-type{border-bottom:1px solid var(--linie)}
+summary{cursor:pointer;padding:18px 34px 18px 0;font-size:19px;font-weight:550;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px;font-weight:300;color:var(--gold);transition:transform .3s}details[open]>summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:#D3D5CA;max-width:44em}
+.alles{border-bottom:1px solid var(--linie)}.alles h3{margin:22px 0 6px;font-size:18px}.alles p{padding:0;font-size:17px}.alles .card{padding-bottom:26px}
+
+footer{border-top:1px solid var(--linie);padding:30px 0 calc(34px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--leise)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+.absender{display:flex;align-items:center;gap:10px}footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}footer nav a{color:var(--leise);text-decoration:none}footer nav a:hover{color:var(--perle)}
+
+@media(max-width:980px){.leiste .m{display:none}.gaeste .wrap,.gebot .wrap{grid-template-columns:1fr}.bilder{margin-top:40px}.drei{grid-template-columns:1fr}.paket{border-right:0;border-bottom:1px solid var(--linie)}.reihe{grid-template-columns:1fr;gap:18px}.reihe h3{padding:0}}
+@media(min-width:701px) and (max-width:980px){.held .text{max-width:47vw}h1{font-size:8.4vw}.kopf{width:46vw}}
+@media(max-width:700px){
+body{font-size:17px}.zurueck span{display:none!important}.zurueck{font-size:26px;line-height:1;padding:6px 4px}.leiste .wrap{gap:12px}.leiste nav{gap:10px}
+.held{height:auto;min-height:calc(100svh - 56px);padding-bottom:40px}.held .wrap{align-items:flex-start;padding-top:min(88vw,390px)}.held .text{padding-bottom:0}.held::after{background:linear-gradient(180deg,rgba(7,19,14,.15),rgba(7,19,14,.72) 52%,var(--nacht) 92%)}
+.kopf{width:88vw;right:3vw;top:20px}h1{font-size:clamp(54px,17vw,84px)}.lead{margin:18px 0 24px}
+.pano{--h:128vw;padding-top:20px}.pano figure{width:73vw}
+.reihe ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 10px}.reihe li{font-size:15px}
+.bilder{gap:10px}.bilder figcaption{font-size:14px}.bilder b{font-size:19px}.bilder img{border-width:2px}
+.tische{flex-direction:column;height:auto;gap:8px}.tisch{flex:none;height:74px;transition:height .7s cubic-bezier(.2,.8,.2,1)}.tisch.an{height:108vw}.tisch span{opacity:1;bottom:22px}.tisch.an span{transition-delay:0s}.tisch::after{opacity:1;background:linear-gradient(rgba(4,10,8,.2),rgba(4,10,8,.6))}
+.antwort{min-height:9em}.snake{height:640px}.satz p,.gebot p,.snake p{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="leiste"><div class="wrap">
-<a class="zurueck" href="../apps/">‹ Alle Apps</a>
-<a class="name" href="#start"><img src="icon.png" alt=""><span>Perlage Games</span></a>
-<nav><a href="#funktionen">Funktionen</a><a href="#support">Support</a><a href="#datenschutz">Datenschutz</a><a class="laden" href="https://apps.apple.com/de/app/id6835851725">Laden</a><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-set="de">DE</button><button type="button" data-set="en">EN</button></div></nav>
+<a class="zurueck" href="../apps/">‹ <span data-l="de">Alle Apps</span><span data-l="en">All apps</span></a>
+<a class="name" href="#start"><img src="icon.png?v=2" alt="" width="28" height="28"><span>Perlage Games</span></a>
+<nav><a class="m" href="#spiele"><span data-l="de">Spiele</span><span data-l="en">Games</span></a><a class="m" href="#pakete"><span data-l="de">Preise</span><span data-l="en">Prices</span></a><a class="m" href="#support">Support</a><a class="m" href="#datenschutz"><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span></a><a class="laden" href="https://apps.apple.com/de/app/id6835851725"><span data-l="de">Laden</span><span data-l="en">Get</span></a><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-set="de">DE</button><button type="button" data-set="en">EN</button></div></nav>
 </div></div>
 
-<header class="held dunkel" id="start"><div class="wrap">
+<header class="held" id="start">
+<canvas class="kette" aria-hidden="true"></canvas>
+<div class="wrap">
 <div class="text">
-<img class="held-icon" src="icon.png" alt="" width="88" height="88"><p class="augenbraue"><span data-l="de">25 Spieleklassiker · iPhone und iPad</span><span data-l="en">25 classic games · iPhone and iPad</span></p>
-<h1>Perlage Games</h1>
-<p class="lead"><span data-l="de">25 zeitlose Karten-, Brett- und Denkspiele in einer edlen App – ohne Konto und ohne fremde Werbung.</span><span data-l="en">25 timeless card, board and puzzle games in one elegant app – no account and no third-party ads.</span></p>
-<div class="aktion"><a class="as-link" href="https://apps.apple.com/de/app/id6835851725"><img class="as-badge" src="/bilder/app-store-badge-de.svg" alt="Laden im App Store" width="135" height="40"></a><a class="zweit" href="#funktionen"><span data-l="de">Was die App kann</span><span data-l="en">What the app does</span></a></div>
-
+<h1><span data-l="de"><b>27 Spiele.</b> Eine App.</span><span data-l="en"><b>27 games.</b> One app.</span></h1>
+<p class="lead"><span data-l="de">Skat, Bridge, Solitär, Schach, Flipper. Edel gestaltet, ohne Konto und ohne fremde Werbung.</span><span data-l="en">Bridge, solitaire, chess, pinball. Beautifully made, with no account and no third-party ads.</span></p>
+<a class="badge" href="https://apps.apple.com/de/app/id6835851725"><img src="/bilder/app-store-badge-de.svg" alt="Laden im App Store" width="150" height="50"></a>
+<p class="bald" data-bald><span data-l="de">Das große Update 1.1 erscheint in Kürze.</span><span data-l="en">The big 1.1 update is coming soon.</span></p>
 </div>
-<div class="geraete"><img class="geraet quer " src="bild1.jpg" alt="Perlage Games" width="1200" height="750" loading="lazy"></div>
-</div></header>
-<section id="funktionen" class="ab-sek"><div class="wrap">
-<h2 class="ab-gross">Was Perlage Games<br><span>alles kann.</span></h2>
-<style>
-#funktionen.ab-sek{overflow:visible}
-#funktionen .ab-gross{font-size:clamp(46px,8vw,96px)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:800;text-align:left!important;margin:0 0 10px!important;max-width:none!important;text-wrap:balance}
-#funktionen .ab-gross span{color:var(--ak-text)}
-.sb{position:relative;height:calc(var(--n) * 62vh + 70vh)}
-.sb-stick{position:sticky;top:52px;height:calc(100vh - 52px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,6vw,96px);align-items:center}
-.sb-geraet{position:relative;height:min(76vh,800px);will-change:transform}
-.sb-b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(60px) scale(.94);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.sb-b.an{opacity:1;transform:none}
-.sb-b.weg{opacity:0;transform:translateY(-60px) scale(.94)}
-.sb-b img{max-height:100%!important;max-width:100%!important;width:auto!important;height:auto!important;margin:0!important}
-.sb-b img.flach{border-radius:28px;box-shadow:0 50px 80px -40px rgba(0,0,0,.4)}
-.sb-b img.geraet{border-width:10px;box-shadow:0 50px 90px -40px rgba(0,0,0,.5)}
-.sb-b img.geraet.hoch{border-radius:52px}
-.sb-b img.geraet.quer{border-radius:36px}
-.sb-seite{max-width:380px}
-.sb-punkte{display:flex;gap:14px;margin-bottom:26px}
-.sb-punkte span{font-size:14px;font-weight:800;letter-spacing:.08em;color:#C7C7CC;transition:color .4s}
-.sb-punkte span.an{color:var(--ak-text)}
-.sb-texte{position:relative;min-height:240px}
-.sb-t{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.sb-t{transition:opacity .25s ease,transform .4s ease}.sb-t.an{opacity:1;transform:none;transition:opacity .6s ease .25s,transform .8s cubic-bezier(.2,.8,.2,1) .25s}
-.sb-t h3{margin:0 0 14px;font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
-.sb-t p{margin:0;font-size:clamp(18px,1.9vw,21px);line-height:1.5;font-weight:600;color:#86868B;letter-spacing:-.01em}
-@media(max-width:760px){.sb{height:calc(var(--n) * 60vh + 60vh)}.sb-stick{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:18px}.sb-geraet{height:52vh}.sb-seite{max-width:none}.sb-texte{min-height:170px}.sb-punkte{margin-bottom:12px}}
-@media(prefers-reduced-motion:reduce){.sb-b,.sb-t{transition:none}}
-</style>
-<script>addEventListener("DOMContentLoaded",()=>{const B=[...document.querySelectorAll(".sb")];if(!B.length)return;const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;let w=false;
-function los(){w=false;const H=innerHeight;B.forEach(sb=>{const r=sb.getBoundingClientRect(),n=+getComputedStyle(sb).getPropertyValue("--n")||1;const lauf=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-H)));const i=Math.min(n-1,Math.floor(lauf*n*0.999));
-if(sb._i!==i){sb._i=i;sb.querySelectorAll(".sb-b").forEach((e,k)=>{e.classList.toggle("an",k===i);e.classList.toggle("weg",k<i)});sb.querySelectorAll(".sb-t").forEach((e,k)=>e.classList.toggle("an",k===i));sb.querySelectorAll(".sb-punkte span").forEach((e,k)=>e.classList.toggle("an",k===i))}
-if(ruhig)return;const g=sb.querySelector(".sb-geraet");const rein=Math.min(1,Math.max(0,1-r.top/H));const e=1-Math.pow(1-rein,3);const lok=(lauf*n)%1;
-g.style.transform=`translateY(${(1-e)*120}px) scale(${.8+.2*e}) rotate(${(1-e)*-9+(lok-.5)*2.4}deg)`})}
-addEventListener("scroll",()=>{if(!w){w=true;requestAnimationFrame(los)}},{passive:true});addEventListener("resize",los);los()});</script>
-<div class="roh"><span id="spiele"></span><div class="gm"><div class="gm-held"><img src="uebersicht.jpg" alt="Perlage Games auf iPhone und iPad" loading="lazy"></div><div class="gm-raster"><div class="gm-k"><p class="gm-zahl">8</p><h3><span data-l="de">Klassiker am Kartentisch</span><span data-l="en">Classic card games</span></h3><div class="gm-chips"><span>Mau-Mau</span><span><span data-l="de">Sieben raus</span><span data-l="en">Sevens</span></span><span><span data-l="de">Schwimmen</span><span data-l="en">Thirty-One</span></span><span><span data-l="de">Herzen</span><span data-l="en">Hearts</span></span><span><span data-l="de">Rommé</span><span data-l="en">Rummy</span></span><span>Canasta</span><span>Skat</span><span>Doppelkopf</span></div></div><div class="gm-k"><p class="gm-zahl">5</p><h3><span data-l="de">Patiencen</span><span data-l="en">Solitaire</span></h3><div class="gm-chips"><span>Klondike</span><span>Spider</span><span>Four Cells</span><span><span data-l="de">Pyramide</span><span data-l="en">Pyramid</span></span><span>Golf</span></div></div><div class="gm-k"><p class="gm-zahl">5</p><h3><span data-l="de">Brettspiele</span><span data-l="en">Board games</span></h3><div class="gm-chips"><span>Four in a Row</span><span>Reversi</span><span><span data-l="de">Dame</span><span data-l="en">Checkers</span></span><span><span data-l="de">Mühle</span><span data-l="en">Mill</span></span><span><span data-l="de">Schach</span><span data-l="en">Chess</span></span></div></div><div class="gm-k"><p class="gm-zahl">7</p><h3><span data-l="de">Denkspiele</span><span data-l="en">Puzzle games</span></h3><div class="gm-chips"><span>Sudoku</span><span>Mines</span><span>Merge</span><span>Snake</span><span>Mahjong</span><span><span data-l="de">Nonogramm</span><span data-l="en">Nonogram</span></span><span><span data-l="de">Flipper</span><span data-l="en">Pinball</span></span></div></div></div><div class="gm-zwei"><div class="gm-b"><h3><span data-l="de">Jeden Tag etwas Neues.</span><span data-l="en">Something new every day.</span></h3><p><span data-l="de">Die Herausforderung des Tages ist weltweit dasselbe Spiel – mit Rangliste in Game Center. Dazu Perlen-Level, Erfolge, Statistiken, Serien mit Joker-Tag und Wochen-Events mit exklusiven Kartendesigns.</span><span data-l="en">The challenge of the day is the same game worldwide – with a Game Center leaderboard. Plus Pearl Levels, achievements, statistics, streaks with a joker day and weekly events with exclusive card designs.</span></p></div><div class="gm-b"><h3><span data-l="de">Zusammen spielen.</span><span data-l="en">Play together.</span></h3><p><span data-l="de">Brettspiele zu zweit an einem Gerät, gegen den Computer, in der Nähe ohne Internet, online über Game Center oder per SharePlay. Rommé, Skat und Doppelkopf gegen Carl, Frieda und Rudi – bei Canasta und den Brettspielen gegen Perla.</span><span data-l="en">Board games for two on one device, against the computer, nearby without internet, online via Game Center or with SharePlay. Rummy, Skat and Doppelkopf against Carl, Frieda and Rudi – and Perla in Canasta and the board games.</span></p></div></div><p class="gm-fein"><span data-l="de">In 13 Sprachen. Spielregeln zu jedem Spiel kostenlos. Optional als Einmalkauf: „Perlage Games Pro“ mit Lernmodus, der dich Zug für Zug begleitet, oder „Werbefrei“.</span><span data-l="en">In 13 languages. Rules for every game, free. Optional one-time purchases: “Perlage Games Pro” with a learning mode that guides you move by move, or “Ad-free”.</span></p></div><style>#funktionen:has(.gm){background:linear-gradient(180deg,#0E4D39 0%,#123B2C 100%);color:#F3EEE2;padding-bottom:110px}#funktionen:has(.gm) h2{color:#fff;text-align:center;font-size:clamp(34px,5vw,56px);letter-spacing:-.025em}.gm-held{margin:36px auto 56px;max-width:980px}.gm-held img{width:100%;height:auto;border-radius:26px;box-shadow:0 40px 90px -40px rgba(0,0,0,.7)}.gm-raster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.gm-k{background:rgba(255,255,255,.06);border:1px solid rgba(212,180,131,.28);border-radius:24px;padding:26px 22px}#funktionen .gm-zahl{margin:0;font-size:46px;font-weight:700;line-height:1;color:#D4B483;letter-spacing:-.03em}.gm-k h3{margin:10px 0 16px;font-size:19px;color:#fff}.gm-chips{display:flex;flex-wrap:wrap;gap:7px}.gm-chips>span{font-size:13.5px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.09);color:#E9E2D0}.gm-zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}.gm-b{background:rgba(255,255,255,.06);border:1px solid rgba(212,180,131,.28);border-radius:24px;padding:30px 28px}.gm-b h3{margin:0 0 10px;font-size:24px;color:#fff;letter-spacing:-.01em}.gm-b p{margin:0;font-size:16.5px;line-height:1.55;color:#CFE3D8}.gm-fein{margin:30px auto 0;max-width:760px;text-align:center;font-size:15px;color:#BFD6C8}@media (max-width:980px){.gm-raster{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:620px){.gm-raster,.gm-zwei{grid-template-columns:minmax(0,1fr)}}</style></div>
+</div>
+<img class="kopf" src="kopf.webp" alt="Perlenschlange mit goldener Krone" width="1138" height="830" fetchpriority="high">
+</header>
+
+<main>
+<section class="pano" aria-label="Perlage Games"><div class="steh"><div class="zug" tabindex="0"><figure><figcaption><span data-l="de"><b>27 Spiele.</b> Eine App.</span><span data-l="en"><b>27 games.</b> One app.</span></figcaption><img data-l="de" src="p-de-01.webp" alt="27 Spiele. Eine App." width="660" height="1154" loading="lazy"><img data-l="en" src="p-en-01.webp" alt="27 games. One app." width="660" height="1154" loading="lazy"></figure><figure><figcaption><span data-l="de"><b>Bridge,</b> das dir jedes Gebot erklärt</span><span data-l="en"><b>Bridge</b> that explains every bid</span></figcaption><img data-l="de" src="p-de-02.webp" alt="Bridge, das dir jedes Gebot erklärt" width="660" height="1154" loading="lazy"><img data-l="en" src="p-en-02.webp" alt="Bridge that explains every bid" width="660" height="1154" loading="lazy"></figure><figure><figcaption><span data-l="de"><b>Skat, Schafkopf,</b> Doppelkopf</span><span data-l="en"><b>Skat, Schafkopf,</b> Doppelkopf</span></figcaption><img data-l="de" src="p-de-03.webp" alt="Skat, Schafkopf, Doppelkopf" width="660" height="1154" loading="lazy"><img data-l="en" src="p-en-03.webp" alt="Skat, Schafkopf, Doppelkopf" width="660" height="1154" loading="lazy"></figure><figure><figcaption><span data-l="de"><b>Solitär,</b> wie es sein soll</span><span data-l="en"><b>Solitaire</b> the way it should be</span></figcaption><img data-l="de" src="p-de-04.webp" alt="Solitär, wie es sein soll" width="660" height="1154" loading="lazy"><img data-l="en" src="p-en-04.webp" alt="Solitaire the way it should be" width="660" height="1154" loading="lazy"></figure><figure><figcaption><span data-l="de"><b>Königsschlange</b> werden</span><span data-l="en"><b>Become the</b> king snake</span></figcaption><img data-l="de" src="p-de-05.webp" alt="Königsschlange werden" width="660" height="1154" loading="lazy"><img data-l="en" src="p-en-05.webp" alt="Become the king snake" width="660" height="1154" loading="lazy"></figure><figure><figcaption><span data-l="de"><b>Flipper</b> in sieben Welten</span><span data-l="en"><b>Pinball</b> in seven worlds</span></figcaption><img data-l="de" src="p-de-06.webp" alt="Flipper in sieben Welten" width="660" height="1154" loading="lazy"><img data-l="en" src="p-en-06.webp" alt="Pinball in seven worlds" width="660" height="1154" loading="lazy"></figure><figure><figcaption><span data-l="de"><b>Schach, Dame,</b> Mühle</span><span data-l="en"><b>Chess, checkers,</b> mill</span></figcaption><img data-l="de" src="p-de-07.webp" alt="Schach, Dame, Mühle" width="660" height="1154" loading="lazy"><img data-l="en" src="p-en-07.webp" alt="Chess, checkers, mill" width="660" height="1154" loading="lazy"></figure><figure><figcaption><span data-l="de"><b>Fünf Minuten</b> nur für dich</span><span data-l="en"><b>Five minutes</b> just for you</span></figcaption><img data-l="de" src="p-de-08.webp" alt="Fünf Minuten nur für dich" width="660" height="1154" loading="lazy"><img data-l="en" src="p-en-08.webp" alt="Five minutes just for you" width="660" height="1154" loading="lazy"></figure><figure><figcaption><span data-l="de"><b>Rommé, Canasta,</b> Mau-Mau</span><span data-l="en"><b>Rummy, canasta,</b> Mau-Mau</span></figcaption><img data-l="de" src="p-de-09.webp" alt="Rommé, Canasta, Mau-Mau" width="660" height="1154" loading="lazy"><img data-l="en" src="p-en-09.webp" alt="Rummy, canasta, Mau-Mau" width="660" height="1154" loading="lazy"></figure><figure><figcaption><span data-l="de"><b>Gratis starten.</b> Sofort spielen.</span><span data-l="en"><b>Free to start.</b> Play right away.</span></figcaption><img data-l="de" src="p-de-10.webp" alt="Gratis starten. Sofort spielen." width="660" height="1154" loading="lazy"><img data-l="en" src="p-en-10.webp" alt="Free to start. Play right away." width="660" height="1154" loading="lazy"></figure></div></div></section>
+
+<section class="spiele" id="spiele"><div class="wrap">
+<h2><span data-l="de">Such dir <b>dein Spiel</b> aus.</span><span data-l="en">Pick <b>your game</b>.</span></h2>
+<div class="reihe"><h3><span data-l="de">Karten</span><span data-l="en">Cards</span></h3><ul><li><img src="s-skat.webp" alt="" width="280" height="280" loading="lazy"><span>Skat</span></li><li><img src="s-schafkopf.webp" alt="" width="280" height="280" loading="lazy"><span>Schafkopf</span></li><li><img src="s-doppelkopf.webp" alt="" width="280" height="280" loading="lazy"><span>Doppelkopf</span></li><li><img src="s-bridge.webp" alt="" width="280" height="280" loading="lazy"><span>Bridge</span></li><li><img src="s-romme.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Rommé</span><span data-l="en">Rummy</span></span></li><li><img src="s-canasta.webp" alt="" width="280" height="280" loading="lazy"><span>Canasta</span></li><li><img src="s-maumau.webp" alt="" width="280" height="280" loading="lazy"><span>Mau-Mau</span></li><li><img src="s-schwimmen.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Schwimmen</span><span data-l="en">Thirty-One</span></span></li><li><img src="s-herzen.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Herzen</span><span data-l="en">Hearts</span></span></li><li><img src="s-siebenraus.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Sieben raus</span><span data-l="en">Sevens</span></span></li></ul></div><div class="reihe"><h3><span data-l="de">Solitär</span><span data-l="en">Solitaire</span></h3><ul><li><img src="s-klondike.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Solitär</span><span data-l="en">Klondike</span></span></li><li><img src="s-spider.webp" alt="" width="280" height="280" loading="lazy"><span>Spider</span></li><li><img src="s-fourcells.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Vier Zellen</span><span data-l="en">Four Cells</span></span></li><li><img src="s-pyramid.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Pyramide</span><span data-l="en">Pyramid</span></span></li><li><img src="s-golf.webp" alt="" width="280" height="280" loading="lazy"><span>Golf</span></li></ul></div><div class="reihe"><h3><span data-l="de">Bretter</span><span data-l="en">Boards</span></h3><ul><li><img src="s-chess.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Schach</span><span data-l="en">Chess</span></span></li><li><img src="s-checkers.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Dame</span><span data-l="en">Checkers</span></span></li><li><img src="s-mill.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Mühle</span><span data-l="en">Mill</span></span></li><li><img src="s-reversi.webp" alt="" width="280" height="280" loading="lazy"><span>Reversi</span></li><li><img src="s-fourinarow.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Vier in einer Reihe</span><span data-l="en">Four in a Row</span></span></li></ul></div><div class="reihe"><h3><span data-l="de">Rätsel</span><span data-l="en">Puzzles</span></h3><ul><li><img src="s-sudoku.webp" alt="" width="280" height="280" loading="lazy"><span>Sudoku</span></li><li><img src="s-mahjong.webp" alt="" width="280" height="280" loading="lazy"><span>Mahjong</span></li><li><img src="s-nonogram.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Nonogramm</span><span data-l="en">Nonogram</span></span></li><li><img src="s-mines.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Minen</span><span data-l="en">Mines</span></span></li><li><img src="s-merge.webp" alt="" width="280" height="280" loading="lazy"><span>Merge</span></li></ul></div><div class="reihe"><h3>Action</h3><ul><li><img src="s-pinball.webp" alt="" width="280" height="280" loading="lazy"><span><span data-l="de">Flipper</span><span data-l="en">Pinball</span></span></li><li><img src="s-snake.webp" alt="" width="280" height="280" loading="lazy"><span>Snake</span></li></ul></div>
 </div></section>
-<section id="support" style="padding-top:0"><div class="wrap"><h2>Support</h2><div class="roh"><div class="card" data-l="de">
+
+<section class="gaeste"><div class="wrap">
+<div class="satz"><h2><span data-l="de"><b>Drei</b>, die immer Zeit haben.</span><span data-l="en"><b>Three</b> who always have time.</span></h2><p><span data-l="de">Setz dich dazu. Ein Platz am Tisch ist frei.</span><span data-l="en">Take a seat. There is a place at the table for you.</span></p></div>
+<div class="bilder"><figure><img src="b-carl.webp" alt="Carl" width="330" height="330" loading="lazy"><figcaption><b>Carl</b><span data-l="de">Reizt gern zu hoch.</span><span data-l="en">Loves to overbid.</span></figcaption></figure><figure><img src="b-frieda.webp" alt="Frieda" width="330" height="330" loading="lazy"><figcaption><b>Frieda</b><span data-l="de">Merkt sich alles.</span><span data-l="en">Remembers everything.</span></figcaption></figure><figure><img src="b-rudi.webp" alt="Rudi" width="330" height="330" loading="lazy"><figcaption><b>Rudi</b><span data-l="de">Lacht beim Verlieren.</span><span data-l="en">Laughs when he loses.</span></figcaption></figure></div>
+</div></section>
+
+<section class="gebot"><div class="wrap">
+<div><h2><span data-l="de">Bridge, das <b>mit dir redet</b>.</span><span data-l="en">Bridge that <b>talks to you</b>.</span></h2><p><span data-l="de">Tippe ein Gebot an. So erklärt es dir auch die App.</span><span data-l="en">Tap a bid. The app explains it just like this.</span></p></div>
+<div class="karte"><div class="knoepfe"><button type="button" aria-pressed="true" data-g="0">1<i>♠</i></button><button type="button" aria-pressed="false" data-g="1">1<i><span data-l="de">SA</span><span data-l="en">NT</span></i></button><button type="button" aria-pressed="false" data-g="2">2<i>♣</i></button><button type="button" aria-pressed="false" data-g="3">2<i class="rot">♥</i></button></div><div class="antwort" aria-live="polite"><p><span data-l="de">Mindestens fünf Pik und ab etwa 12 Punkten. Du zeigst deine lange Farbe.</span><span data-l="en">At least five spades and about 12 points or more. You show your long suit.</span></p><p hidden><span data-l="de">Ausgeglichenes Blatt mit 15 bis 17 Punkten. Keine Farbe sticht heraus.</span><span data-l="en">A balanced hand with 15 to 17 points. No suit stands out.</span></p><p hidden><span data-l="de">Das stärkste Gebot zum Start. Es sagt nichts über Treff, nur: Mein Blatt ist riesig.</span><span data-l="en">The strongest opening of all. It says nothing about clubs, only: my hand is huge.</span></p><p hidden><span data-l="de">Sechs Herz, aber wenig Punkte. Du nimmst den Gegnern Platz zum Reizen.</span><span data-l="en">Six hearts but few points. You take bidding space away from your opponents.</span></p></div></div>
+</div></section>
+
+<section class="flipper"><div class="wrap"><h2><span data-l="de">Sieben Tische. <b>Sieben Welten.</b></span><span data-l="en">Seven tables. <b>Seven worlds.</b></span></h2></div>
+<div class="tische"><button type="button" class="tisch" style="background-image:url(t-koenig.webp)"><span><span data-l="de">Königsschlange</span><span data-l="en">King Snake</span></span></button><button type="button" class="tisch an" style="background-image:url(t-drache.webp)"><span><span data-l="de">Drachenburg</span><span data-l="en">Dragon Castle</span></span></button><button type="button" class="tisch" style="background-image:url(t-krake.webp)"><span><span data-l="de">Krakenbucht</span><span data-l="en">Kraken Bay</span></span></button><button type="button" class="tisch" style="background-image:url(t-tempel.webp)"><span><span data-l="de">Tempel des Jaguars</span><span data-l="en">Temple of the Jaguar</span></span></button><button type="button" class="tisch" style="background-image:url(t-weltraum.webp)"><span><span data-l="de">Planetenreise</span><span data-l="en">Planet Voyage</span></span></button><button type="button" class="tisch" style="background-image:url(t-vampir.webp)"><span><span data-l="de">Maskenball der Vampire</span><span data-l="en">Vampire Masquerade</span></span></button><button type="button" class="tisch" style="background-image:url(t-zirkus.webp)"><span><span data-l="de">Zirkus der Sterne</span><span data-l="en">Circus of the Stars</span></span></button></div></section>
+
+<section class="snake"><canvas aria-label="Snake"></canvas><div class="wrap"><h2><span data-l="de">Werde zur <b>Königsschlange</b>.</span><span data-l="en">Become the <b>king snake</b>.</span></h2><p><span data-l="de">Führ sie mit der Maus oder dem Finger. In der App warten Gegner, Herzen und die Krone.</span><span data-l="en">Guide it with your mouse or finger. In the app, rivals, hearts and the crown await.</span></p><p class="stand"><span>0</span> <span data-l="de">Perlen</span><span data-l="en">pearls</span></p></div></section>
+
+<section class="pakete" id="pakete"><div class="wrap">
+<h2><span data-l="de">Gratis starten. <b>Sofort spielen.</b></span><span data-l="en">Free to start. <b>Play right away.</b></span></h2>
+<div class="drei">
+<div class="paket"><h3><span data-l="de">Gratis</span><span data-l="en">Free</span></h3><p class="preis"><span data-l="de">0 €</span><span data-l="en">€0</span></p><ul><li><span data-l="de">Alle Karten, Bretter und Rätsel</span><span data-l="en">All cards, boards and puzzles</span></li><li><span data-l="de">Bridge: 25 Partien</span><span data-l="en">Bridge: 25 deals</span></li><li><span data-l="de">Flipper und Snake: je 10 Runden</span><span data-l="en">Pinball and Snake: 10 rounds each</span></li></ul></div>
+<div class="paket"><h3>Perlage Cuvée</h3><p class="preis"><span data-l="de">14,99 €</span><span data-l="en">€14.99</span> <small><span data-l="de">im Jahr</span><span data-l="en">per year</span></small></p><p class="oder"><span data-l="de">Erster Monat gratis. Oder 1,99 € im Monat.</span><span data-l="en">First month free. Or €1.99 per month.</span></p><ul><li><span data-l="de">Flipper und Snake ohne Limit</span><span data-l="en">Unlimited pinball and Snake</span></li><li><span data-l="de">Lernmodus in jedem Spiel</span><span data-l="en">Learning mode in every game</span></li><li><span data-l="de">Keine Hinweise auf andere Apps</span><span data-l="en">No hints about other apps</span></li></ul></div>
+<div class="paket gc"><h3>Perlage Grand Cru</h3><p class="preis"><span data-l="de">69,99 €</span><span data-l="en">€69.99</span> <small><span data-l="de">einmalig</span><span data-l="en">once</span></small></p><p class="oder"><span data-l="de">Einmal zahlen, für immer behalten.</span><span data-l="en">Pay once, keep it forever.</span></p><ul><li><span data-l="de">Alles aus Cuvée</span><span data-l="en">Everything in Cuvée</span></li><li><span data-l="de">Bridge ohne Limit</span><span data-l="en">Unlimited Bridge</span></li><li><span data-l="de">Alle Flippertische, Schlangen und Welten</span><span data-l="en">All pinball tables, snakes and worlds</span></li></ul></div></div>
+<p class="einzeln"><span data-l="de">Auch einzeln: Flipper oder Snake für je 9,99 € einmalig, Bridge für 3,99 € im Monat oder 29,99 € im Jahr. Preise für Deutschland. Abos verlängern sich automatisch, bis du kündigst.</span><span data-l="en">Also on their own: pinball or Snake for €9.99 each, once, Bridge for €3.99 per month or €29.99 per year. Prices for Germany. Subscriptions renew automatically until you cancel.</span></p>
+</div></section>
+
+<section class="ruhig" id="support"><div class="wrap schmal"><h2><span data-l="de">Fragen? <b>Hier antwortet ein Mensch.</b></span><span data-l="en">Questions? <b>A real person answers.</b></span></h2><div class="card" data-l="de">
       <p>Fragen, Ideen oder ein Fehler gefunden? Schreib uns an <a href="mailto:info@perlage-innovation.de?subject=Feedback%20zu%20Perlage%20Games">info@perlage-innovation.de</a>.</p>
-      <h3>Wie spiele ich mit jemandem zusammen?</h3>
-      <p>Öffne ein Brettspiel (Four in a Row, Reversi, Dame, Mühle oder Schach) und wähle: auf diesem Gerät, gegen den Computer, in der Nähe, online oder SharePlay.</p>
-      <h3>Warum fragt die App nach dem lokalen Netzwerk?</h3>
-      <p>Nur für „In der Nähe“: So finden sich zwei Geräte direkt, ohne Internet.</p>
-      <h3>Was ist die Herausforderung des Tages?</h3>
-      <p>Jeden Tag gibt es ein Spiel, das für alle auf der Welt gleich verteilt ist. Wer in Game Center angemeldet ist, landet mit seiner Zeit in der Rangliste.</p>
-      <h3>Was ist der Joker-Tag?</h3>
-      <p>Verpasst du einen Tag, rettet der Joker deine Serie. Danach ist er nach 7 Tagen wieder bereit.</p>
-      <h3>Wie stelle ich einen Kauf wieder her?</h3>
-      <p>Einstellungen (Zahnrad) › Werbefrei › „Käufe wiederherstellen“.</p>
-      <h3>Wie ändere ich die Sprache?</h3>
-      <p>Einstellungen (Zahnrad) › Sprache. Standard ist die Sprache deines Geräts.</p>
-      <h3>Wird mein Fortschritt gesichert?</h3>
-      <p>Fortschritt und Statistik liegen nur auf deinem Gerät. Wenn du die App löschst, sind sie weg.</p>
+      <details><summary>Wie spiele ich mit jemandem zusammen?</summary><p>Öffne ein Brettspiel (Schach, Dame, Mühle, Reversi oder Vier in einer Reihe) und wähle: auf diesem Gerät, gegen den Computer, in der Nähe, online oder SharePlay.</p></details>
+      <details><summary>Warum fragt die App nach dem lokalen Netzwerk?</summary><p>Nur für „In der Nähe“: So finden sich zwei Geräte direkt, ohne Internet.</p></details>
+      <details><summary>Was ist die Herausforderung des Tages?</summary><p>Jeden Tag gibt es ein Spiel, das für alle auf der Welt gleich verteilt ist. Wer in Game Center angemeldet ist, landet mit seiner Zeit in der Rangliste.</p></details>
+      <details><summary>Was ist der Joker-Tag?</summary><p>Verpasst du einen Tag, rettet der Joker deine Serie. Danach ist er nach 7 Tagen wieder bereit.</p></details>
+      <details><summary>Wie stelle ich einen Kauf wieder her?</summary><p>Auf der Kaufseite „Käufe wiederherstellen“ antippen. Frühere Käufe („Pro“ und „Werbefrei“) gelten weiter.</p></details>
+      <details><summary>Wie kündige ich ein Abo?</summary><p>In den iPhone-Einstellungen: oben auf deinen Namen, dann „Abonnements“. Spätestens 24 Stunden vor dem Ende der Laufzeit.</p></details>
+      <details><summary>Wie ändere ich die Sprache?</summary><p>Einstellungen (Zahnrad) › Sprache. Standard ist die Sprache deines Geräts.</p></details>
+      <details><summary>Wird mein Fortschritt gesichert?</summary><p>Fortschritt und Statistik liegen nur auf deinem Gerät. Wenn du die App löschst, sind sie weg.</p></details>
     </div>
     <div class="card" data-l="en">
       <p>Questions, ideas or found a bug? Write to us at <a href="mailto:info@perlage-innovation.de?subject=Feedback%20on%20Perlage%20Games">info@perlage-innovation.de</a>.</p>
-      <h3>How do I play with someone?</h3>
-      <p>Open a board game (Four in a Row, Reversi, Checkers, Mill or Chess) and choose: on this device, against the computer, nearby, online or SharePlay.</p>
-      <h3>Why does the app ask for local network access?</h3>
-      <p>Only for “Nearby”: this lets two devices find each other directly, without the internet.</p>
-      <h3>What is the challenge of the day?</h3>
-      <p>Every day there is one game dealt the same way for everyone in the world. If you are signed in to Game Center, your time goes on the leaderboard.</p>
-      <h3>What is the joker day?</h3>
-      <p>If you miss a day, the joker saves your streak. It is ready again after 7 days.</p>
-      <h3>How do I restore a purchase?</h3>
-      <p>Settings (gear) › Ad-free › “Restore purchases”.</p>
-      <h3>How do I change the language?</h3>
-      <p>Settings (gear) › Language. By default the app uses your device language.</p>
-      <h3>Is my progress backed up?</h3>
-      <p>Progress and statistics are stored only on your device. If you delete the app, they are gone.</p>
-    </div></div></div></section>
-<section id="datenschutz" style="padding-top:0"><div class="wrap ds"><h2><span data-l="de">Datenschutzerklärung</span><span data-l="en">Privacy Policy</span></h2><div class="roh"><div class="card" data-l="de">
+      <details><summary>How do I play with someone?</summary><p>Open a board game (Four in a Row, Reversi, Checkers, Mill or Chess) and choose: on this device, against the computer, nearby, online or SharePlay.</p></details>
+      <details><summary>Why does the app ask for local network access?</summary><p>Only for “Nearby”: this lets two devices find each other directly, without the internet.</p></details>
+      <details><summary>What is the challenge of the day?</summary><p>Every day there is one game dealt the same way for everyone in the world. If you are signed in to Game Center, your time goes on the leaderboard.</p></details>
+      <details><summary>What is the joker day?</summary><p>If you miss a day, the joker saves your streak. It is ready again after 7 days.</p></details>
+      <details><summary>How do I restore a purchase?</summary><p>Tap “Restore purchases” on the purchase page. Earlier purchases (“Pro” and “Ad-free”) stay valid.</p></details>
+      <details><summary>How do I cancel a subscription?</summary><p>In your iPhone settings: tap your name, then “Subscriptions”. At least 24 hours before the period ends.</p></details>
+      <details><summary>How do I change the language?</summary><p>Settings (gear) › Language. By default the app uses your device language.</p></details>
+      <details><summary>Is my progress backed up?</summary><p>Progress and statistics are stored only on your device. If you delete the app, they are gone.</p></details>
+    </div></div></section>
+<section class="ruhig" id="datenschutz"><div class="wrap schmal"><h2><span data-l="de">Datenschutzerklärung</span><span data-l="en">Privacy Policy</span></h2><details class="alles"><summary><span data-l="de">Kein Konto, kein Tracking. Alles lesen</span><span data-l="en">No account, no tracking. Read everything</span></summary><div class="card" data-l="de">
       <h3>Verantwortlicher</h3>
       <p>Alexander Matthias Müller – Perlage Innovation, Barnefeldstraße 12E, 31515 Wunstorf, Deutschland, E-Mail: <a href="mailto:info@perlage-innovation.de">info@perlage-innovation.de</a></p>
       <h3>Keine Erhebung personenbezogener Daten</h3>
@@ -252,14 +243,14 @@ addEventListener("scroll",()=>{if(!w){w=true;requestAnimationFrame(los)}},{passi
       <p>Die App kann auch von Kindern genutzt werden. Da keine personenbezogenen Daten erhoben werden, werden auch keine Daten von Kindern verarbeitet.</p>
       <h3>Kontakt per E-Mail</h3>
       <p>Wenn du uns per E-Mail kontaktierst, verwenden wir deine Angaben nur, um deine Anfrage zu beantworten. Die Nachricht wird nicht an Dritte weitergegeben und gelöscht, sobald sie nicht mehr benötigt wird.</p>
-      <h3>In-App-Kauf „Werbefrei“</h3>
-      <p>Den optionalen Kauf „Werbefrei“ wickelt ausschließlich Apple über den App Store ab. Zahlungsdaten erhält Perlage Apps nicht. Die App erfährt von Apple nur, ob der Kauf vorliegt, und speichert diese Information auf deinem Gerät.</p>
+      <h3>In-App-Käufe und Abos</h3>
+      <p>Optionale Käufe und Abos wickelt ausschließlich Apple über den App Store ab. Zahlungsdaten erhalten wir nicht. Die App erfährt von Apple nur, welche Käufe und Abos vorliegen, und speichert diese Information auf deinem Gerät.</p>
       <h3>App Store</h3>
       <p>Beim Herunterladen der App verarbeitet Apple Daten in eigener Verantwortung. Hierauf haben wir keinen Einfluss. Es gilt die Datenschutzrichtlinie von Apple.</p>
       <h3>Deine Rechte</h3>
       <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Zuständig ist: Die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover.</p>
       <h3>Stand</h3>
-      <p>November 2026</p>
+      <p>Dezember 2026</p>
     </div>
     <div class="card" data-l="en">
       <p class="muted">This is a translation for your convenience. The German version is legally binding.</p>
@@ -281,32 +272,69 @@ addEventListener("scroll",()=>{if(!w){w=true;requestAnimationFrame(los)}},{passi
       <p>The app may also be used by children. Since no personal data is collected, no data of children is processed either.</p>
       <h3>Contact by email</h3>
       <p>If you contact us by email, we use your details only to answer your request. The message is not passed on to third parties and is deleted as soon as it is no longer needed.</p>
-      <h3>“Ad-free” in-app purchase</h3>
-      <p>The optional “Ad-free” purchase is handled exclusively by Apple through the App Store. Perlage Apps does not receive any payment data. The app only learns from Apple whether the purchase exists and stores this information on your device.</p>
+      <h3>In-app purchases and subscriptions</h3>
+      <p>Optional purchases and subscriptions are handled exclusively by Apple through the App Store. We do not receive any payment data. The app only learns from Apple which purchases and subscriptions exist and stores this information on your device.</p>
       <h3>App Store</h3>
       <p>When you download the app, Apple processes data under its own responsibility. We have no influence on this. Apple's privacy policy applies.</p>
       <h3>Your rights</h3>
       <p>You have the right to access, rectification, erasure, restriction of processing, data portability and objection. You can also lodge a complaint with a data protection supervisory authority. The competent authority is: Die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover, Germany.</p>
       <h3>Last updated</h3>
-      <p>November 2026</p>
-    </div></div></div></section>
+      <p>December 2026</p>
+    </div></details></div></section>
+</main>
+
 <footer><div class="wrap">
-<span class="absender"><svg viewBox="0 0 120 140" width="18" height="21" aria-hidden="true"><rect x="1.5" y="25.5" width="117" height="113" rx="26" fill="#D4B483" fill-opacity=".08" stroke="#D4B483" stroke-width="3"/><g fill="#D4B483"><rect x="22" y="112" width="10" height="10" rx="1.6"/><rect x="40" y="116" width="7" height="7" rx="1.1"/><rect x="56" y="110" width="11" height="11" rx="1.8"/><rect x="76" y="114" width="8" height="8" rx="1.3"/><rect x="92" y="113" width="7" height="7" rx="1.1"/><rect x="30" y="94" width="8" height="8" rx="1.3" fill-opacity="0.95"/><rect x="50" y="92" width="8" height="8" rx="1.3" fill-opacity="0.95"/><rect x="68" y="96" width="7" height="7" rx="1.1" fill-opacity="0.95"/><rect x="84" y="93" width="6" height="6" rx="1.0" fill-opacity="0.95"/><rect x="38" y="76" width="7" height="7" rx="1.1" fill-opacity="0.85"/><rect x="60" y="74" width="7" height="7" rx="1.1" fill-opacity="0.85"/><rect x="78" y="78" width="5" height="5" rx="0.8" fill-opacity="0.85"/><rect x="46" y="58" width="6" height="6" rx="1.0" fill-opacity="0.7"/><rect x="66" y="56" width="5" height="5" rx="0.8" fill-opacity="0.7"/><rect x="55" y="41" width="5" height="5" rx="0.8" fill-opacity="0.55"/><rect x="60" y="11" width="5" height="5" rx="0.8" fill-opacity="0.5"/><rect x="70" y="0" width="4" height="4" rx="0.6" fill-opacity="0.35"/></g></svg> Perlage Games ist eine App von <a href="../">Perlage</a></span>
-<nav><a href="../apps/">‹ Alle Apps</a><a href="../">Startseite</a><a href="../impressum/">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#support">Support</a></nav>
+<span class="absender"><svg viewBox="0 0 120 140" width="18" height="21" aria-hidden="true"><rect x="1.5" y="25.5" width="117" height="113" rx="26" fill="#D4B483" fill-opacity=".08" stroke="#D4B483" stroke-width="3"/><g fill="#D4B483"><rect x="22" y="112" width="10" height="10" rx="1.6"/><rect x="40" y="116" width="7" height="7" rx="1.1"/><rect x="56" y="110" width="11" height="11" rx="1.8"/><rect x="76" y="114" width="8" height="8" rx="1.3"/><rect x="92" y="113" width="7" height="7" rx="1.1"/><rect x="30" y="94" width="8" height="8" rx="1.3" fill-opacity="0.95"/><rect x="50" y="92" width="8" height="8" rx="1.3" fill-opacity="0.95"/><rect x="68" y="96" width="7" height="7" rx="1.1" fill-opacity="0.95"/><rect x="84" y="93" width="6" height="6" rx="1.0" fill-opacity="0.95"/><rect x="38" y="76" width="7" height="7" rx="1.1" fill-opacity="0.85"/><rect x="60" y="74" width="7" height="7" rx="1.1" fill-opacity="0.85"/><rect x="78" y="78" width="5" height="5" rx="0.8" fill-opacity="0.85"/><rect x="46" y="58" width="6" height="6" rx="1.0" fill-opacity="0.7"/><rect x="66" y="56" width="5" height="5" rx="0.8" fill-opacity="0.7"/><rect x="55" y="41" width="5" height="5" rx="0.8" fill-opacity="0.55"/><rect x="60" y="11" width="5" height="5" rx="0.8" fill-opacity="0.5"/><rect x="70" y="0" width="4" height="4" rx="0.6" fill-opacity="0.35"/></g></svg> <span><span data-l="de">Perlage Games ist eine App von <a href="../">Perlage</a></span><span data-l="en">Perlage Games is an app by <a href="../">Perlage</a></span></span></span>
+<nav><a href="../apps/"><span data-l="de">Alle Apps</span><span data-l="en">All apps</span></a><a href="../"><span data-l="de">Startseite</span><span data-l="en">Home</span></a><a href="../impressum/">Impressum</a><a href="#datenschutz"><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span></a><a href="#support">Support</a></nav>
 </div></footer>
-<script>(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var sel='main .titel, .bereich, .ueber .z > *, main .kontakt, .wert, .karte, .ueb, .preis, .schritte li, .paket, .betreuung, .geschenk-band, .zeile, .karten > div, .preise > div, .support > div, .band h2, .anfrage-form';
-var els=[].slice.call(document.querySelectorAll(sel));
-els.forEach(function(e){var p=e.parentElement;e._i=Math.min(p?[].indexOf.call(p.children,e):0,4);e.classList.add('schwebt');
-e.addEventListener('transitionend',function(ev){if(ev.propertyName==='opacity')e.style.transitionDelay=''})});
-var io=new IntersectionObserver(function(es){es.forEach(function(x){var e=x.target;
-if(x.isIntersecting){e.style.transitionDelay=e._i*60+'ms';e.classList.add('da');io.unobserve(e)}})},{rootMargin:'0px 0px -8% 0px',threshold:0});
-els.forEach(function(e){io.observe(e)});
-var bu=document.querySelector('.buehne'),zg=document.querySelector('.zeichen-gross svg'),t=false;
-function gleiten(){t=false;var y=window.scrollY||0;
-if(zg){var r=zg.getBoundingClientRect(),m=(r.top+r.height/2-innerHeight/2)/innerHeight;zg.style.transform='translateY('+(m*-46).toFixed(1)+'px)'}}
-addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(gleiten)}},{passive:true});gleiten()})();</script>
-<script>(function(){var d=new Date();if(d>new Date(2027,0,1)){document.querySelectorAll('[data-geschenk]').forEach(function(x){x.remove()})}})();</script><script>(function(){var r=document.documentElement;function s(l){r.lang=l;document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l?'true':'false')});try{localStorage.setItem('perlage.lang',l)}catch(e){}}
-var v=null;try{v=localStorage.getItem('perlage.lang')}catch(e){}var n=(navigator.language||'de').toLowerCase();s(v||(n.indexOf('de')===0?'de':'en'));
-document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){s(b.dataset.set)})})})();</script>
+<script>
+(function(){
+var D=document,$=function(s){return D.querySelector(s)},A=function(s){return[].slice.call(D.querySelectorAll(s))},ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Sprache
+var r=D.documentElement;function s(l){r.lang=l;A('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l?'true':'false')});try{localStorage.setItem('perlage.lang',l)}catch(e){}messen()}
+var v=null;try{v=localStorage.getItem('perlage.lang')}catch(e){}
+A('.lang button').forEach(function(b){b.addEventListener('click',function(){s(b.dataset.set)})});
+// Panorama: fährt beim Scrollen seitlich, am Handy zum Wischen
+var pano=$('.pano'),steh=$('.steh'),zug=$('.zug'),weg=0;
+function messen(){var gross=innerWidth>=900&&!ruhig&&innerHeight>520;pano.classList.toggle('fest',gross);
+if(gross){pano.style.setProperty('--h',Math.min(innerHeight-56-150,820)+'px');weg=Math.max(0,zug.scrollWidth-innerWidth);pano.style.setProperty('--weg',(weg+innerHeight)+'px')}
+else{pano.style.removeProperty('--h');zug.style.transform='';if(innerWidth>=700)pano.style.setProperty('--h','620px')}fahren()}
+function fahren(){if(!pano.classList.contains('fest'))return;var y=Math.min(weg,Math.max(0,56-pano.getBoundingClientRect().top));zug.style.transform='translate3d('+(-y).toFixed(1)+'px,0,0)'}
+addEventListener('scroll',fahren,{passive:true});
+// Perlenkette im Kopf
+var P=new Image();P.src='perle.webp';var k=$('.kette'),kx=k.getContext('2d'),kopf=$('.kopf'),held=$('.held'),sicht=true;
+function punkt(p,t){var n=p.length-1,i=Math.min(n-1,Math.floor(t*n)),f=t*n-i,a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],d=p[Math.min(n,i+2)];return[0,1].map(function(j){return .5*(2*b[j]+(c[j]-a[j])*f+(2*a[j]-5*b[j]+4*c[j]-d[j])*f*f+(3*b[j]-a[j]-3*c[j]+d[j])*f*f*f)})}
+function kette(z){var W=held.clientWidth,H=held.clientHeight,q=Math.min(2,devicePixelRatio||1);if(k.width!==Math.round(W*q)||k.height!==Math.round(H*q)){k.width=Math.round(W*q);k.height=Math.round(H*q)}
+kx.setTransform(q,0,0,q,0,0);kx.clearRect(0,0,W,H);var kw=kopf.offsetWidth,kh=kopf.offsetHeight,x=kopf.offsetLeft+kw*.965,y=kopf.offsetTop+kh*.6,w=function(i){return ruhig?0:Math.sin(z/1500+i*1.1)*7},m=W<=700,p,r0=kw*.083;
+if(m)p=[[x-10,y],[W+kw*.12,y+kh*.12+w(1)],[W*1.02,y+kh*.5],[W*.78,y+kh*.66+w(2)],[W*.4,y+kh*.56+w(3)],[-40,y+kh*.68]];
+else p=[[x-14,y],[x+kw*.17,y+kh*.05+w(1)],[x+kw*.24,y+kh*.42],[x-kw*.02,H*.80+w(2)],[W*.60,H*.885+w(3)],[W*.36,H*.83+w(4)],[W*.14,H*.90+w(5)],[-60,H*.84]];
+var pts=[],l=null,s=0,need=0;for(var i=0;i<=900;i++){var a=punkt(p,i/900);if(l){s+=Math.hypot(a[0]-l[0],a[1]-l[1])}l=a;if(s>=need){var rr=r0*(1-.42*i/900);pts.push([a[0],a[1],rr]);need=s+rr*1.78}}
+for(i=pts.length-1;i>=0;i--){var b=pts[i];kx.shadowColor='rgba(0,0,0,.5)';kx.shadowBlur=16;kx.shadowOffsetY=10*q;kx.drawImage(P,b[0]-b[2],b[1]-b[2],b[2]*2,b[2]*2)}
+kopf.style.transform=ruhig?'':'translateY('+(Math.sin(z/1500)*5).toFixed(2)+'px) rotate('+(Math.sin(z/2100)*.8).toFixed(2)+'deg)'}
+var letzt=0;function lauf(z){if(sicht&&z-letzt>30){letzt=z;kette(z)}requestAnimationFrame(lauf)}
+P.onload=function(){if(ruhig){kette(0);addEventListener('resize',function(){kette(0)})}else requestAnimationFrame(lauf)};if(ruhig)kopf.addEventListener('load',function(){kette(0)});
+new IntersectionObserver(function(e){sicht=e[0].isIntersecting}).observe(held);
+// Gebote
+var g=A('.knoepfe button'),an=A('.antwort p');g.forEach(function(b,i){b.addEventListener('click',function(){g.forEach(function(x,j){x.setAttribute('aria-pressed',i===j);an[j].hidden=i!==j})})});
+// Flippertische
+var t=A('.tisch');function waehle(x){t.forEach(function(y){y.classList.toggle('an',x===y)})}t.forEach(function(x){x.addEventListener('click',function(){waehle(x)});if(matchMedia('(hover:hover)').matches)x.addEventListener('mouseenter',function(){waehle(x)});x.addEventListener('focus',function(){waehle(x)})});
+// Kleine Snake-Arena
+(function(){var S=$('.snake'),c=S.querySelector('canvas'),x=c.getContext('2d'),z=S.querySelector('.stand span'),W,H,q,da=false,ziel=null,zeit=0,spur=[],len=26,oben=20,kopfp,w=0,futter=[],n=0,l=0;
+function neu(){return{x:40+Math.random()*(W-80),y:oben+20+Math.random()*(H*.9-oben-20),r:7+Math.random()*4}}
+function mass(){W=S.clientWidth;H=S.clientHeight;q=Math.min(2,devicePixelRatio||1);c.width=W*q;c.height=H*q;oben=W<=700?S.querySelector('.stand').getBoundingClientRect().bottom-S.getBoundingClientRect().top+34:H*.12;if(!kopfp){kopfp={x:W*.62,y:H*.7};for(var i=0;i<700;i++)spur.push({x:kopfp.x-i*2.2,y:kopfp.y+Math.sin(i/45)*26})}futter=[];for(var j=0;j<Math.max(9,W/90);j++)futter.push(neu())}
+function zu(e){var b=S.getBoundingClientRect();ziel={x:e.clientX-b.left,y:e.clientY-b.top};zeit=performance.now()}
+S.addEventListener('pointermove',zu);S.addEventListener('pointerdown',zu);
+function bild(){x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,W,H);futter.forEach(function(f){x.shadowColor='rgba(255,235,190,.8)';x.shadowBlur=14;x.drawImage(P,f.x-f.r,f.y-f.r,f.r*2,f.r*2)});
+x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=12;x.shadowOffsetY=8;for(var i=len-1;i>0;i--){var p=spur[Math.min(spur.length-1,i*9)],rr=19*(1-.5*Math.pow(i/len,2));x.drawImage(P,p.x-rr,p.y-rr,rr*2,rr*2)}
+x.shadowOffsetY=0;x.save();x.translate(kopfp.x,kopfp.y);x.rotate(w);x.drawImage(P,-25,-23,50,46);x.shadowBlur=0;x.fillStyle='#17110A';[-1,1].forEach(function(v){x.beginPath();x.arc(10,v*10,4.4,0,7);x.fill()});x.fillStyle='#fff';[-1,1].forEach(function(v){x.beginPath();x.arc(11.5,v*10-1.4,1.4,0,7);x.fill()});
+x.fillStyle='#E3C38A';x.strokeStyle='#8A6424';x.lineWidth=1;x.beginPath();for(var a=0;a<10;a++){var R=a%2?5.5:11,o=a*Math.PI/5;x.lineTo(-7+Math.cos(o)*R,Math.sin(o)*R)}x.closePath();x.fill();x.stroke();x.fillStyle='#C22B45';x.beginPath();x.arc(-7,0,2.8,0,7);x.fill();x.restore()}
+function schritt(t){requestAnimationFrame(schritt);if(!da)return;var d=Math.min(40,t-l||16);l=t;var nah=null;if(ziel&&t-zeit<2600)nah=ziel;else{var b=1e9;futter.forEach(function(f){var e=Math.hypot(f.x-kopfp.x,f.y-kopfp.y);if(e<b){b=e;nah=f}})}
+var s=Math.atan2(nah.y-kopfp.y,nah.x-kopfp.x)-w;s=Math.atan2(Math.sin(s),Math.cos(s));w+=Math.max(-.0062*d,Math.min(.0062*d,s));var v=.2*d;for(var i=0;i<v;i+=2){kopfp.x+=Math.cos(w)*2;kopfp.y+=Math.sin(w)*2;kopfp.x=Math.max(20,Math.min(W-20,kopfp.x));kopfp.y=Math.max(oben,Math.min(H-20,kopfp.y));spur.unshift({x:kopfp.x,y:kopfp.y})}spur.length=Math.min(spur.length,900);
+futter.forEach(function(f,i){if(Math.hypot(f.x-kopfp.x,f.y-kopfp.y)<30){futter[i]=neu();n++;z.textContent=n;if(len<90)len++}});bild()}
+mass();addEventListener('resize',function(){mass();if(ruhig)bild()});if(ruhig){P.complete?bild():P.addEventListener('load',bild);return}new IntersectionObserver(function(e){da=e[0].isIntersecting;l=0}).observe(S);requestAnimationFrame(schritt)})();
+// Datenschutz direkt geöffnet, wenn jemand über den Link kommt
+function auf(){if(location.hash==='#datenschutz')$('.alles').open=true}addEventListener('hashchange',auf);A('a[href="#datenschutz"]').forEach(function(a){a.addEventListener('click',function(){$('.alles').open=true})});auf();
+s(v||((navigator.language||'de').toLowerCase().indexOf('de')===0?'de':'en'));addEventListener('resize',messen);addEventListener('load',messen);
+})();
+</script>
 </body></html>
