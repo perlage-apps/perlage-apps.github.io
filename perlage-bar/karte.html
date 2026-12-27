@@ -6,20 +6,21 @@
 <meta name="robots" content="noindex">
 <title>Karte des Abends – Perlage Bar</title>
 <style>
-:root{--nacht:#0F1317;--karte:#1B2128;--bernstein:#E9A23B;--creme:#F5EFE6;--gruen:#4CC38A}
+@font-face{font-family:Bask;src:url(baskerville.woff2) format("woff2");font-display:swap}
+:root{--nacht:#0A1226;--karte:#13203D;--bernstein:#D9B877;--creme:#F7F3EA;--gruen:#4CC38A}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;color:var(--creme);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
-background:radial-gradient(ellipse at 50% 0%,#2A2F38 0%,var(--karte) 40%,var(--nacht) 100%) fixed;min-height:100vh}
+background:radial-gradient(ellipse at 50% 0%,#1C3262 0%,var(--karte) 40%,var(--nacht) 100%) fixed;min-height:100vh}
 a{color:var(--bernstein)}.wrap{max-width:760px;margin:0 auto;padding:32px 22px 64px}
-.serif{font-family:Baskerville,"Baskerville Old Face",Georgia,"Times New Roman",serif}
+.serif{font-family:Bask,Baskerville,"Baskerville Old Face",Georgia,"Times New Roman",serif}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{color:var(--bernstein);text-decoration:none;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
-.lang button{background:rgba(255,255,255,.08);color:var(--creme);border:1px solid rgba(233,162,59,.35);padding:6px 12px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.lang button{background:rgba(255,255,255,.08);color:var(--creme);border:1px solid rgba(217,184,119,.35);padding:6px 12px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--bernstein);color:var(--nacht)}
 .hero{text-align:center;padding:56px 0 24px}.hero img{width:120px;height:120px;border-radius:27px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 h1{font-size:46px;line-height:1.1;margin:22px 0 10px;font-weight:400}h2{font-size:28px;margin:48px 0 12px;font-weight:400}
 h3{font-size:18px;margin:22px 0 4px;color:var(--bernstein)}.lead{font-size:19px;opacity:.8;max-width:560px;margin:0 auto}
-.card{background:rgba(255,255,255,.05);border:1px solid rgba(233,162,59,.22);border-radius:22px;padding:22px 24px;margin:18px 0}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(217,184,119,.22);border-radius:22px;padding:22px 24px;margin:18px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.grid .card{margin:0}
 .muted{opacity:.7;font-size:15px}nav.toc{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 ul{padding-left:20px}footer{margin-top:56px;font-size:14px;opacity:.7;text-align:center}
@@ -27,7 +28,7 @@ ul{padding-left:20px}footer{margin-top:56px;font-size:14px;opacity:.7;text-align
 
 .kopf{text-align:center;padding:40px 0 10px}.label{font-size:12px;letter-spacing:.3em;color:var(--bernstein)}
 .titel{font-size:38px;margin:8px 0 6px}.linie{width:80px;height:1px;background:var(--bernstein);margin:14px auto 0}
-.drink h3{font-family:Baskerville,Georgia,serif;font-weight:400;font-size:24px;color:var(--creme);margin:0 0 4px}
+.drink h3{font-family:Bask,Baskerville,Georgia,serif;font-weight:400;font-size:24px;color:var(--creme);margin:0 0 4px}
 .ohne{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:rgba(76,195,138,.18);color:var(--gruen);margin-left:8px;vertical-align:middle}
 .zut{opacity:.75;font-size:15px}.leer{text-align:center;opacity:.7}
 </style>
