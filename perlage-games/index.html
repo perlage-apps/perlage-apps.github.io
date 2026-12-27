@@ -49,7 +49,7 @@ h1 b{display:block}
 .badge{display:inline-block}.badge img{height:54px;width:auto}.badge:hover{opacity:.86}
 .bald{margin-top:20px;font-size:15px;color:var(--gold);max-width:30em}
 .kette{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.kopf{position:absolute;z-index:2;width:clamp(330px,43vw,690px);right:max(2vw,calc(50vw - 660px));top:23%;filter:drop-shadow(0 34px 34px rgba(0,0,0,.55))}
+.kopf{position:absolute;z-index:2;width:clamp(330px,38vw,640px);right:max(11vw,calc(50vw - 610px));top:19%;transform-origin:100% 66.7%;will-change:transform;filter:drop-shadow(0 34px 34px rgba(0,0,0,.55))}
 
 /* Panorama */
 .pano{padding:7vh 0 0}
@@ -137,11 +137,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 .absender{display:flex;align-items:center;gap:10px}footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}footer nav a{color:var(--leise);text-decoration:none}footer nav a:hover{color:var(--perle)}
 
 @media(max-width:980px){.leiste .m{display:none}.gaeste .wrap,.gebot .wrap{grid-template-columns:1fr}.bilder{margin-top:40px}.drei{grid-template-columns:1fr}.paket{border-right:0;border-bottom:1px solid var(--linie)}.reihe{grid-template-columns:1fr;gap:18px}.reihe h3{padding:0}}
-@media(min-width:701px) and (max-width:980px){.held .text{max-width:47vw}h1{font-size:8.4vw}.kopf{width:46vw}}
+@media(min-width:701px) and (max-width:980px){.held .text{max-width:47vw}h1{font-size:8.4vw}.kopf{width:40vw}}
 @media(max-width:700px){
 body{font-size:17px}.zurueck span{display:none!important}.zurueck{font-size:26px;line-height:1;padding:6px 4px}.leiste .wrap{gap:12px}.leiste nav{gap:10px}
 .held{height:auto;min-height:calc(100svh - 56px);padding-bottom:40px}.held .wrap{align-items:flex-start;padding-top:min(88vw,390px)}.held .text{padding-bottom:0}.held::after{background:linear-gradient(180deg,rgba(7,19,14,.15),rgba(7,19,14,.72) 52%,var(--nacht) 92%)}
-.kopf{width:88vw;right:3vw;top:20px}h1{font-size:clamp(54px,17vw,84px)}.lead{margin:18px 0 24px}
+.kopf{width:74vw;right:17vw;top:18px}h1{font-size:clamp(54px,17vw,84px)}.lead{margin:18px 0 24px}
 .pano{--h:128vw;padding-top:20px}.pano figure{width:73vw}
 .reihe ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 10px}.reihe li{font-size:15px}
 .bilder{gap:10px}.bilder figcaption{font-size:14px}.bilder b{font-size:19px}.bilder img{border-width:2px}
@@ -164,10 +164,9 @@ body{font-size:17px}.zurueck span{display:none!important}.zurueck{font-size:26px
 <h1><span data-l="de"><b>27 Spiele.</b> Eine App.</span><span data-l="en"><b>27 games.</b> One app.</span></h1>
 <p class="lead"><span data-l="de">Skat, Bridge, Solitär, Schach, Flipper. Edel gestaltet, ohne Konto und ohne fremde Werbung.</span><span data-l="en">Bridge, solitaire, chess, pinball. Beautifully made, with no account and no third-party ads.</span></p>
 <a class="badge" href="https://apps.apple.com/de/app/id6835851725"><img src="/bilder/app-store-badge-de.svg" alt="Laden im App Store" width="150" height="50"></a>
-<p class="bald" data-bald><span data-l="de">Das große Update 1.1 erscheint in Kürze.</span><span data-l="en">The big 1.1 update is coming soon.</span></p>
 </div>
 </div>
-<img class="kopf" src="kopf.webp" alt="Perlenschlange mit goldener Krone" width="1138" height="830" fetchpriority="high">
+<img class="kopf" src="kopf2.webp" alt="Perlenschlange mit goldener Krone" width="1132" height="830" fetchpriority="high">
 </header>
 
 <main>
@@ -304,15 +303,21 @@ addEventListener('scroll',fahren,{passive:true});
 // Perlenkette im Kopf
 var P=new Image();P.src='perle.webp';var k=$('.kette'),kx=k.getContext('2d'),kopf=$('.kopf'),held=$('.held'),sicht=true;
 function punkt(p,t){var n=p.length-1,i=Math.min(n-1,Math.floor(t*n)),f=t*n-i,a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],d=p[Math.min(n,i+2)];return[0,1].map(function(j){return .5*(2*b[j]+(c[j]-a[j])*f+(2*a[j]-5*b[j]+4*c[j]-d[j])*f*f+(3*b[j]-a[j]-3*c[j]+d[j])*f*f*f)})}
-function kette(z){var W=held.clientWidth,H=held.clientHeight,q=Math.min(2,devicePixelRatio||1);if(k.width!==Math.round(W*q)||k.height!==Math.round(H*q)){k.width=Math.round(W*q);k.height=Math.round(H*q)}
-kx.setTransform(q,0,0,q,0,0);kx.clearRect(0,0,W,H);var kw=kopf.offsetWidth,kh=kopf.offsetHeight,x=kopf.offsetLeft+kw*.965,y=kopf.offsetTop+kh*.6,w=function(i){return ruhig?0:Math.sin(z/1500+i*1.1)*7},m=W<=700,p,r0=kw*.083;
-if(m)p=[[x-10,y],[W+kw*.12,y+kh*.12+w(1)],[W*1.02,y+kh*.5],[W*.78,y+kh*.66+w(2)],[W*.4,y+kh*.56+w(3)],[-40,y+kh*.68]];
-else p=[[x-14,y],[x+kw*.17,y+kh*.05+w(1)],[x+kw*.24,y+kh*.42],[x-kw*.02,H*.80+w(2)],[W*.60,H*.885+w(3)],[W*.36,H*.83+w(4)],[W*.14,H*.90+w(5)],[-60,H*.84]];
-var pts=[],l=null,s=0,need=0;for(var i=0;i<=900;i++){var a=punkt(p,i/900);if(l){s+=Math.hypot(a[0]-l[0],a[1]-l[1])}l=a;if(s>=need){var rr=r0*(1-.42*i/900);pts.push([a[0],a[1],rr]);need=s+rr*1.78}}
-for(i=pts.length-1;i>=0;i--){var b=pts[i];kx.shadowColor='rgba(0,0,0,.5)';kx.shadowBlur=16;kx.shadowOffsetY=10*q;kx.drawImage(P,b[0]-b[2],b[1]-b[2],b[2]*2,b[2]*2)}
-kopf.style.transform=ruhig?'':'translateY('+(Math.sin(z/1500)*5).toFixed(2)+'px) rotate('+(Math.sin(z/2100)*.8).toFixed(2)+'deg)'}
-var letzt=0;function lauf(z){if(sicht&&z-letzt>30){letzt=z;kette(z)}requestAnimationFrame(lauf)}
-P.onload=function(){if(ruhig){kette(0);addEventListener('resize',function(){kette(0)})}else requestAnimationFrame(lauf)};if(ruhig)kopf.addEventListener('load',function(){kette(0)});
+// Die Perlen werden einmal fest aufgereiht. Danach wandert nur noch eine ruhige Welle durch die Kette.
+var perlen=[],bild1=null,q=1,W=0,H=0;
+function aufreihen(){W=held.clientWidth;H=held.clientHeight;q=Math.min(2,devicePixelRatio||1);k.width=Math.round(W*q);k.height=Math.round(H*q);
+var w=kopf.offsetWidth,h=kopf.offsetHeight,x=kopf.offsetLeft+w,y=kopf.offsetTop+h*.667,r=w*.088,m=W<=700,p,x0=x+r*.42,re=Math.min(W-r*1.25,x0+r*2.9);
+if(m){var u=y+h*.62;p=[[x0,y],[x0+r*1.7,y+r*.5],[re,y+(u-y)*.5],[x0-r*.2,u-r*.2],[W*.6,u+r*.35],[W*.32,u-r*.5],[W*.06,u+r*.2],[-r*3,u-r*.3]]}
+else{var ab=$('.held .badge').getBoundingClientRect().bottom-held.getBoundingClientRect().top,v=Math.min(H-r*1.6,Math.max(Math.min(H*.86,y+h*.66),ab+r*2.1));p=[[x0,y],[x0+r*1.7,y+r*.45],[re,y+(v-y)*.48],[x0+r*.3,v-r*.35],[x-w*.35,v+r*.3],[x-w*.85,v-r*.1],[W*.34,v-r*.75],[W*.17,v+r*.25],[W*.04,v-r*.2],[-r*3,v-r*.6]]}
+var d=[],s=0,l=null;for(var i=0;i<=4000;i++){var a=punkt(p,i/4000);if(l)s+=Math.hypot(a[0]-l[0],a[1]-l[1]);l=a;d.push([s,a[0],a[1]])}
+perlen=[];var ges=s,z=0,j=0;s=0;while(s<ges){while(j<d.length-2&&d[j+1][0]<s)j++;var f=(s-d[j][0])/Math.max(1e-6,d[j+1][0]-d[j][0]),o=Math.min(d.length-1,j+20),nx=-(d[o][2]-d[j][2]),ny=d[o][1]-d[j][1],n=Math.hypot(nx,ny)||1,rr=r*(1-.36*s/ges);perlen.push({x:d[j][1]+(d[j+1][1]-d[j][1])*f,y:d[j][2]+(d[j+1][2]-d[j][2])*f,r:rr,s:s,nx:nx/n,ny:ny/n});s+=rr*1.86}
+var g=Math.ceil(r*q);bild1=D.createElement('canvas');bild1.width=bild1.height=g*3;var c=bild1.getContext('2d');c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=g*.32;c.shadowOffsetY=g*.2;c.drawImage(P,g*.5,g*.5,g*2,g*2)}
+function kette(z){var t=ruhig?0:z/1000,auf=Math.sin(t*.8)*4;kx.setTransform(q,0,0,q,0,0);kx.clearRect(0,0,W,H);
+for(var i=perlen.length-1;i>=0;i--){var b=perlen[i],e=Math.exp(-b.s/(W<=700?130:260)),w=ruhig?0:Math.sin(t*.8-b.s/210)*(W<=700?5:9)*(1-e),x=b.x+b.nx*w,y=b.y+b.ny*w+auf*e,g=b.r*1.5;kx.drawImage(bild1,x-g,y-g,g*2,g*2)}
+kopf.style.transform='translate3d(0,'+auf.toFixed(2)+'px,0) rotate('+(ruhig?0:Math.sin(t*.55)*.9).toFixed(3)+'deg)'}
+function lauf(z){if(sicht)kette(z);requestAnimationFrame(lauf)}
+function los(){if(!P.naturalWidth||!kopf.naturalWidth)return;aufreihen();if(ruhig)kette(0);else if(!los.an){los.an=1;requestAnimationFrame(lauf)}}
+P.addEventListener('load',los);kopf.addEventListener('load',los);addEventListener('load',los);addEventListener('resize',los);los();
 new IntersectionObserver(function(e){sicht=e[0].isIntersecting}).observe(held);
 // Gebote
 var g=A('.knoepfe button'),an=A('.antwort p');g.forEach(function(b,i){b.addEventListener('click',function(){g.forEach(function(x,j){x.setAttribute('aria-pressed',i===j);an[j].hidden=i!==j})})});
