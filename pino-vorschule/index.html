@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pino Vorschule – eine App von Perlage</title>
-<meta name="description" content="Spielend lernen mit Pino, dem kleinen Pinguin – für Kita-Kinder von 3 bis 6, ganz ohne Lesen.">
+<title>Pino Vorschule – 26 Lernspiele für Kinder von 4 bis 6</title>
+<meta name="description" content="Fit für die Schule: 26 Lernspiele mit Pinguin Pino für Kinder von 4 bis 6. Zahlen, Buchstaben, Formen, Merken. Ohne Werbung und ohne Druck.">
+<link rel="canonical" href="https://perlage-innovation.de/pino-vorschule/">
+<meta property="og:title" content="Pino Vorschule – 26 Lernspiele für Kinder von 4 bis 6">
+<meta property="og:description" content="Fit für die Schule: 26 Lernspiele mit Pinguin Pino für Kinder von 4 bis 6. Zahlen, Buchstaben, Formen, Merken. Ohne Werbung und ohne Druck.">
+<meta property="og:image" content="https://perlage-innovation.de/pino-vorschule/teilen.jpg">
 <link rel="icon" href="icon.jpg">
 <style>
-:root{--held1:#9ED1F7;--held2:#E0F2FF;--ht:#29385C;--hn:#455C85;--ak:#3D8FF2;--ak-text:#3D8FF2;--grund:#F5F6F8;--weiss:#FFFFFF;--text:#1D2733;--neben:#525D6E;--linie:#DDE2E8;color-scheme:light}
+:root{--held1:#FFE08A;--held2:#FFB45E;--ht:#4A2E1A;--hn:rgba(74,46,26,.84);--ak:#B4480F;--ak-text:#B4480F;--grund:#FFF6E3;--weiss:#FFFFFF;--text:#4A2E1A;--neben:#75583F;--linie:#F0DFBD;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--grund);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
@@ -26,6 +30,11 @@ a{color:var(--ak-text)}
 .lang{display:flex;gap:4px}.lang button{background:none;border:1px solid rgba(127,127,127,.4);color:var(--ht);font:inherit;font-size:13px;padding:3px 9px;cursor:pointer}.lang button[aria-pressed="true"]{background:var(--ak);border-color:var(--ak);color:#14181D}
 /* Kopf */
 .held{background:linear-gradient(180deg,var(--held1),var(--held2));color:var(--ht);overflow:hidden}
+.held{position:relative}.held>.wrap{position:relative;z-index:1}
+.held-icon{display:block;width:88px;height:88px;border-radius:22%;margin:0 0 22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45),0 0 0 1px rgba(127,127,127,.15)}
+.wz{position:absolute;z-index:0;right:-4vw;top:50%;width:min(78vw,900px);aspect-ratio:1;transform:translateY(-46%) rotate(-8deg);background:var(--ht);opacity:.07;-webkit-mask:url(wasserzeichen.png) center/contain no-repeat;mask:url(wasserzeichen.png) center/contain no-repeat;pointer-events:none}
+.held.dunkel .wz{opacity:.08}
+@media(max-width:760px){.held-icon{width:68px;height:68px;margin-bottom:16px}.wz{width:120vw;right:-30vw;top:30%;opacity:.06}}
 .held .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:end;padding-top:72px}
 .held .text{padding-bottom:80px;min-width:0}
 .held .symbol{width:84px;height:84px;border-radius:19px;margin-bottom:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -41,7 +50,7 @@ a{color:var(--ak-text)}
 .as-link{display:inline-flex!important;align-items:center;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;line-height:0}
 .as-link::after{content:none!important;display:none!important}.as-link:hover{opacity:.85;text-decoration:none!important}
 .as-badge{height:44px;width:auto;display:block}.aktion a:hover{text-decoration:underline;text-underline-offset:4px}
-.aktion .bald{font-size:15px;font-weight:600;border:1px solid currentColor;padding:6px 12px;color:var(--ak)}
+.aktion .bald{color:var(--ak);font-size:15px;font-weight:600;border:1px solid currentColor;padding:6px 12px;color:var(--ak)}
 .held:not(.dunkel) .aktion .bald{color:var(--ak-text)}
 .held .klein{margin:22px 0 0;font-size:14px;color:var(--hn)}
 .geraete{display:flex;justify-content:center;align-items:flex-end;gap:0;min-width:0}
@@ -149,27 +158,58 @@ html:not([lang="en"]) [data-l="de"]{display:revert}
 
 <header class="held" id="start"><div class="wrap">
 <div class="text">
-<p class="augenbraue">iPhone und iPad, quer und hochkant (ab iOS 16)</p>
+<img class="held-icon" src="icon.jpg" alt="" width="88" height="88"><p class="augenbraue">iPhone und iPad · 4 bis 6 Jahre</p>
 <h1>Pino Vorschule</h1>
-<p class="lead">Spielend lernen mit Pino, dem kleinen Pinguin – für Kita-Kinder von 3 bis 6, ganz ohne Lesen.</p>
-<div class="aktion"><span class="bald">Bald im App Store</span><a class="zweit" href="#funktionen">Was die App kann</a></div>
+<p class="lead">Fit für die Schule: 26 Lernspiele mit Pinguin Pino, ohne Werbung und ohne Druck.</p>
+<div class="aktion"><span class="bald">Neue Fassung kommt bald</span><a class="zweit" href="#funktionen">Was die App kann</a></div>
 <p class="klein">Keine Werbung · kein Tracking</p>
 </div>
-<div class="geraete"><img class="geraet quer tablet " src="bild1.jpg" alt="Pinos Insel" width="900" height="675" loading="lazy"></div>
+<div class="geraete"><img class="geraet quer tablet " src="ipad.jpg" alt="Die Lernwelt auf dem iPad" width="1500" height="1125"></div>
 </div></header>
-<section id="funktionen"><div class="wrap">
-<h2>Was Pino Vorschule kann.</h2>
-<div class="zeile"><div class="bild"><img class="geraet quer tablet " src="bild1.jpg" alt="Pinos Insel" width="900" height="675" loading="lazy"></div><div><p class="augenbraue">Pinos Insel</p><h3>Zwei Inseln</h3><p>10 Lernorte (Zählen, Ziffern und Schwünge malen, Bewegung, Formen, Muster, oben/unten/neben, Silben und Anlaute, Schatten, Fische füttern, Suchbilder) und 8 stille Spiele ganz ohne Worte</p></div></div>
-<div class="zeile rechts"><div class="bild"><img class="geraet quer tablet " src="bild2.jpg" alt="Die Spielinsel" width="900" height="675" loading="lazy"></div><div><p class="augenbraue">Die Spielinsel</p><h3>Die Spielinsel</h3><p>Nach dem Orientierungsplan für Kitas in Niedersachsen – bereitet auf Klasse 1 vor</p></div></div>
-<div class="zeile"><div class="bild"><img class="geraet quer tablet " src="bild3.jpg" alt="Wo ist Pino?" width="900" height="675" loading="lazy"></div><div><p class="augenbraue">Wo ist Pino?</p><h3>Ohne Lesen, ohne Druck</h3><p>keine Sterne, keine Zeit, kein „Falsch“; Pino hilft nach dem zweiten Versuch</p></div></div>
-<div class="karten"><div><p class="nr">4</p><p>Stickerbuch zum Blättern: nach jeder Runde einen Sticker selbst abziehen und einkleben</p></div><div><p class="nr">5</p><p>Eigene Profile, Linkshänder-Einstellung, Finger oder Apple Pencil</p></div></div>
+<section id="funktionen" class="ab-sek"><div class="wrap">
+<h2 class="ab-gross">Was Pino Vorschule<br><span>alles kann.</span></h2>
+<style>
+#funktionen.ab-sek{overflow:visible}
+#funktionen .ab-gross{font-size:clamp(46px,8vw,96px)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:800;text-align:left!important;margin:0 0 10px!important;max-width:none!important;text-wrap:balance}
+#funktionen .ab-gross span{color:var(--ak-text)}
+.sb{position:relative;height:calc(var(--n) * 62vh + 70vh)}
+.sb-stick{position:sticky;top:52px;height:calc(100vh - 52px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,6vw,96px);align-items:center}
+.sb-geraet{position:relative;height:min(76vh,800px);will-change:transform}
+.sb-b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(60px) scale(.94);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sb-b.an{opacity:1;transform:none}
+.sb-b.weg{opacity:0;transform:translateY(-60px) scale(.94)}
+.sb-b img{max-height:100%!important;max-width:100%!important;width:auto!important;height:auto!important;margin:0!important}
+.sb-b img.flach{border-radius:28px;box-shadow:0 50px 80px -40px rgba(0,0,0,.4)}
+.sb-b img.geraet{border-width:10px;box-shadow:0 50px 90px -40px rgba(0,0,0,.5)}
+.sb-b img.geraet.hoch{border-radius:52px}
+.sb-b img.geraet.quer{border-radius:36px}
+.sb-seite{max-width:380px}
+.sb-punkte{display:flex;gap:14px;margin-bottom:26px}
+.sb-punkte span{font-size:14px;font-weight:800;letter-spacing:.08em;color:#C7C7CC;transition:color .4s}
+.sb-punkte span.an{color:var(--ak-text)}
+.sb-texte{position:relative;min-height:240px}
+.sb-t{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.sb-t{transition:opacity .25s ease,transform .4s ease}.sb-t.an{opacity:1;transform:none;transition:opacity .6s ease .25s,transform .8s cubic-bezier(.2,.8,.2,1) .25s}
+.sb-t h3{margin:0 0 14px;font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.sb-t p{margin:0;font-size:clamp(18px,1.9vw,21px);line-height:1.5;font-weight:600;color:#86868B;letter-spacing:-.01em}
+@media(max-width:760px){.sb{height:calc(var(--n) * 60vh + 60vh)}.sb-stick{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:18px}.sb-geraet{height:52vh}.sb-seite{max-width:none}.sb-texte{min-height:170px}.sb-punkte{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.sb-b,.sb-t{transition:none}}
+</style>
+<script>addEventListener("DOMContentLoaded",()=>{const B=[...document.querySelectorAll(".sb")];if(!B.length)return;const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;let w=false;
+function los(){w=false;const H=innerHeight;B.forEach(sb=>{const r=sb.getBoundingClientRect(),n=+getComputedStyle(sb).getPropertyValue("--n")||1;const lauf=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-H)));const i=Math.min(n-1,Math.floor(lauf*n*0.999));
+if(sb._i!==i){sb._i=i;sb.querySelectorAll(".sb-b").forEach((e,k)=>{e.classList.toggle("an",k===i);e.classList.toggle("weg",k<i)});sb.querySelectorAll(".sb-t").forEach((e,k)=>e.classList.toggle("an",k===i));sb.querySelectorAll(".sb-punkte span").forEach((e,k)=>e.classList.toggle("an",k===i))}
+if(ruhig)return;const g=sb.querySelector(".sb-geraet");const rein=Math.min(1,Math.max(0,1-r.top/H));const e=1-Math.pow(1-rein,3);const lok=(lauf*n)%1;
+g.style.transform=`translateY(${(1-e)*120}px) scale(${.8+.2*e}) rotate(${(1-e)*-9+(lok-.5)*2.4}deg)`})}
+addEventListener("scroll",()=>{if(!w){w=true;requestAnimationFrame(los)}},{passive:true});addEventListener("resize",los);los()});</script>
+<div class="sb" style="--n:5"><div class="sb-stick"><div class="sb-geraet"><div class="sb-b an"><img class="geraet quer " src="raum1.jpg" alt="Fünf Räume, 26 Spiele" width="1500" height="691" loading="lazy"></div><div class="sb-b"><img class="geraet quer " src="raum2.jpg" alt="Silben trommeln" width="1500" height="691" loading="lazy"></div><div class="sb-b"><img class="geraet quer " src="raum3.jpg" alt="Anlaute verbinden" width="1500" height="691" loading="lazy"></div><div class="sb-b"><img class="geraet quer " src="raum4.jpg" alt="Schwünge malen" width="1500" height="691" loading="lazy"></div><div class="sb-b"><img class="geraet quer " src="raum5.jpg" alt="Bildergeschichten ordnen" width="1500" height="691" loading="lazy"></div></div><div class="sb-seite"><div class="sb-punkte"><span class=an>01</span><span>02</span><span>03</span><span>04</span><span>05</span></div><div class="sb-texte"><div class="sb-t an"><h3>Fünf Räume, 26 Spiele</h3><p>Zahlen, Buchstaben, Formen, Merken und genau Hinschauen. Jedes Spiel fängt leicht an und wird Schritt für Schritt schwerer.</p></div><div class="sb-t"><h3>Silben trommeln</h3><p>Pino macht jedes Wort einmal vor. Dann trommelt dein Kind mit, bei über 100 deutschen Wörtern.</p></div><div class="sb-t"><h3>Anlaute verbinden</h3><p>Ein Strich vom Buchstaben zum passenden Bild. U wie Uhr.</p></div><div class="sb-t"><h3>Schwünge malen</h3><p>Mit Stift und Schreiblinien wie im ersten Schulheft.</p></div><div class="sb-t"><h3>Bildergeschichten ordnen</h3><p>Was war zuerst, was kommt danach? So übt dein Kind Reihenfolgen.</p></div></div></div></div></div>
+<div class="karten"><div><p class="nr">6</p><p>Stickerbuch: Nach jeder Runde gibt es einen Sticker zum Einkleben, manche glitzern</p></div><div><p class="nr">7</p><p>Kein „Falsch“, keine Zeit, keine Noten</p></div><div><p class="nr">8</p><p>Ohne Lesen bedienbar, mit eigenen Profilen und Linkshänder-Einstellung</p></div></div>
 </div></section>
-<section class="band"><div class="wrap"><p class="augenbraue">Für wen</p><h2>Kita-Kinder von 3 bis 6 Jahren</h2><p>iPhone und iPad, quer und hochkant (ab iOS 16) · 12 Sprachen</p><p class="fein">Keine Werbung · kein Tracking · deine Daten bleiben bei dir</p></div></section>
-<section id="preise"><div class="wrap mitte"><h2>Preise</h2><div class="preise"><div><h3>Immer gratis</h3><p>Robbenfelsen, Eisbahn (mit freiem Malen) und Turnwiese</p></div><div class="hervor"><h3>Vollversion</h3><p>(alle Orte beider Inseln): Jahres-Abo 5,99 € pro Jahr mit 7 Tagen gratis (verlängert sich automatisch) oder „Für immer“ 12,99 € einmalig – beide mit Familienfreigabe, Käufe nur hinter der Elternfrage</p></div></div><p class="hinweis">Preise in Euro für Deutschland; in anderen Ländern zeigt der App Store den Landespreis. Abos verlängern sich automatisch und lassen sich jederzeit in den Einstellungen deiner Apple-ID kündigen.</p></div></section>
-<section id="fragen" style="padding-top:0"><div class="wrap fragen"><h2>Häufige Fragen</h2><details><summary>Muss mein Kind lesen können?</summary><p>Nein. Pino sagt jede Aufgabe, alles lässt sich ohne Lesen bedienen.</p></details><details><summary>Wie komme ich in den Elternbereich?</summary><p>Auf dem Startbildschirm oben links auf das Zahnrad tippen und die Rechenaufgabe für Erwachsene lösen.</p></details><details><summary>Was ist kostenlos?</summary><p>Drei Orte sind immer gratis, alles Gesammelte bleibt erhalten. Die Vollversion gibt es als Jahres-Abo (7 Tage gratis) oder einmalig „für immer“.</p></details><details><summary>Wie bekomme ich die Vollversion auf ein neues Gerät?</summary><p>Im Elternbereich bei „Vollversion“ auf „Käufe wiederherstellen“ tippen. Mit der Familienfreigabe gilt der Kauf für die ganze Familie.</p></details><details><summary>Wie kündige ich das Jahres-Abo?</summary><p>In den Einstellungen des iPhone oder iPad: dein Name → Abonnements → Pino Vorschule. Kündigen spätestens 24 Stunden vor Ablauf.</p></details></div></section>
-<section id="support" style="padding-top:0"><div class="wrap"><div class="support"><div><h3>Support</h3><p>Fragen, Wünsche oder ein Fehler gefunden? Schreib uns – wir melden uns persönlich.</p><a class="mail" href="mailto:info@perlage-innovation.de?subject=Frage zu Pino Vorschule">info@perlage-innovation.de</a></div><div><h3>Pino Vorschule ausprobieren</h3><p>Spielend lernen mit Pino, dem kleinen Pinguin – für Kita-Kinder von 3 bis 6, ganz ohne Lesen.</p><div class="aktion"><span class="bald">Bald im App Store</span></div></div></div></div></section>
-<section id="datenschutz" style="padding-top:0"><div class="wrap ds"><h2>Datenschutz</h2><ol><li>Pino Vorschule erhebt keine personenbezogenen Daten und hat keine Anmeldung.</li><li>Profile (frei gewählter Spitzname, Pinguin-Bild, Farbe, auf Wunsch das Alter 3–6), Fortschritt, Sticker und Einstellungen werden nur auf dem Gerät gespeichert.</li><li>Es gibt keine Werbung, keine Analyse- und keine Tracking-Werkzeuge und keine Verbindungen zu Diensten Dritter; die Sprachausgabe läuft ohne Internet auf dem Gerät.</li><li>Die App nutzt weder Kamera noch Mikrofon noch Standort; gemalte Bilder werden nicht gespeichert.</li><li>Käufe laufen ausschließlich über Apple; wir erhalten keine Zahlungs- oder Kontodaten.</li><li>Einstellungen, Käufe und Links nach draußen liegen im Elternbereich hinter einer Rechenaufgabe für Erwachsene.</li><li>Alle Daten lassen sich im Elternbereich mit „Alle Daten löschen“ entfernen; beim Löschen der App sind sie ebenfalls weg.</li></ol><p class="fein">Verantwortlich: Alexander Matthias Müller – Perlage Innovation, Barnefeldstraße 12E, 31515 Wunstorf, Deutschland, E-Mail: <a href="mailto:info@perlage-innovation.de">info@perlage-innovation.de</a>. Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Widerspruch (Art. 15–21 DSGVO) und kannst dich bei einer Aufsichtsbehörde beschweren, z. B. bei Die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover. Stand: November 2026.</p></div></section>
-<footer><div class="wrap">
+<section class="band"><div class="wrap"><p class="augenbraue">Für wen</p><h2>Vorschulkinder von 4 bis 6</h2><p>und ihre Eltern, auch für Kitas mit Vorschulgruppe · iPhone und iPad ab iOS 16</p><p class="fein">Keine Werbung · kein Tracking · deine Daten bleiben bei dir</p></div></section>
+<section id="preise"><div class="wrap mitte"><h2>Preise</h2><div class="preise"><div><h3>Gratis</h3><p>fünf Spiele für immer, eines in jedem Raum: Obstmarkt, Buchstaben schreiben, Formen-Puzzle, Memory und Socken-Paare</p></div><div class=hervor><h3>Für immer</h3><p>29,99 € einmalig, alle Spiele, kein Abo, mit Familienfreigabe</p></div><div><h3>Abo</h3><p>19,99 € im Jahr mit einer Woche gratis oder 3,99 € im Monat</p></div></div><p class="hinweis">Preise in Euro für Deutschland, geplant zum Start der neuen Fassung. Abos verlängern sich automatisch und lassen sich in den Einstellungen deines Apple-Accounts kündigen. Käufe nur hinter der Elternfrage.</p></div></section>
+<section id="fragen" style="padding-top:0"><div class="wrap fragen"><h2>Häufige Fragen</h2><details><summary>Muss mein Kind lesen können?</summary><p>Nein. Die App ist ohne Lesen bedienbar.</p></details><details><summary>Gibt es Werbung?</summary><p>Nein. Keine Werbung, kein Tracking, keine Datensammlung.</p></details><details><summary>Was ist kostenlos?</summary><p>Fünf Spiele, eines in jedem Raum, für immer.</p></details><details><summary>Gibt es Zeitdruck oder Noten?</summary><p>Nein. Kein „Falsch“, keine Zeit und keine Sterne als Bewertung.</p></details><details><summary>Worauf bereitet die App vor?</summary><p>Sie übt, was vor der Schule wichtig ist: Zählen, Stift führen, Laute hören, Formen erkennen und sich etwas merken.</p></details><details><summary>In welchen Sprachen gibt es die App?</summary><p>In zwölf Sprachen. Silben und Anlaute sind bisher für Deutsch und Englisch ausgearbeitet.</p></details></div></section>
+<section id="support" style="padding-top:0"><div class="wrap"><div class="support"><div><h3>Support</h3><p>Fragen, Wünsche oder ein Fehler gefunden? Schreib uns – wir melden uns persönlich.</p><a class="mail" href="mailto:info@perlage-innovation.de?subject=Frage zu Pino Vorschule">info@perlage-innovation.de</a></div><div><h3>Pino Vorschule kommt bald</h3><p>Fit für die Schule: 26 Lernspiele mit Pinguin Pino, ohne Werbung und ohne Druck.</p><div class="aktion"><span class="bald">Neue Fassung kommt bald</span></div></div></div></div></section>
+<section id="datenschutz" style="padding-top:0"><div class="wrap ds"><h2>Datenschutz</h2><ol><li>Pino Vorschule sammelt keine Daten. Es gibt keine Anmeldung, keine Werbung, kein Tracking und keine Analyse-Werkzeuge.</li><li>Profile (frei gewählter Name, Pinguin, Alter als Zahl), Spielstand, Sticker und Einstellungen liegen nur auf dem Gerät. Es gibt keinen iCloud-Abgleich und keinen Server.</li><li>Die App fragt keine Berechtigungen ab: keine Kamera, kein Mikrofon, keine Fotos, kein Standort, keine Mitteilungen.</li><li>Die App sendet selbst nichts ins Internet. Vorgelesen wird mit der Stimme des Geräts.</li><li>Käufe laufen ausschließlich über Apple; wir erhalten keine Zahlungsdaten.</li><li>Einstellungen, Käufe und Links nach draußen liegen im Elternbereich hinter einer Rechenfrage.</li><li>Beim Laden der App verarbeitet Apple Daten in eigener Verantwortung.</li><li>Löschen: das Profil im Elternbereich oder die ganze App. Dann sind alle Daten auf dem Gerät weg.</li></ol><p class="fein">Verantwortlich: Alexander Matthias Müller – Perlage Innovation, Barnefeldstraße 12E, 31515 Wunstorf, Deutschland, E-Mail: <a href="mailto:info@perlage-innovation.de">info@perlage-innovation.de</a>. Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Widerspruch (Art. 15–21 DSGVO) und kannst dich bei einer Aufsichtsbehörde beschweren, z. B. bei Die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover. Stand: Dezember 2026.</p></div></section>
+<section class="mp"><div class="wrap"><p class="augenbraue">Mehr von Pino</p><h2>So wächst Pino mit deinem Kind.</h2><div class="mp-raster"><a class="mp-k" href="../pino-doodle/"><img src="../bilder/pino-doodle.jpg" alt="" width="56" height="56" loading="lazy"><span><b>Pino Doodle Mini</b><i>1–4 Jahre</i><em>Erstes Malen mit dicken Stiften</em></span></a><a class="mp-k" href="../pino-malt/"><img src="../bilder/pino-malt.jpg" alt="" width="56" height="56" loading="lazy"><span><b>Pino Doodle Kids</b><i>4–12 Jahre</i><em>Mal-Werkstatt mit über 240 Bildern</em></span></a><a class="mp-k" href="../pino-spielt/"><img src="../bilder/pino-spielt.jpg" alt="" width="56" height="56" loading="lazy"><span><b>Pino spielt</b><i>4–8 Jahre</i><em>14 Spiele für zwischendurch</em></span></a></div><p class="mp-fein">Alle Pino-Apps: keine Werbung, keine Datensammlung.</p></div></section><style>.mp{padding:80px 0;background:#F4F8FC}.mp h2{margin:6px 0 24px}.mp-raster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.mp-k{display:flex;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:18px;text-decoration:none;color:#29385C;box-shadow:0 18px 40px -30px rgba(41,56,92,.5)}.mp-k img{border-radius:14px;flex:none}.mp-k span{display:flex;flex-direction:column}.mp-k b{font-size:18px}.mp-k i{font-style:normal;font-size:13px;color:#3D8FF2;font-weight:600}.mp-k em{font-style:normal;font-size:14px;color:#455C85}.mp-fein{margin:20px 0 0;font-size:14px;color:#455C85}@media (max-width:760px){.mp-raster{grid-template-columns:minmax(0,1fr)}}</style><footer><div class="wrap">
 <span class="absender"><svg viewBox="0 0 120 140" width="18" height="21" aria-hidden="true"><rect x="1.5" y="25.5" width="117" height="113" rx="26" fill="#D4B483" fill-opacity=".08" stroke="#D4B483" stroke-width="3"/><g fill="#D4B483"><rect x="22" y="112" width="10" height="10" rx="1.6"/><rect x="40" y="116" width="7" height="7" rx="1.1"/><rect x="56" y="110" width="11" height="11" rx="1.8"/><rect x="76" y="114" width="8" height="8" rx="1.3"/><rect x="92" y="113" width="7" height="7" rx="1.1"/><rect x="30" y="94" width="8" height="8" rx="1.3" fill-opacity="0.95"/><rect x="50" y="92" width="8" height="8" rx="1.3" fill-opacity="0.95"/><rect x="68" y="96" width="7" height="7" rx="1.1" fill-opacity="0.95"/><rect x="84" y="93" width="6" height="6" rx="1.0" fill-opacity="0.95"/><rect x="38" y="76" width="7" height="7" rx="1.1" fill-opacity="0.85"/><rect x="60" y="74" width="7" height="7" rx="1.1" fill-opacity="0.85"/><rect x="78" y="78" width="5" height="5" rx="0.8" fill-opacity="0.85"/><rect x="46" y="58" width="6" height="6" rx="1.0" fill-opacity="0.7"/><rect x="66" y="56" width="5" height="5" rx="0.8" fill-opacity="0.7"/><rect x="55" y="41" width="5" height="5" rx="0.8" fill-opacity="0.55"/><rect x="60" y="11" width="5" height="5" rx="0.8" fill-opacity="0.5"/><rect x="70" y="0" width="4" height="4" rx="0.6" fill-opacity="0.35"/></g></svg> Pino Vorschule ist eine App von <a href="../">Perlage</a></span>
 <nav><a href="../apps/">‹ Alle Apps</a><a href="../">Startseite</a><a href="../impressum/">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#support">Support</a></nav>
 </div></footer>
@@ -179,11 +219,10 @@ var els=[].slice.call(document.querySelectorAll(sel));
 els.forEach(function(e){var p=e.parentElement;e._i=Math.min(p?[].indexOf.call(p.children,e):0,4);e.classList.add('schwebt');
 e.addEventListener('transitionend',function(ev){if(ev.propertyName==='opacity')e.style.transitionDelay=''})});
 var io=new IntersectionObserver(function(es){es.forEach(function(x){var e=x.target;
-if(x.isIntersecting){e.style.transitionDelay=e._i*60+'ms';e.classList.add('da')}
-else{e.style.transitionDelay='';e.classList.remove('da')}})},{rootMargin:'8% 0px 0px 0px',threshold:0});
+if(x.isIntersecting){e.style.transitionDelay=e._i*60+'ms';e.classList.add('da');io.unobserve(e)}})},{rootMargin:'0px 0px -8% 0px',threshold:0});
 els.forEach(function(e){io.observe(e)});
 var bu=document.querySelector('.buehne'),zg=document.querySelector('.zeichen-gross svg'),t=false;
-function gleiten(){t=false;var y=window.scrollY||0;if(bu&&y<900){bu.style.transform='translateY('+(y*.22).toFixed(1)+'px)';bu.style.opacity=Math.max(0,1-y/520).toFixed(3)}
+function gleiten(){t=false;var y=window.scrollY||0;
 if(zg){var r=zg.getBoundingClientRect(),m=(r.top+r.height/2-innerHeight/2)/innerHeight;zg.style.transform='translateY('+(m*-46).toFixed(1)+'px)'}}
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(gleiten)}},{passive:true});gleiten()})();</script>
 <script>(function(){var d=new Date();if(d>new Date(2027,0,1)){document.querySelectorAll('[data-geschenk]').forEach(function(x){x.remove()})}})();</script></body></html>
