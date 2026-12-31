@@ -1,313 +1,95 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bibliano – Software für die Schulbücherei auf iPad und Mac</title>
 <meta name="description" content="Schulbücherei digital verwalten: Ausleihen mit zwei Scans, Leseausweise, Mahnzettel und farbige Regale. Für Schule, Kita, Gemeinde und Verein, auf dem iPad, ohne Abo.">
-<link rel="canonical" href="https://perlage-innovation.de/apps/bibliano/">
-<meta name="robots" content="index, follow">
-<meta property="og:title" content="Bibliano – Eure Schulbücherei, ausleihen mit zwei Scans">
-<meta property="og:description" content="Ausweis scannen, Buch scannen, fertig. Farbige Regale, Leseausweise und Mahnzettel. Ohne Abo.">
-<meta property="og:image" content="https://perlage-innovation.de/apps/bibliano/kachel.jpg">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-:root{--petrol:#1D4E57;--petrol2:#163E46;--gold:#C9A55A;--gold2:#E3C98F;--papier:#F6F1E7;--text:#1F2A2C;--grau:#5B6668;--hell:#E9E2D2;--linie:#E4DCCB;color-scheme:light}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--papier);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:ui-serif,"New York",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.12;letter-spacing:-.01em;margin:0}
-a{color:var(--petrol)}
-img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
-.schmal{max-width:820px}
-
-/* Leiste */
-.leiste{position:sticky;top:0;z-index:20;background:rgba(29,78,87,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);padding-top:env(safe-area-inset-top,0px)}
-.leiste .wrap{display:flex;align-items:center;gap:14px;min-height:58px}
-.marke{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:ui-serif,Georgia,serif;font-weight:600;font-size:20px}
-.marke img{width:32px;height:32px;border-radius:8px}
-.leiste nav{display:flex;gap:4px 20px;margin-left:auto;flex-wrap:wrap}
-.leiste nav a{color:var(--hell);text-decoration:none;font-size:15px}
-.leiste nav a:hover{color:#fff}
-.leiste .mini{background:var(--gold);color:var(--petrol);font-weight:700;padding:8px 16px;border-radius:999px;text-decoration:none;font-size:14px;white-space:nowrap}
-@media(max-width:760px){.leiste nav{display:none}.leiste .mini{margin-left:auto}}
-
-/* Kopf */
-.kopf{background:radial-gradient(1200px 600px at 85% -10%,#2A6670 0%,transparent 60%),linear-gradient(180deg,var(--petrol),var(--petrol2));color:#fff;padding:64px 0 80px;overflow:hidden;position:relative}
-.kopf .wrap{display:grid;grid-template-columns:1.02fr 1.25fr;gap:48px;align-items:center}
-.etikett{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(227,201,143,.45);padding:5px 12px;border-radius:999px;margin-bottom:22px}
-.kopf h1{font-size:clamp(40px,5.6vw,66px)}
-.kopf h1 em{font-style:normal;color:var(--gold)}
-.kopf .lead{font-size:20px;color:var(--hell);margin:22px 0 28px;max-width:32rem}
-.knoepfe{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.knopf{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;background:var(--gold);color:var(--petrol);font-weight:700;text-decoration:none;font-size:17px;box-shadow:0 14px 30px -14px rgba(0,0,0,.55);transition:transform .2s}
-.knopf:hover{transform:translateY(-2px)}
-.knopf.leer{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);box-shadow:none}
-.preiszeile{margin-top:18px;font-size:15px;color:#BFD0D2}
-.preiszeile b{color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.chips span{font-size:13px;color:var(--hell);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
-
-/* Geräte */
-.ipad{background:#15181c;border-radius:30px;padding:16px;box-shadow:0 50px 90px -40px rgba(0,0,0,.75),inset 0 0 0 2px #3a3f47;transform:rotate(-2deg)}
-.ipad img{border-radius:16px}
-.mac{background:#15181c;border-radius:18px 18px 6px 6px;padding:12px;box-shadow:0 40px 80px -40px rgba(29,78,87,.6),inset 0 0 0 2px #3a3f47}
-.mac img{border-radius:8px}
-.mac+.fuss{height:14px;margin:0 -5%;background:linear-gradient(#d7d9de,#b7bac1);border-radius:0 0 14px 14px}
-
-/* Abschnitte */
-section{padding:88px 0}
-.oben{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
-section h2{font-size:clamp(32px,4.4vw,48px);color:var(--petrol)}
-.unter{font-size:19px;color:var(--grau);margin:16px 0 0;max-width:40rem}
-.mitte{text-align:center}.mitte .unter{margin-left:auto;margin-right:auto}
-
-/* Problem */
-.problem{background:#fff;padding:70px 0}
-.vergleich{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
-.vergleich>div{border-radius:22px;padding:30px}
-.vorher{background:#F3EFE6;border:1px solid var(--linie)}
-.nachher{background:var(--petrol);color:#fff}
-.vergleich h3{font-size:24px;margin-bottom:14px}
-.nachher h3{color:var(--gold)}
-.vergleich ul{margin:0;padding:0;list-style:none}
-.vergleich li{padding:7px 0 7px 30px;position:relative}
-.vorher li::before{content:"✕";position:absolute;left:0;color:#B4574B;font-weight:700}
-.nachher li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
-
-/* Schritte */
-.schritte{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
-.schritt{background:#fff;border:1px solid var(--linie);border-radius:22px;padding:30px 26px}
-.schritt .nr{width:52px;height:52px;border-radius:50%;background:var(--petrol);color:var(--gold);display:grid;place-items:center;font:600 24px ui-serif,Georgia,serif;margin-bottom:18px}
-.schritt h3{font-size:23px;color:var(--petrol);margin-bottom:8px}
-.schritt p{margin:0;color:var(--grau)}
-
-/* Funktion mit Bild */
-.reihe{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center;padding:56px 0}
-.reihe.dreh{grid-template-columns:1.25fr 1fr}
-.reihe.dreh .text{order:2}
-.reihe h3{font-size:clamp(28px,3.4vw,38px);color:var(--petrol);margin-bottom:14px}
-.reihe p{color:var(--grau);font-size:18px;margin:0 0 12px}
-.punkte{list-style:none;padding:0;margin:16px 0 0}
-.punkte li{padding:6px 0 6px 28px;position:relative}
-.punkte li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
-
-/* iPhone-Block */
-.handy{background:linear-gradient(135deg,var(--gold),#B8914A);color:var(--petrol);border-radius:32px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;margin:40px 0}
-.handy h2{color:var(--petrol)}
-.handy p{font-size:19px;margin:16px 0 0}
-.handy .gross{font:600 clamp(60px,9vw,110px)/1 ui-serif,Georgia,serif;text-align:center}
-.handy .gross small{display:block;font:600 18px/1.4 -apple-system,Arial,sans-serif;margin-top:10px}
-
-/* Galerie */
-.galerie{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(22px,calc((100vw - 1120px)/2)) 26px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.galerie img{flex:0 0 min(78vw,620px);scroll-snap-align:center;border-radius:20px;box-shadow:0 30px 60px -36px rgba(29,78,87,.6)}
-
-/* Vorteile */
-.vorteile{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
-.vorteile div{background:#fff;border:1px solid var(--linie);border-radius:20px;padding:24px}
-.vorteile b{display:block;font:600 20px/1.25 ui-serif,Georgia,serif;color:var(--petrol);margin-bottom:8px}
-.vorteile span{color:var(--grau);font-size:15px}
-
-/* Preis */
-.preis{background:var(--petrol);color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.preis h2{color:#fff}
-.preis .zahl{font:600 clamp(70px,10vw,120px)/1 ui-serif,Georgia,serif;color:var(--gold)}
-.preis .zahl small{font-size:.32em;color:var(--hell);margin-left:8px}
-.preis ul{list-style:none;padding:0;margin:20px 0 0}
-.preis li{padding:7px 0 7px 30px;position:relative;color:var(--hell)}
-.preis li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
-
-/* Fragen */
-details{background:#fff;border:1px solid var(--linie);border-radius:16px;padding:18px 22px;margin:12px 0}
-details summary{cursor:pointer;font-weight:600;font-size:18px;color:var(--petrol);list-style:none}
-details summary::-webkit-details-marker{display:none}
-details summary::after{content:"+";float:right;color:var(--gold);font-size:24px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{color:var(--grau);margin:12px 0 0}
-
-/* Schluss */
-.schluss{background:linear-gradient(180deg,var(--petrol),var(--petrol2));color:#fff;text-align:center;padding:90px 0}
-.schluss h2{color:#fff;font-size:clamp(34px,5vw,54px)}
-.schluss h2 em{font-style:normal;color:var(--gold)}
-.schluss p{color:var(--hell);font-size:19px;margin:16px auto 30px;max-width:34rem}
-
-/* Rechtliches */
-.recht{padding:64px 0;border-top:1px solid var(--linie);font-size:16px}
-.recht h2{font-size:30px;margin-bottom:16px}
-.recht h3{font-size:20px;margin:24px 0 6px}
-.gold{border-left:4px solid var(--gold);padding-left:16px}
-ul.liste{padding-left:1.2em}ul.liste li{margin:6px 0}
-footer{padding:36px 0;font-size:14px;color:var(--grau);border-top:1px solid var(--linie)}
-
-/* Einblenden */
-.zeig{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.zeig.da{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.zeig{opacity:1;transform:none;transition:none}.knopf{transition:none}.ipad{transform:none}}
-
-@media(max-width:900px){
- .kopf .wrap,.reihe,.reihe.dreh,.handy,.preis{grid-template-columns:1fr}
- .reihe.dreh .text{order:0}
- .schritte,.vergleich{grid-template-columns:1fr}
- .vorteile{grid-template-columns:1fr 1fr}
- .handy,.preis{padding:36px 26px}
- section{padding:64px 0}
-}
-@media(max-width:520px){.vorteile{grid-template-columns:1fr}.kopf{padding-top:40px}}
-</style>
+<meta name="theme-color" content="#1D4E57">
+<link rel="icon" href="icon.jpg"><link href="https://perlage-innovation.de/apps/bibliano/" rel="canonical"/><meta content="Bibliano – Eure Schulbücherei, ausleihen mit zwei Scans" property="og:title"/><meta content="Ausweis scannen, Buch scannen, fertig. Farbige Regale, Leseausweise und Mahnzettel. Ohne Abo." property="og:description"/><meta content="https://perlage-innovation.de/apps/bibliano/kachel.jpg" property="og:image"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welche Software eignet sich für eine Schulbücherei?", "acceptedAnswer": {"@type": "Answer", "text": "Für Schulbüchereien, die von Lehrkräften, Eltern und Helferkindern betreut werden, braucht es vor allem eines: eine Ausleihe, die jeder sofort versteht. Bibliano ist genau dafür gemacht – Ausweis scannen, Buch scannen, fertig. Dazu farbige Regale, Klassenzimmer, Mahnzettel und Leseausweise. Bibliano läuft auf iPad und Mac."}}, {"@type": "Question", "name": "Wie kann man eine Schulbibliothek digital verwalten?", "acceptedAnswer": {"@type": "Answer", "text": "Mit Bibliano erfasst ihr jedes Buch per ISBN-Scan – Titel, Autor und Cover kommen von selbst. Die Kinder bekommen Leseausweise mit Code. Ausleihen und Rückgaben laufen dann mit zwei Scans, und Bibliano zeigt jederzeit, welches Buch wo steht und wer was ausgeliehen hat."}}, {"@type": "Question", "name": "Gibt es ein Bibliotheksprogramm für Grundschulen ohne Abo?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Vollversion von Bibliano kostet einmalig 129 € für iPad und Mac, ohne Jahresgebühr und ohne Abo. Vorher kann man 14 Tage kostenlos testen. Test und Kauf starten, sobald Apple sie freigegeben hat."}}, {"@type": "Question", "name": "Kann man Bücher mit dem iPhone scannen und ausleihen?", "acceptedAnswer": {"@type": "Answer", "text": "Bald. Die kostenlose App Bibliano Scan ist in Arbeit. Bis dahin scannt das iPad mit seiner Kamera."}}, {"@type": "Question", "name": "Brauchen wir einen Barcode-Scanner für die Schulbücherei?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Das iPad scannt mit der Kamera. Wer schon einen Handscanner hat, kann ihn ebenfalls verwenden. Am Mac ist er der Weg zum Scannen."}}, {"@type": "Question", "name": "Was passiert mit den Daten der Schülerinnen und Schüler?", "acceptedAnswer": {"@type": "Answer", "text": "Alle Daten bleiben auf dem iPad oder Mac der Schule. Es gibt kein Benutzerkonto, keine Werbung, keine Analyse und keinen Server des Anbieters. Sicherungen sind verschlüsselt und können auf Wunsch im iCloud-Drive-Ordner der Schule liegen."}}, {"@type": "Question", "name": "Wie erstelle ich Leseausweise für die Schulbücherei?", "acceptedAnswer": {"@type": "Answer", "text": "Bibliano druckt Leseausweise im Scheckkartenformat mit Code – für eine ganze Klasse auf einmal. Der Ausweis wird bei der Ausleihe einfach gescannt. Hat ein Kind seinen Ausweis vergessen, sucht ihr es einfach über den Namen."}}, {"@type": "Question", "name": "Wie bekomme ich die Mahnungen für überfällige Bücher?", "acceptedAnswer": {"@type": "Answer", "text": "Überfällige Bücher erscheinen in Bibliano gelb und rot. Mit einem Tipp druckt ihr eine Übersicht, Elternbriefe oder kleine Erinnerungszettel für die Kinder. Die Schulferien eures Bundeslands werden berücksichtigt."}}, {"@type": "Question", "name": "Wie bekommen wir unsere Bücher hinein?", "acceptedAnswer": {"@type": "Answer", "text": "ISBN scannen – Titel, Autor und Cover werden automatisch geladen. Bücher ohne Strichcode erfasst ihr von Hand und druckt ein eigenes QR-Etikett. Auch Tonies, Hörbücher und Spiele lassen sich verwalten."}}, {"@type": "Question", "name": "Läuft Bibliano auch auf dem Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Bibliano läuft auf iPad und Mac mit derselben Ausleihe, denselben Regalen und Klassenzimmern."}}, {"@type": "Question", "name": "Eignet sich Bibliano auch für Gemeinde- oder Kirchenbüchereien?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Mit einem Schalter wird aus der Schulbücherei eine öffentliche Bücherei: Leser und Gruppen statt Schüler und Klassen."}}, {"@type": "Question", "name": "Kann man Bibliano vor dem Kauf ausprobieren?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, 14 Tage lang mit allen Funktionen. Der Test startet, sobald Apple ihn freigegeben hat. Laden könnt ihr Bibliano fürs iPad schon jetzt."}}]}, {"@type": "SoftwareApplication", "name": "Bibliano – Schulbücherei", "operatingSystem": "iPadOS, macOS", "applicationCategory": "EducationalApplication", "description": "Software für Schulbüchereien auf iPad und Mac: Ausleihen mit zwei Scans, das iPhone wird mit Bibliano Scan zum Scanner.", "offers": {"@type": "Offer", "price": "129.00", "priceCurrency": "EUR"}, "url": "https://perlage-innovation.de/apps/bibliano/", "downloadUrl": "https://apps.apple.com/app/id6840264529", "publisher": {"@type": "Organization", "name": "Perlage Innovation"}}]}</script>
+<style>:root{color-scheme:light;--rund2:99px;--schrift:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;--titel:"Iowan Old Style",Palatino,Georgia,serif;--fett:700;--eng:-.02em;--h-grund:#1D4E57;--h-text:#FFFaf0;--h-neben:rgba(255,250,240,.84);--h-sp:#E3BD6C;--leiste:rgba(29,78,87,.92);--m-schleier:linear-gradient(180deg,#1D4E57 44%,transparent 60%);--ak:#C9A55A;--auf-ak:#15363D;--link:#1D6472;--grund:#FFFDF7;--flaeche2:#F2ECDD;--karte:#F6F1E5;--text:#17363D;--neben:#52686C;--linie:#E1D9C6;--rund:22px;--r-grund:linear-gradient(180deg,#F4EEDF,#FFFBF1);--r-text:#17363D;--r-neben:#52686C;--l-w:104px;--l-m:74px;--m-b:200%;--m-r:-3%;--h-w:37vw;--app:clamp(56px,8vw,124px);--asp:2.000}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:62px}
+body{margin:0;background:var(--grund);color:var(--text);font:var(--gew,400) 18px/1.55 var(--schrift);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{max-width:100%;height:auto;display:block}a{color:var(--link)}:focus-visible{outline:3px solid var(--ak);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--titel,var(--schrift));font-weight:var(--fett,800);margin:0;letter-spacing:var(--eng,-.035em);line-height:1.03;text-wrap:balance}
+h2{font-size:clamp(36px,5.2vw,72px)}h2 em,h1 em{font-style:normal;color:var(--ak)}h3{font-size:22px;line-height:1.2;letter-spacing:-.015em}
+.lead{font-size:clamp(18px,1.7vw,22px);max-width:34em;margin:20px 0 0;color:var(--neben);text-wrap:pretty}.fein{font-size:15px;color:var(--neben);margin:22px 0 0;max-width:50em}
+.badge{display:inline-block;line-height:0;transition:transform .2s}.badge img{height:54px;width:auto}.badge:hover{transform:scale(1.04)}
+.marke{display:inline-block;padding:13px 22px;border-radius:var(--rund2);background:var(--ak);color:var(--auf-ak);font-weight:700}
+.leiste{position:sticky;top:0;z-index:30;background:var(--leiste);color:var(--h-text);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding-top:env(safe-area-inset-top,0px)}
+.leiste .wrap{display:flex;align-items:center;gap:20px;min-height:58px;font-size:15px}.leiste a{color:inherit;text-decoration:none;white-space:nowrap}.zur{opacity:.75}
+.name{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}.name img{border-radius:7px}.leiste nav{display:flex;gap:20px;margin-left:auto}.leiste nav a{opacity:.82}.leiste nav a:hover{opacity:1}
+.leiste .laden{background:var(--ak);color:var(--auf-ak);font-weight:700;padding:8px 18px;border-radius:var(--rund2)}
+header{position:relative;isolation:isolate;overflow:hidden;color:var(--h-text);background:var(--h-grund);min-height:min(calc(100svh - 58px),880px);display:flex;align-items:center}
+header .bg{position:absolute;inset:0;width:100%;height:112%;max-width:none;object-fit:cover;object-position:var(--h-pos,100% 50%);z-index:-2;will-change:transform}
+header::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--h-schleier,none)}
+header .wrap{width:100%;padding-top:48px;padding-bottom:70px;position:relative}
+.h-t{max-width:min(610px,54vw)}.h-icon{width:84px;height:84px;border-radius:22%;box-shadow:0 16px 34px -14px rgba(0,0,0,.5);margin-bottom:22px;animation:rein .9s cubic-bezier(.2,1.3,.4,1) both}
+h1 .app{display:block;font-size:var(--app,clamp(54px,8.2vw,122px));line-height:.95;animation:hoch .9s cubic-bezier(.16,1,.3,1) both}h1 .sp{display:block;font-size:clamp(25px,3vw,42px);line-height:1.12;letter-spacing:-.02em;margin-top:18px;color:var(--h-sp,var(--ak));animation:hoch .9s .1s cubic-bezier(.16,1,.3,1) both}
+header .lead{color:var(--h-neben);animation:hoch .9s .2s cubic-bezier(.16,1,.3,1) both;max-width:27em}.akt{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:28px;animation:hoch .9s .3s cubic-bezier(.16,1,.3,1) both}.klein{font-size:15px;color:var(--h-neben)}
+@keyframes hoch{from{opacity:0;transform:translateY(34px)}}@keyframes rein{from{opacity:0;transform:scale(.4) rotate(-20deg)}}
+.vorn{position:absolute;z-index:0;right:max(22px,calc(50vw - 560px));bottom:0;height:min(78%,640px);width:auto;max-width:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4));animation:hoch 1s .15s cubic-bezier(.16,1,.3,1) both}
+.vorn.tel{border:9px solid #0b0b0d;border-bottom:0;border-radius:46px 46px 0 0;object-fit:cover;object-position:top}
+/* Reise nach rechts */
+.reise{position:relative;color:var(--r-text)}.reise-s{background:var(--r-grund);position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.bahn{position:relative;display:flex;height:100%;width:max-content;will-change:transform}
+.st{position:relative;flex:none;height:100%;display:flex;align-items:center;gap:clamp(24px,3.4vw,60px);padding:74px clamp(24px,4vw,70px) var(--r-unten,17vh)}
+.st.auf-t{width:min(78vw,900px);padding-left:max(24px,calc(50vw - 568px))}.st.auf-t h2{font-size:clamp(46px,7.6vw,118px)}
+.st-t{width:min(330px,30vw);position:relative;z-index:2}.st-t h3{font-size:clamp(28px,2.9vw,44px);line-height:1.06;letter-spacing:var(--eng,-.03em)}.st-t p{margin:14px 0 0;color:var(--r-neben);font-size:clamp(17px,1.35vw,20px)}
+.ger{flex:none;position:relative;z-index:1;border:8px solid #0b0b0d;background:#0b0b0d;overflow:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.55);transform:rotate(var(--dreh,0deg)) translateY(var(--heb,0))}
+.ger.hoch{height:min(66vh,680px);aspect-ratio:var(--sv,1320/2868);border-radius:clamp(30px,5.4vh,50px)}.ger.quer{height:min(56vh,560px);aspect-ratio:var(--sv,3/2);border-radius:24px}.ger img{width:100%;height:100%;object-fit:cover}
+.st:nth-child(even) .ger{--dreh:2deg;--heb:-10px}.st:nth-child(odd) .ger{--dreh:-2deg;--heb:8px}
+.spur{position:absolute;left:0;top:0;height:100%;overflow:visible;pointer-events:none;z-index:0}.spur path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.laeufer{position:absolute;left:0;top:0;z-index:4;width:var(--l-w,190px);height:auto;will-change:transform;transform-origin:50% 100%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.28))}.laeufer svg,.laeufer img{width:100%;height:auto;display:block;overflow:visible}
+.welten .st{width:100vw;background-size:cover;background-position:50% 100%;padding-left:max(24px,calc(50vw - 568px));padding-right:max(24px,calc(50vw - 568px));justify-content:space-between}.welten .st::before{content:"";position:absolute;inset:0;background:var(--w-schleier)}.welten .st-t{width:min(400px,34vw)}
+/* Karten */
+section.b{padding:clamp(80px,11vw,150px) 0}.b.t2{background:var(--flaeche2)}.b.dk{background:var(--h-grund);color:var(--h-text)}.b.dk .lead,.b.dk .fein{color:var(--h-neben)}
+.kopf{max-width:900px}.karten{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:52px}.karten>*{grid-column:span 2;background:var(--karte);border-radius:var(--rund);padding:30px 28px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1);margin:0}.karten>*:hover{transform:translateY(-6px)}
+.karten p{margin:10px 0 0;color:var(--neben)}.karten .wer{margin:0 0 12px;color:var(--link);font-weight:700;font-size:15px}.karten>.gross{grid-column:span 3}.karten>.bunt{background:var(--ak);color:var(--auf-ak)}.karten>.bunt p{color:inherit;opacity:.88}.karten>.bunt .wer{color:inherit}
+.karten figure{padding:0}.karten figure img{width:100%}.karten figure div{padding:20px 24px 26px}
+.schritte{list-style:none;counter-reset:s;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px 40px}.schritte li{counter-increment:s;color:var(--neben)}.schritte li::before{content:counter(s);display:block;font:var(--fett,800) clamp(60px,7vw,96px)/.9 var(--titel,var(--schrift));letter-spacing:-.05em;color:var(--ak);margin-bottom:14px}.schritte b{display:block;color:var(--text);font-size:21px;margin-bottom:4px}.dk .schritte b{color:inherit}.dk .schritte li{color:var(--h-neben)}
+.film{margin:56px 0 0}.film video,.film>img{width:100%;border-radius:var(--rund);background:#000}.film.hk{max-width:420px;margin-left:auto;margin-right:auto}.film figcaption{font-size:15px;color:var(--neben);margin-top:12px;text-align:center}
+.zwei{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(34px,6vw,90px);align-items:center}.zwei>img{border-radius:var(--rund)}.zwei .schritte{grid-template-columns:1fr;gap:20px}.zwei .schritte li{padding-left:58px;position:relative}.zwei .schritte li::before{position:absolute;left:0;top:0;font-size:44px}
+.reihe{display:flex;gap:18px;margin-top:52px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(22px,calc(50vw - 568px)) 20px;scrollbar-width:none}.reihe::-webkit-scrollbar{display:none}.reihe figure{flex:none;width:min(78vw,400px);margin:0;scroll-snap-align:center}.reihe img{width:100%;border-radius:var(--rund)}.reihe figcaption{margin-top:14px;color:var(--neben)}.reihe b{display:block;color:var(--text);font-size:20px}
+.fuer{overflow:hidden;background:var(--ak);color:var(--auf-ak);padding:22px 0}.fuer div{display:flex;width:max-content;animation:lauf 40s linear infinite}.fuer span{font:var(--fett,800) clamp(22px,2.6vw,36px)/1.2 var(--titel,var(--schrift));letter-spacing:-.02em;padding-right:64px;white-space:nowrap}@keyframes lauf{to{transform:translateX(-50%)}}
+.preise{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:52px}.preise>div{background:var(--karte);border-radius:var(--rund);padding:34px 30px}.preise>div.voll{background:var(--h-grund);color:var(--h-text)}.preise .gr{font:var(--fett,800) clamp(38px,4.4vw,58px)/1 var(--titel,var(--schrift));letter-spacing:-.04em;margin:14px 0 14px;white-space:nowrap}.preise p{margin:8px 0 0;color:var(--neben)}.preise .voll p{color:var(--h-neben)}.preise .gr,.preise .voll .gr{color:inherit}.preise .voll .gr{color:var(--h-sp,var(--ak))}
+.text{padding:0 0 clamp(70px,8vw,110px)}.schmal{max-width:820px}.text h2{font-size:clamp(32px,3.8vw,48px);margin-bottom:22px}.text p,.text li{color:var(--neben);font-size:17px}.text ol{padding-left:22px}.text li{margin:9px 0}.text h3{margin:30px 0 8px;color:var(--text)}
+details{border-top:1px solid var(--linie);padding:20px 0}summary{font-weight:700;font-size:19px;cursor:pointer}details p{margin:10px 0 0}.mail{font-weight:700;font-size:22px;overflow-wrap:anywhere}
+.dl{list-style:none;padding:0!important}.dl a{font-weight:700}.dl span{display:block}
+.mp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}.mp a{display:flex;gap:16px;align-items:center;background:var(--karte);border-radius:var(--rund);padding:20px;text-decoration:none;color:var(--text);transition:transform .3s}.mp a:hover{transform:translateY(-5px)}.mp img{border-radius:14px;flex:none}.mp b,.mp i,.mp em{display:block;font-style:normal}.mp i{color:var(--link);font-size:14px;font-weight:700}.mp em{color:var(--neben);font-size:15px}
+footer{background:var(--h-grund);color:var(--h-neben);font-size:15px;padding-block:32px calc(32px + env(safe-area-inset-bottom,0px))}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}footer a{color:var(--h-text);text-decoration:none}footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.js .auf{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .9s cubic-bezier(.16,1,.3,1)}.js .auf.da{opacity:1;transform:none}
+@media(max-width:900px){.leiste nav{display:none}.leiste .laden{margin-left:auto}.zur{font-size:0}.zur::before{content:"‹";font-size:28px;line-height:1}
+header{align-items:flex-start;min-height:calc(100svh - 58px)}header .wrap{padding-top:30px;padding-bottom:min(92vw,46vh)}header .bg{object-position:var(--m-pos,var(--h-pos,100% 50%));height:100%}header::after{background:var(--m-schleier,var(--h-schleier,none))}.h-t{max-width:none}.h-icon{width:60px;height:60px;margin-bottom:16px}h1 .app{font-size:var(--app-m,clamp(46px,14.5vw,72px))}.vorn{height:min(84vw,42vh);right:50%;transform:translateX(50%);animation:none}.vorn.tel{border-width:7px;border-radius:32px 32px 0 0}
+header.unten .bg{top:auto;bottom:0;height:auto;width:var(--m-b,190%);left:auto;right:var(--m-r,-6%);inset-inline-start:auto}
+.st{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px;width:86vw;padding:84px 22px 0}.st.auf-t{width:88vw;justify-content:center;padding-bottom:20vh}.st-t,.welten .st-t{width:100%;min-height:9.4em}.st-t h3{font-size:28px}.st-t p{font-size:16px;margin-top:8px}.ger.hoch{height:min(50vh,430px);align-self:center}.ger.quer{height:auto;width:100%;border-width:6px;border-radius:16px}.welten .st{width:100vw;justify-content:flex-start}.laeufer{width:var(--l-m,120px)}
+.karten{grid-template-columns:1fr;margin-top:34px;gap:14px}.karten>*,.karten>.gross{grid-column:auto}.zwei,.mp{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}html{scroll-behavior:auto}.reise-s{position:static;overflow-x:auto}.laeufer{display:none}.js .auf{opacity:1;transform:none;transition:none}}
+
+@media(max-width:900px){header.unten .bg{-webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}}
+@media(min-width:901px){header.unten{min-height:max(560px,min(calc(100svh - 58px),calc(100vw / var(--asp))))}header.unten.breit{min-height:min(calc(100svh - 58px),880px)}header.unten.breit .bg{-webkit-mask:none;mask:none}header.unten .bg{left:var(--b-l,0);height:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 14%);mask:linear-gradient(90deg,transparent,#000 14%)}header.unten .h-t{max-width:var(--h-w,40vw)}header.unten .wrap{padding-top:34px;padding-bottom:46px}}
+.punkte{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}.punkte li{padding-left:30px;position:relative;color:inherit}.punkte li::before{content:"";position:absolute;left:2px;top:.42em;width:14px;height:7px;border-left:3px solid var(--pk,currentColor);border-bottom:3px solid var(--pk,currentColor);transform:rotate(-45deg)}.zweisp{margin-top:44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.karten .punkte li{color:inherit}</style>
 </head>
 <body>
-
-<div class="leiste"><div class="wrap">
-<a class="marke" href="#start"><img src="icon.jpg" alt="" width="32" height="32">Bibliano</a>
-<nav><a href="#so">So geht's</a><a href="#funktionen">Funktionen</a><a href="#preis">Preis</a><a href="#fragen">Fragen</a><a href="#support">Support</a></nav>
-<a class="mini" href="https://apps.apple.com/app/id6840264529">Laden</a>
-</div></div>
-
-<header class="kopf" id="start"><div class="wrap">
-<div>
-<div class="etikett">Für Schule, Kita, Gemeinde und Verein</div>
-<h1>Eure Bücherei.<br><em>Zwei Scans</em> und fertig.</h1>
-<p class="lead">Ausweis scannen, Buch scannen – Bibliano erledigt den Rest. Ohne Karteikasten, ohne Schulung, ohne Abo.</p>
-<div class="knoepfe">
-<a class="knopf" href="https://apps.apple.com/app/id6840264529"> Kostenlos laden</a>
-<a class="knopf leer" href="#so">So funktioniert's</a>
-</div>
-<p class="preiszeile"><b>Jetzt fürs iPad im App Store</b> · Mac-App und Vollversion sind bei Apple in der Prüfung</p>
-<div class="chips"><span>Kein Konto</span><span>Keine Werbung</span><span>Keine Analyse</span><span>Daten bleiben in der Schule</span></div>
-</div>
-<div class="ipad"><img src="bild1.jpg?v=2" alt="Bibliano auf dem iPad: Startseite mit den Knöpfen Ausleihen und Zurückgeben" width="1384" height="868" fetchpriority="high"></div>
-</div></header>
-
+<div class="leiste"><div class="wrap"><a class="zur" href="/apps/">‹ Alle Apps</a><a class="name" href="#start"><img src="icon.jpg" alt="" width="28" height="28"><span>Bibliano</span></a><nav><a href="#funktionen">Funktionen</a><a href="#so-gehts">So geht’s</a><a href="#preis">Preis</a><a href="#fragen">Fragen</a><a href="#support">Support</a><a href="#datenschutz">Datenschutz</a></nav><a class="laden" href="https://apps.apple.com/de/app/id6840264529">Laden</a></div></div>
+<header id="start" class="unten"><img class="bg" src="titel.webp" alt="" width="2200" height="1100" fetchpriority="high">
+<div class="wrap"><div class="h-t"><img class="h-icon" src="icon.jpg" alt="" width="84" height="84"><h1><span class="app">Bibliano</span> <span class="sp">Eure Bücherei. Zwei Scans und fertig.</span></h1><p class="lead">Ausweis scannen, Buch scannen. Bibliano erledigt den Rest, ohne Karteikasten, ohne Schulung, ohne Abo.</p><div class="akt"><a class="badge" href="https://apps.apple.com/de/app/id6840264529"><img src="/bilder/app-store-badge-de.svg" alt="Laden im App Store" width="150" height="50"></a><span class="klein">Jetzt fürs iPad · Mac-App und Vollversion in der Prüfung bei Apple</span></div></div></div></header>
 <main>
-
-<section class="problem"><div class="wrap">
-<div class="mitte zeig"><div class="oben">Kennt ihr das?</div>
-<h2>Schluss mit Zettelwirtschaft.</h2>
-<p class="unter">Der Büchereidienst wechselt jede Woche, die Liste ist unleserlich, und keiner weiß, wo das Buch hingehört. Bibliano macht daraus etwas, das jeder sofort kann.</p></div>
-<div class="vergleich">
-<div class="vorher zeig"><h3>Bisher</h3><ul>
-<li>Ausleihen per Hand auf Karteikarten oder Listen</li>
+<section class="reise" id="funktionen" aria-label="Was Bibliano kann" data-amp="0" data-hoehe=".9" data-art="hops"><div class="reise-s"><div class="bahn"><svg class="spur" aria-hidden="true"><defs><clipPath id="sk"><rect x="-80" y="-400" width="0" height="4000"/></clipPath></defs><path d="M0 0" stroke="#A8743C" stroke-width="16" transform="translate(0 8)"/><path d="M0 0" stroke="#C99559" stroke-width="5" transform="translate(0 2)"/></svg><div class="st auf-t"><h2>Jedes Buch findet <em>nach Hause.</em></h2></div><article class="st"><div class="st-t"><h3>Ausleihen. Zurückgeben.</h3><p>Zwei große Knöpfe. Das versteht jeder im Büchereidienst sofort.</p></div><div class="ger quer" style="--sv:1300/867"><img src="r1.webp" alt="Bibliano: Ausleihen. Zurückgeben." width="1300" height="867"></div></article><article class="st"><div class="st-t"><h3>Farbige Regale.</h3><p>So, wie sie bei euch stehen. Titel und Cover kommen per ISBN-Scan von selbst.</p></div><div class="ger quer" style="--sv:1300/867"><img src="r2.webp" alt="Bibliano: Farbige Regale." width="1300" height="867"></div></article><article class="st"><div class="st-t"><h3>Ein Zimmer je Klasse.</h3><p>Wer liest viel, wer hat noch Bücher, was ist überfällig.</p></div><div class="ger quer" style="--sv:1300/867"><img src="r3.webp" alt="Bibliano: Ein Zimmer je Klasse." width="1300" height="867"></div></article></div><div class="laeufer" aria-hidden="true"><svg viewBox="0 0 110 140"><path d="M10 12Q10 4 18 4H98V122H20Q10 122 10 130z" fill="#D9534A"/><path d="M10 130Q10 122 20 122H98V136H20Q10 136 10 130z" fill="#FFF6E4"/><path d="M22 4V122" stroke="#A93A33" stroke-width="5"/><rect x="38" y="26" width="46" height="34" rx="5" fill="#FFF6E4"/><path d="M46 38H76M46 48H68" stroke="#D9534A" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="86" r="4.5" fill="#fff"/><circle cx="72" cy="86" r="4.5" fill="#fff"/><path d="M48 98Q59 109 71 98" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg></div></div></section>
+<section class="b t2" id="so-gehts"><div class="wrap"><div class="kopf auf"><h2>Eins, zwei, <em>fertig.</em></h2></div><ol class="schritte auf"><li><b>Ausweis scannen</b>Das Kind hält seinen Leseausweis vor die Kamera. Ausweis vergessen? Einfach den Namen suchen.</li><li><b>Buch scannen</b>Strichcode oder Bibliano-Etikett scannen. Bibliano erkennt selbst, ob ausgeliehen oder zurückgegeben wird.</li><li><b>Fertig</b>Das Buch ist eingetragen. Bei der Rückgabe zeigt Bibliano, in welches farbige Regal es gehört.</li></ol></div></section><section class="b"><div class="wrap"><div class="kopf auf"><h2>Schluss mit <em>Zettelwirtschaft.</em></h2><p class="lead">Der Büchereidienst wechselt jede Woche, die Liste ist unleserlich, und keiner weiß, wo das Buch hingehört. Bibliano macht daraus etwas, das jeder sofort kann.</p></div><div class="karten auf"><div class="gross"><h3>Bisher</h3><ul class="punkte"><li>Ausleihen per Hand auf Karteikarten oder Listen</li>
 <li>Bücher verschwinden, keiner merkt's</li>
 <li>Jedes neue Gesicht im Dienst braucht eine Einweisung</li>
-<li>Zurückgegebene Bücher landen im falschen Regal</li>
-</ul></div>
-<div class="nachher zeig"><h3>Mit Bibliano</h3><ul>
-<li>Ausweis und Buch scannen – gespeichert</li>
+<li>Zurückgegebene Bücher landen im falschen Regal</li></ul></div><div class="gross bunt"><h3>Mit Bibliano</h3><ul class="punkte"><li>Ausweis und Buch scannen – gespeichert</li>
 <li>Überfälliges leuchtet gelb und rot, Mahnzettel als PDF</li>
 <li>Große Knöpfe, klare Farben – keine Einweisung nötig</li>
-<li>Bei der Rückgabe zeigt Bibliano groß das richtige Regal</li>
-</ul></div>
-</div>
-</div></section>
-
-<section id="so"><div class="wrap">
-<div class="mitte zeig"><div class="oben">So läuft eine Ausleihe</div><h2>Eins, zwei, fertig.</h2></div>
-<div class="schritte">
-<div class="schritt zeig"><div class="nr">1</div><h3>Ausweis scannen</h3><p>Das Kind hält seinen Leseausweis vor die Kamera. Ausweis vergessen? Einfach den Namen suchen.</p></div>
-<div class="schritt zeig"><div class="nr">2</div><h3>Buch scannen</h3><p>Strichcode oder Bibliano-Etikett scannen. Bibliano erkennt selbst, ob ausgeliehen oder zurückgegeben wird.</p></div>
-<div class="schritt zeig"><div class="nr">3</div><h3>Fertig</h3><p>Das Buch ist eingetragen. Bei der Rückgabe zeigt Bibliano, in welches farbige Regal es gehört.</p></div>
-</div>
-</div></section>
-
-<div class="wrap"><div class="handy zeig">
-<div><div class="oben" style="color:var(--petrol)">Bibliano Scan · kommt bald</div>
-<h2>Bald wird jedes iPhone zum Scanner.</h2>
-<p>Mit der kostenlosen App Bibliano Scan sollen mehrere Helferinnen und Helfer gleichzeitig scannen können, direkt am Regal. Bis dahin scannt das iPad mit seiner Kamera.</p></div>
-<div class="gross">0 €<small>für jedes iPhone eurer Helfer</small></div>
-</div></div>
-
-<section id="funktionen" style="padding-top:40px"><div class="wrap">
-<div class="mitte zeig"><div class="oben">Funktionen</div><h2>Alles, was eure Bücherei braucht.</h2></div>
-
-<div class="reihe zeig">
-<div class="text"><h3>Jedes Buch hat seinen Platz.</h3>
-<p>Legt eure Regale in kräftigen Farben an – genau so, wie sie in der Bücherei stehen. Die Regalwand zeigt auf einen Blick, was wo steht und was gerade unterwegs ist.</p>
-<ul class="punkte"><li>Eigene Farben und Symbole je Regal</li><li>ISBN scannen – Titel, Autor und Cover kommen von selbst</li><li>Eigene QR-Etiketten für Bücher ohne Strichcode, Tonies, Hörbücher und Spiele</li></ul></div>
-<div class="ipad" style="transform:rotate(1.5deg)"><img src="bild2.jpg?v=2" alt="Bestand in Bibliano mit farbigen Regalen und Buchcovern" width="1384" height="868" loading="lazy"></div>
-</div>
-
-<div class="reihe dreh zeig">
-<div class="text"><h3>Klassenzimmer für jede Klasse.</h3>
-<p>Jede Klasse hat ihr eigenes Klassenzimmer mit Lehrkraft und Raum. Wer liest viel, wer hat noch Bücher, was ist überfällig – sofort sichtbar.</p>
-<ul class="punkte"><li>Leseübersicht und „Wem fehlen noch Bücher?“ zum Ausdrucken</li><li>Leseausweise im Scheckkartenformat</li><li>Schuljahreswechsel mit einem Tipp</li></ul></div>
-<div class="ipad" style="transform:rotate(-1.5deg)"><img src="bild3.jpg?v=2" alt="Klassenzimmer-Übersicht in Bibliano" width="1384" height="868" loading="lazy"></div>
-</div>
-
-<div class="reihe zeig">
-<div class="text"><h3>Auch auf dem Mac.</h3>
-<p>Die Mac-App ist bei Apple in der Prüfung. Danach läuft Bibliano auf iPad und Mac – mit derselben Ausleihe, denselben Regalen und Klassenzimmern. Ideal für den Rechner im Büchereiraum.</p>
-<ul class="punkte"><li>Erinnerungen und Mahnzettel auf Knopfdruck</li><li>Vormerken, wenn ein Buch gerade weg ist</li><li>Team mit eigener PIN für jede Person im Dienst</li></ul></div>
-<div><div class="mac"><img src="mac-roh.jpg?v=2" alt="Bibliano auf dem Mac: Erinnerungen an überfällige Bücher" width="1384" height="868" loading="lazy"></div><div class="fuss"></div></div>
-</div>
-</div></section>
-
-<section style="padding-top:20px" aria-label="Bibliano in Bildern">
-<div class="wrap mitte zeig" style="margin-bottom:26px"><div class="oben">Einblicke</div><h2>Bibliano in Bildern.</h2></div>
-<div class="galerie">
-<img src="store-1.jpg?v=2" alt="Ausleihen mit zwei Scans" width="1376" height="1032" loading="lazy">
-<img src="store-2.jpg?v=2" alt="Jedes Buch hat seinen Platz" width="1376" height="1032" loading="lazy">
-<img src="store-3.jpg?v=2" alt="Klassenzimmer für jede Klasse" width="1376" height="1032" loading="lazy">
-<img src="store-4.jpg?v=2" alt="Erinnerungen auf Knopfdruck" width="1376" height="1032" loading="lazy">
-<img src="store-5.jpg?v=2" alt="Büchereidienst mit eigener PIN" width="1376" height="1032" loading="lazy">
-<img src="store-6.jpg?v=2" alt="Einmal 129 €, kein Abo" width="1376" height="1032" loading="lazy">
-</div>
-</section>
-
-<section id="warum" style="padding-top:30px"><div class="wrap">
-<div class="mitte zeig"><div class="oben">Warum Bibliano</div><h2>Gemacht für den Büchereidienst.</h2></div>
-<div class="vorteile">
-<div class="zeig"><b>Ohne Schulung</b><span>Große Knöpfe und zwei Scans – Eltern und Helferkinder legen sofort los.</span></div>
-<div class="zeig"><b>Daten bleiben in der Schule</b><span>Kein Server, kein Konto. Schülerdaten liegen nur auf dem iPad oder Mac der Schule.</span></div>
-<div class="zeig"><b>Verschlüsselte Sicherung</b><span>Täglich automatisch, auf Wunsch auch im iCloud-Drive-Ordner der Schule.</span></div>
-<div class="zeig"><b>Auch für öffentliche Büchereien</b><span>Ein Schalter: Leser und Gruppen statt Schüler und Klassen.</span></div>
-</div>
-</div></section>
-
-<section id="preis" style="padding-top:20px"><div class="wrap">
-<div class="preis zeig">
-<div><div class="oben">Preis</div><h2>Einmal investieren.<br>Jahrelang ausleihen.</h2>
-<ul><li>Kostenlos laden</li><li>Vollversion einmalig 129 €, kein Abo, keine Jahresgebühr</li><li>Ein Kauf für iPad und Mac</li><li>Mit 14 Tagen kostenlosem Test</li><li>Test und Vollversion starten, sobald Apple sie freigegeben hat</li><li>Pino-Demo-Bücherei zum Ausprobieren</li><li>Kauf über den Förderverein oder Apple School Manager möglich</li></ul></div>
-<div class="mitte"><div class="zahl">0 €<small style="display:block;margin:14px 0 0;line-height:1.35">kostenlos laden,<br>Vollversion einmalig 129 €</small></div>
-<a class="knopf" style="margin-top:26px" href="https://apps.apple.com/app/id6840264529"> Kostenlos laden</a></div>
-</div>
-</div></section>
-
-<section id="fragen"><div class="wrap schmal">
-<div class="mitte zeig" style="margin-bottom:28px"><div class="oben">Häufige Fragen</div><h2>Fragen zur Schulbücherei-Software.</h2></div>
-<details><summary>Welche Software eignet sich für eine Schulbücherei?</summary><p>Für Schulbüchereien, die von Lehrkräften, Eltern und Helferkindern betreut werden, braucht es vor allem eines: eine Ausleihe, die jeder sofort versteht. Bibliano ist genau dafür gemacht – Ausweis scannen, Buch scannen, fertig. Dazu farbige Regale, Klassenzimmer, Mahnzettel und Leseausweise. Bibliano läuft auf iPad und Mac.</p></details>
-<details><summary>Wie kann man eine Schulbibliothek digital verwalten?</summary><p>Mit Bibliano erfasst ihr jedes Buch per ISBN-Scan – Titel, Autor und Cover kommen von selbst. Die Kinder bekommen Leseausweise mit Code. Ausleihen und Rückgaben laufen dann mit zwei Scans, und Bibliano zeigt jederzeit, welches Buch wo steht und wer was ausgeliehen hat.</p></details>
-<details><summary>Gibt es ein Bibliotheksprogramm für Grundschulen ohne Abo?</summary><p>Ja. Die Vollversion von Bibliano kostet einmalig 129 € für iPad und Mac, ohne Jahresgebühr und ohne Abo. Vorher kann man 14 Tage kostenlos testen. Test und Kauf starten, sobald Apple sie freigegeben hat.</p></details>
-<details><summary>Kann man Bücher mit dem iPhone scannen und ausleihen?</summary><p>Bald. Die kostenlose App Bibliano Scan ist in Arbeit. Bis dahin scannt das iPad mit seiner Kamera.</p></details>
-<details><summary>Brauchen wir einen Barcode-Scanner für die Schulbücherei?</summary><p>Nein. Das iPad scannt mit der Kamera. Wer schon einen Handscanner hat, kann ihn ebenfalls verwenden. Am Mac ist er der Weg zum Scannen.</p></details>
-<details><summary>Was passiert mit den Daten der Schülerinnen und Schüler?</summary><p>Alle Daten bleiben auf dem iPad oder Mac der Schule. Es gibt kein Benutzerkonto, keine Werbung, keine Analyse und keinen Server des Anbieters. Sicherungen sind verschlüsselt und können auf Wunsch im iCloud-Drive-Ordner der Schule liegen.</p></details>
-<details><summary>Wie erstelle ich Leseausweise für die Schulbücherei?</summary><p>Bibliano druckt Leseausweise im Scheckkartenformat mit Code – für eine ganze Klasse auf einmal. Der Ausweis wird bei der Ausleihe einfach gescannt. Hat ein Kind seinen Ausweis vergessen, sucht ihr es einfach über den Namen.</p></details>
-<details><summary>Wie bekomme ich die Mahnungen für überfällige Bücher?</summary><p>Überfällige Bücher erscheinen in Bibliano gelb und rot. Mit einem Tipp druckt ihr eine Übersicht, Elternbriefe oder kleine Erinnerungszettel für die Kinder. Die Schulferien eures Bundeslands werden berücksichtigt.</p></details>
-<details><summary>Wie bekommen wir unsere Bücher hinein?</summary><p>ISBN scannen – Titel, Autor und Cover werden automatisch geladen. Bücher ohne Strichcode erfasst ihr von Hand und druckt ein eigenes QR-Etikett. Auch Tonies, Hörbücher und Spiele lassen sich verwalten.</p></details>
-<details><summary>Läuft Bibliano auch auf dem Mac?</summary><p>Bald. Die Mac-App ist bei Apple in der Prüfung. Auf dem iPad läuft Bibliano schon jetzt. Ein Kauf gilt dann für beide.</p></details>
-<details><summary>Eignet sich Bibliano auch für Gemeinde- oder Kirchenbüchereien?</summary><p>Ja. Mit einem Schalter wird aus der Schulbücherei eine öffentliche Bücherei: Leser und Gruppen statt Schüler und Klassen.</p></details>
-<details><summary>Kann man Bibliano vor dem Kauf ausprobieren?</summary><p>Ja, 14 Tage lang mit allen Funktionen. Der Test startet, sobald Apple ihn freigegeben hat. Laden könnt ihr Bibliano fürs iPad schon jetzt.</p></details>
-</div></section>
-
-<section id="support" class="recht" style="border-top:0;padding-top:0"><div class="wrap schmal">
-<h2>Support</h2>
+<li>Bei der Rückgabe zeigt Bibliano groß das richtige Regal</li></ul></div></div></div></section><section class="b" id="warum"><div class="wrap"><div class="kopf auf"><h2>Gemacht für den <em>Büchereidienst.</em></h2></div><div class="karten auf"><div class="gross"><h3>Ohne Schulung</h3><p>Große Knöpfe und zwei Scans – Eltern und Helferkinder legen sofort los.</p></div><div class="bunt gross"><h3>Daten bleiben in der Schule</h3><p>Kein Server, kein Konto. Schülerdaten liegen nur auf dem iPad oder Mac der Schule.</p></div><div class="gross"><h3>Verschlüsselte Sicherung</h3><p>Täglich automatisch, auf Wunsch auch im iCloud-Drive-Ordner der Schule.</p></div><div class="gross"><h3>Auch für öffentliche Büchereien</h3><p>Ein Schalter: Leser und Gruppen statt Schüler und Klassen.</p></div></div><ul class="punkte zweisp auf"><li>Eigene Farben und Symbole je Regal</li><li>ISBN scannen – Titel, Autor und Cover kommen von selbst</li><li>Eigene QR-Etiketten für Bücher ohne Strichcode, Tonies, Hörbücher und Spiele</li><li>Leseübersicht und „Wem fehlen noch Bücher?“ zum Ausdrucken</li><li>Leseausweise im Scheckkartenformat</li><li>Schuljahreswechsel mit einem Tipp</li><li>Erinnerungen und Mahnzettel auf Knopfdruck</li><li>Vormerken, wenn ein Buch gerade weg ist</li><li>Team mit eigener PIN für jede Person im Dienst</li></ul></div></section><section class="b dk"><div class="wrap"><div class="kopf auf"><h2>Bibliano Scan <em>kommt bald.</em></h2><p class="lead">Dann wird jedes iPhone zum Scanner für eure Bücherei.</p></div></div></section><section class="b t2" id="preis"><div class="wrap zwei"><div class="auf"><h2>Einmal investieren. <em>Jahrelang ausleihen.</em></h2><ul class="punkte"><li>Kostenlos laden</li><li>Vollversion einmalig 129 €, kein Abo, keine Jahresgebühr</li><li>Ein Kauf für iPad und Mac</li><li>Mit 14 Tagen kostenlosem Test</li><li>Test und Vollversion starten, sobald Apple sie freigegeben hat</li><li>Pino-Demo-Bücherei zum Ausprobieren</li><li>Kauf über den Förderverein oder Apple School Manager möglich</li></ul></div><div class="preise auf" style="margin:0"><div class="voll"><h3>Vollversion</h3><p class="gr">129 €</p><p>einmalig, für iPad und Mac. Laden ist kostenlos.</p><div class="akt"><a class="badge" href="https://apps.apple.com/de/app/id6840264529"><img src="/bilder/app-store-badge-de.svg" alt="Laden im App Store" width="150" height="50"></a></div></div></div></div></section><section class="text" id="fragen" style="padding-top:clamp(80px,10vw,130px)"><div class="wrap schmal"><h2>Häufige Fragen</h2><details><summary>Welche Software eignet sich für eine Schulbücherei?</summary><p>Für Schulbüchereien, die von Lehrkräften, Eltern und Helferkindern betreut werden, braucht es vor allem eines: eine Ausleihe, die jeder sofort versteht. Bibliano ist genau dafür gemacht – Ausweis scannen, Buch scannen, fertig. Dazu farbige Regale, Klassenzimmer, Mahnzettel und Leseausweise. Bibliano läuft auf iPad und Mac.</p></details><details><summary>Wie kann man eine Schulbibliothek digital verwalten?</summary><p>Mit Bibliano erfasst ihr jedes Buch per ISBN-Scan – Titel, Autor und Cover kommen von selbst. Die Kinder bekommen Leseausweise mit Code. Ausleihen und Rückgaben laufen dann mit zwei Scans, und Bibliano zeigt jederzeit, welches Buch wo steht und wer was ausgeliehen hat.</p></details><details><summary>Gibt es ein Bibliotheksprogramm für Grundschulen ohne Abo?</summary><p>Ja. Die Vollversion von Bibliano kostet einmalig 129 € für iPad und Mac, ohne Jahresgebühr und ohne Abo. Vorher kann man 14 Tage kostenlos testen. Test und Kauf starten, sobald Apple sie freigegeben hat.</p></details><details><summary>Kann man Bücher mit dem iPhone scannen und ausleihen?</summary><p>Bald. Die kostenlose App Bibliano Scan ist in Arbeit. Bis dahin scannt das iPad mit seiner Kamera.</p></details><details><summary>Brauchen wir einen Barcode-Scanner für die Schulbücherei?</summary><p>Nein. Das iPad scannt mit der Kamera. Wer schon einen Handscanner hat, kann ihn ebenfalls verwenden. Am Mac ist er der Weg zum Scannen.</p></details><details><summary>Was passiert mit den Daten der Schülerinnen und Schüler?</summary><p>Alle Daten bleiben auf dem iPad oder Mac der Schule. Es gibt kein Benutzerkonto, keine Werbung, keine Analyse und keinen Server des Anbieters. Sicherungen sind verschlüsselt und können auf Wunsch im iCloud-Drive-Ordner der Schule liegen.</p></details><details><summary>Wie erstelle ich Leseausweise für die Schulbücherei?</summary><p>Bibliano druckt Leseausweise im Scheckkartenformat mit Code – für eine ganze Klasse auf einmal. Der Ausweis wird bei der Ausleihe einfach gescannt. Hat ein Kind seinen Ausweis vergessen, sucht ihr es einfach über den Namen.</p></details><details><summary>Wie bekomme ich die Mahnungen für überfällige Bücher?</summary><p>Überfällige Bücher erscheinen in Bibliano gelb und rot. Mit einem Tipp druckt ihr eine Übersicht, Elternbriefe oder kleine Erinnerungszettel für die Kinder. Die Schulferien eures Bundeslands werden berücksichtigt.</p></details><details><summary>Wie bekommen wir unsere Bücher hinein?</summary><p>ISBN scannen – Titel, Autor und Cover werden automatisch geladen. Bücher ohne Strichcode erfasst ihr von Hand und druckt ein eigenes QR-Etikett. Auch Tonies, Hörbücher und Spiele lassen sich verwalten.</p></details><details><summary>Läuft Bibliano auch auf dem Mac?</summary><p>Bald. Die Mac-App ist bei Apple in der Prüfung. Auf dem iPad läuft Bibliano schon jetzt. Ein Kauf gilt dann für beide.</p></details><details><summary>Eignet sich Bibliano auch für Gemeinde- oder Kirchenbüchereien?</summary><p>Ja. Mit einem Schalter wird aus der Schulbücherei eine öffentliche Bücherei: Leser und Gruppen statt Schüler und Klassen.</p></details><details><summary>Kann man Bibliano vor dem Kauf ausprobieren?</summary><p>Ja, 14 Tage lang mit allen Funktionen. Der Test startet, sobald Apple ihn freigegeben hat. Laden könnt ihr Bibliano fürs iPad schon jetzt.</p></details></div></section><section class="text" id="support"><div class="wrap schmal"><h2>Support</h2>
 <p>Fragen, Wünsche oder ein Fehler gefunden? Schreib uns: <a href="mailto:info@perlage-innovation.de">info@perlage-innovation.de</a> – wir antworten persönlich.</p>
 <h3>Häufige Fragen</h3>
 <details><summary>Wie sichere ich die Daten, und wie ziehe ich auf ein neues iPad um?</summary><p>Bibliano legt regelmäßig eine verschlüsselte Sicherung an, auf Wunsch zusätzlich im iCloud-Drive-Ordner der Schule. Auf dem neuen iPad oder Mac Bibliano installieren und die Sicherung mit dem Passwort der Schule einspielen – Bücher, Schüler und Ausleihen sind wieder da.</p></details>
 <details><summary>Das iPhone verbindet sich nicht mit dem iPad oder Mac.</summary><p>iPhone und iPad/Mac müssen im selben WLAN sein oder Bluetooth eingeschaltet haben. Bibliano Scan braucht beim ersten Start die Erlaubnis für das lokale Netzwerk (Einstellungen › Bibliano Scan › Lokales Netzwerk). Beide Apps einmal schließen und neu öffnen hilft oft.</p></details>
-<details><summary>Was mache ich mit Büchern ohne ISBN oder Strichcode?</summary><p>Das Buch von Hand erfassen und in Bibliano ein eigenes QR-Etikett drucken. Das Etikett wird danach wie ein Strichcode gescannt.</p></details>
-</div></section>
-
-<section class="schluss"><div class="wrap">
-<h2>Eure Bücherei verdient<br><em>mehr als einen Karteikasten.</em></h2>
-<p>Ausweis scannen, Buch scannen, fertig. So leiht jeder im Dienst mit zwei Scans aus.</p>
-<a class="knopf" href="https://apps.apple.com/app/id6840264529"> Bibliano im App Store</a>
-</div></section>
-
-<section id="datenschutz" class="recht"><div class="wrap schmal">
-<h2>Datenschutzerklärung für Bibliano und Bibliano Scan</h2>
+<details><summary>Was mache ich mit Büchern ohne ISBN oder Strichcode?</summary><p>Das Buch von Hand erfassen und in Bibliano ein eigenes QR-Etikett drucken. Das Etikett wird danach wie ein Strichcode gescannt.</p></details></div></section><section class="text" id="datenschutz"><div class="wrap schmal"><h2>Datenschutzerklärung für Bibliano und Bibliano Scan</h2>
 <p class="gold">Kurz gesagt: Wir erfassen keine Daten. Alles, was ihr in Bibliano eintragt, bleibt auf dem Gerät eurer Schule.</p>
 <h3>1. Keine Datenerfassung durch den Anbieter</h3>
 <p>Bibliano und Bibliano Scan erheben keine personenbezogenen Daten für den Anbieter. Es gibt kein Benutzerkonto, keine Werbung, keine Analyse- oder Tracking-Dienste und keine Server des Anbieters.</p>
@@ -329,13 +111,9 @@ footer{padding:36px 0;font-size:14px;color:var(--grau);border-top:1px solid var(
 <h3>7. Verantwortlicher und Aufsichtsbehörde</h3>
 <p>Anbieter der Apps: Alexander Matthias Müller, Perlage Innovation, Barnefeldstraße 12E, 31515 Wunstorf, Deutschland, E-Mail: <a href="mailto:info@perlage-innovation.de">info@perlage-innovation.de</a>.</p>
 <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch (Art. 15–21 DSGVO) sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde. Zuständig ist: Die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover.</p>
-<p>Stand: Dezember 2026</p>
-</div></section>
-
-<section id="impressum" class="recht"><div class="wrap schmal">
-<h2>Impressum</h2>
+<p>Stand: Dezember 2026</p></div></section><section class="text" id="impressum"><div class="wrap schmal"><h2>Impressum</h2>
 <h3>Angaben gemäß § 5 DDG</h3>
-<p>Alexander Matthias Müller<br>Perlage Innovation<br>Barnefeldstraße 12E<br>31515 Wunstorf<br>Deutschland</p>
+<p>Alexander Matthias Müller<br/>Perlage Innovation<br/>Barnefeldstraße 12E<br/>31515 Wunstorf<br/>Deutschland</p>
 <h3>Kontakt</h3>
 <p>E-Mail: <a href="mailto:info@perlage-innovation.de">info@perlage-innovation.de</a></p>
 <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
@@ -347,15 +125,18 @@ footer{padding:36px 0;font-size:14px;color:var(--grau);border-top:1px solid var(
 <h3>Haftung für Links</h3>
 <p>Diese Seite enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir solche Links umgehend.</p>
 <h3>Urheberrecht</h3>
-<p>Texte, Bilder und Grafiken auf dieser Seite unterliegen dem deutschen Urheberrecht. Eine Vervielfältigung oder Verwendung außerhalb der Grenzen des Urheberrechts bedarf unserer schriftlichen Zustimmung.</p>
-</div></section>
+<p>Texte, Bilder und Grafiken auf dieser Seite unterliegen dem deutschen Urheberrecht. Eine Vervielfältigung oder Verwendung außerhalb der Grenzen des Urheberrechts bedarf unserer schriftlichen Zustimmung.</p></div></section>
 </main>
-
-<footer><div class="wrap">Bibliano ist eine App von <a href="/">Perlage</a> · <a href="/apps/">Alle Apps</a> · <a href="/impressum/">Impressum</a> · <a href="#datenschutz">Datenschutz</a></div></footer>
-
-<script>
-(function(){var e=document.querySelectorAll('.zeig');if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){e.forEach(function(x){x.classList.add('da')});return}
-var o=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.add('da');o.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});e.forEach(function(x){o.observe(x)})})();
+<footer><div class="wrap"><span>Bibliano ist eine App von <a href="/">Perlage</a></span><nav><a href="/apps/">Alle Apps</a><a href="/">Startseite</a><a href="/impressum/">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#support">Support</a></nav></div></footer>
+<script>(function(){var D=document,r=D.documentElement,ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches,A=function(s){return[].slice.call(D.querySelectorAll(s))},$=function(s){return D.querySelector(s)};r.classList.add('js');
+if('IntersectionObserver' in window&&!ruhig){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('da');io.unobserve(x.target)}})},{rootMargin:'0px 0px -7% 0px'});A('.auf').forEach(function(e){io.observe(e)})}else A('.auf').forEach(function(e){e.classList.add('da')});
+var R=$('.reise');if(!R)return;var S=$('.reise-s'),B=$('.bahn'),L=$('.laeufer'),V=$('.spur'),P=V?[].slice.call(V.querySelectorAll('path')):[],K=V&&V.querySelector('clipPath rect'),bg=$('header .bg'),o=R.dataset,amp=+o.amp||0,wl=+o.welle||900,base=+o.hoehe||.86,W=0,H=0,vw=0,weg=0,tick=false;
+var f=function(x){return H*base+Math.sin(x/wl*6.283)*H*amp+Math.sin(x/wl*2.7)*H*amp*.4};
+function mass(){vw=innerWidth;H=S.clientHeight;W=B.scrollWidth;weg=Math.max(0,W-vw);if(!ruhig)R.style.height=(weg*(vw<760?1.15:1)+H)+'px';if(V){V.setAttribute('width',W);V.setAttribute('height',H);var d='';for(var x=-80;x<=W+80;x+=24)d+=(d?'L':'M')+x+' '+f(x).toFixed(1);P.forEach(function(p){p.setAttribute('d',d)});if(K)K.setAttribute('height',H*2)}lauf()}
+function lauf(){tick=false;if(ruhig)return;var y=scrollY;if(bg&&y<innerHeight&&vw>900&&!bg.closest('.unten'))bg.style.transform='translate3d(0,'+(-y*.1).toFixed(1)+'px,0)';var q=R.getBoundingClientRect(),h=R.offsetHeight-H,p=Math.min(1,Math.max(0,-q.top/(h||1)));if(q.top>innerHeight||q.bottom<0)return;
+var tx=-weg*p;B.style.transform='translate3d('+tx.toFixed(1)+'px,0,0)';if(!L)return;var w=L.offsetWidth,lh=L.offsetHeight,sx=vw*(.1+.76*p),wx=sx-tx,st=Math.atan2(f(wx+30)-f(wx-30),60)*57.3;if(K)K.setAttribute('width',Math.max(0,wx+80));
+var dy=0;if(o.art=='hops')dy=-Math.abs(Math.sin(wx/95))*24;L.style.transform='translate3d('+(sx-w/2).toFixed(1)+'px,'+(f(wx)-lh+(+o.tief||0)+dy).toFixed(1)+'px,0) rotate('+(o.art=='rollt'?0:st*.9).toFixed(1)+'deg)'+(o.art=='klein'?' scale('+(1.35-.7*p).toFixed(3)+')':'');
+L.style.setProperty('--dreht',(wx/(+o.rad||30)*57.3).toFixed(0)+'deg')}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(lauf)}},{passive:true});addEventListener('resize',mass);addEventListener('load',mass);mass()})();
 </script>
-</body>
-</html>
+</body></html>
