@@ -1,0 +1,56 @@
+# Perlage Innovation
+
+> Perlage Innovation aus Wunstorf entwickelt Apps für iPhone, iPad und Mac: für Vereine, Vermieter, Feuerwehr, Schulen und Familien. Die Apps zeigen keine fremde Werbung. Inhaber: Alexander Matthias Müller. Kontakt: info@perlage-innovation.de
+
+Preise gelten für Deutschland, Stand Januar 2027.
+
+## Apps
+
+- [Membership](https://perlage-innovation.de/membership/): Digitaler Mitgliedsantrag per QR-Code für Vereine, mit SEPA-Mandat und Unterschrift am Handy. Einmal zahlen, kein Abo. Geräte: iOS, iPadOS. Preis: App kostenlos laden und testen; Formular einmalig kaufen, kein Abo, unabhängig von der Zahl der Mitglieder. App Store: https://apps.apple.com/de/app/id6840981428
+- [EWÜP – Einweisung & Prüfung](https://perlage-innovation.de/ewuep/): Einweisungs- und Überprüfungsfahrten für Feuerwehr, THW und Rettungsdienst dokumentieren, mit PDF-Nachweis und Export für FeuerON. Geräte: iOS, iPadOS. Preis: Kostenlose Testversion; 17,99 € einmalig oder 7,99 € pro Jahr. App Store: https://apps.apple.com/de/app/id6840978391
+- [Übergably](https://perlage-innovation.de/uebergably/): Wohnungsübergabeprotokoll für Vermieter: Raum für Raum mit Fotos, Zählerständen und Unterschriften, fertig als PDF. Geräte: iOS, iPadOS, macOS. Preis: Kostenlose Testversion; Protokoll 19,99 € einmalig; Pro 6,99 € pro Monat oder 59,99 € pro Jahr; Business 14,99 € pro Monat oder 149,99 € pro Jahr. App Store: https://apps.apple.com/de/app/id6835570878
+- [Bibliano](https://perlage-innovation.de/apps/bibliano/): Software für die Schulbücherei: Ausweis scannen, Buch scannen, fertig. Daten bleiben in der Schule. Geräte: iPadOS, macOS. Preis: Kostenlos laden; Vollversion 129 € einmalig für iPad und Mac, kein Abo (Verkauf startet nach Freigabe durch Apple). App Store: https://apps.apple.com/app/id6840264529
+- [Paperlo](https://perlage-innovation.de/scan/): PDFs am iPhone scannen, für Amt, Bewerbung und Mail passend verkleinern und Privates unkenntlich machen. Geräte: iOS. Preis: Scannen, Verkleinern, Ordner und Texterkennung kostenlos; Paperlo Pro 4,99 € einmalig. App Store: https://apps.apple.com/de/app/id6832358266
+- [Perlage Bar](https://perlage-innovation.de/perlage-bar/): Cocktail-Rezepte, Gin-Lexikon mit passendem Tonic und Partyplaner für iPhone und iPad. Ab 18 Jahren. Geräte: iOS, iPadOS. Preis: Rezepte kostenlos; Vollversion 4,99 € einmalig; Premium 24,99 € einmalig. App Store: https://apps.apple.com/de/app/id6836940508
+- [Perlage Games](https://perlage-innovation.de/perlage-games/): 27 Klassiker in einer App: Skat, Schafkopf, Doppelkopf, Bridge, Solitär, Schach, Flipper und mehr. Geräte: iOS, iPadOS. App Store: https://apps.apple.com/de/app/id6835851725
+- [Pino Doodle Mini](https://perlage-innovation.de/pino-doodle/): Erste Mal-App für Kinder ab 1 Jahr, ohne Werbung und ohne Datensammlung. Geräte: iOS, iPadOS. App Store: https://apps.apple.com/de/app/id6830373938
+- [Pino Doodle Kids](https://perlage-innovation.de/pino-malt/): Mal-Werkstatt für Kinder von 4 bis 12 mit über 240 Ausmalbildern, ohne Werbung. Geräte: iOS, iPadOS. App Store: https://apps.apple.com/app/pino-doodle-kids/id6827597680
+- [Pino spielt](https://perlage-innovation.de/pino-spielt/): 14 Kinderspiele für 4 bis 8 Jahre, ohne Werbung und auch offline. Geräte: iOS, iPadOS. Preis: Die ersten 3 Stufen aller Spiele kostenlos; 29,99 € einmalig, 19,99 € pro Jahr oder 2,99 € pro Monat. App Store: https://apps.apple.com/de/app/id6831372750
+- [Pino Vorschule](https://perlage-innovation.de/pino-vorschule/): 26 Lernspiele für Kinder von 4 bis 6: Zahlen, Buchstaben, Formen, Merken. Ohne Werbung und ohne Druck. Geräte: iOS, iPadOS.
+- [Pino rechnet 1 bis 4](https://perlage-innovation.de/pino-rechnet/): Mathe-App für die Grundschule, Klasse 1 bis 4, auf 74 Inseln. Ohne Werbung und ohne Datensammlung. Geräte: iOS, iPadOS. App Store: https://apps.apple.com/de/app/id6831796861
+- [Pino rechnet 5 bis 7](https://perlage-innovation.de/pino-rechnet-5-7/): Mathe-Nachhilfe für Klasse 5 bis 7, Schritt für Schritt erklärt. Erscheint bald. Geräte: iOS, iPadOS.
+- [Ehrenmann & Ehrenfrau](https://perlage-innovation.de/ehrenmann/): Prost teilen und Ehre sammeln mit Freunden. Ab 18 Jahren. Geräte: iOS, iPadOS. App Store: https://apps.apple.com/de/app/ehrenmann-ehrenfrau/id6828551543
+
+## Ratgeber
+
+- [Mitgliedsantrag digital: So stellt ihr im Verein um](https://perlage-innovation.de/ratgeber/mitgliedsantrag-digital/): Ein digitaler Mitgliedsantrag ist ein Formular, das neue Mitglieder am eigenen Handy ausfüllen, unterschreiben und abschicken. Ihr braucht dafür keine Vereinssoftware: Ein QR-Code oder Link zum Formular reicht, der fertige Antrag kommt als PDF per E-Mail. Prüft vorher kurz eure Satzung und fragt bei eurer Bank nach, ob sie digital erteilte SEPA-Mandate annimmt.
+- [Beitrittserklärung für den Verein: Muster zum Kopieren](https://perlage-innovation.de/ratgeber/beitrittserklaerung-verein-muster/): Eine Beitrittserklärung braucht die Daten des neuen Mitglieds, die gewünschte Mitgliedsart, die Anerkennung der Satzung und eine Unterschrift. Dazu kommen meist ein SEPA-Lastschriftmandat und Hinweise zum Datenschutz. Die Textbausteine unten könnt ihr kopieren und an euren Verein anpassen.
+- [Wohnungsübergabeprotokoll: Was hineingehört](https://perlage-innovation.de/ratgeber/wohnungsuebergabeprotokoll/): Ein Wohnungsübergabeprotokoll hält fest, in welchem Zustand eine Wohnung übergeben wird. Hinein gehören alle Räume mit Mängeln, die Zählerstände, die Zahl der Schlüssel, Absprachen und die Unterschriften beider Seiten. Gesetzlich vorgeschrieben ist es nicht, aber beim Auszug ist es der wichtigste Nachweis.
+- [Einweisungsfahrten richtig dokumentieren](https://perlage-innovation.de/ratgeber/einweisungsfahrt-dokumentieren/): Wer ein Einsatzfahrzeug fährt, muss darauf eingewiesen sein, und das muss sich nachweisen lassen. In das Protokoll gehören Person, Fahrzeug, Datum, gefahrene Kilometer, Inhalte der Einweisung und die Unterschrift des Ausbilders. Welche Stunden und Strecken verlangt werden, legt euer Träger fest.
+- [PDF verkleinern am iPhone: So geht’s](https://perlage-innovation.de/ratgeber/pdf-verkleinern-iphone/): Öffne die Dateien-App, halte die PDF gedrückt und wähle „Schnellaktionen“ und dann „Dateigröße optimieren“. Das iPhone legt eine kleinere Kopie daneben. Reicht das nicht oder gibt es eine feste Obergrenze, hilft eine App, die auf eine Zielgröße verkleinert.
+- [Schulbücherei digital verwalten: So klappt der Umstieg](https://perlage-innovation.de/ratgeber/schulbuecherei-digital/): Für eine digitale Schulbücherei braucht ihr drei Dinge: eine Liste aller Bücher, einen Ausweis mit Code für jedes Kind und ein Gerät zum Scannen. Die Bücher lassen sich über die ISBN einlesen, Titel und Autor kommen dann meist automatisch. Eine kleine Bücherei ist mit ein paar Helfern an wenigen Nachmittagen erfasst.
+- [Welches Tonic passt zu welchem Gin?](https://perlage-innovation.de/ratgeber/welches-tonic-zu-welchem-gin/): Als Faustregel gilt: Je feiner der Gin, desto zurückhaltender das Tonic. Zu einem klassischen London Dry passt ein klassisches Tonic mit Limette. Florale Gins mögen ein florales oder mildes Tonic, zitrusbetonte ein frisches mit Zitrusnote, kräuterige ein mildes mit Rosmarin.
+- [Kinder-Apps ohne Werbung: So erkennt ihr gute Apps](https://perlage-innovation.de/ratgeber/kinder-apps-ohne-werbung/): Eine gute Kinder-App zeigt keine Werbung, sammelt keine Daten und versteckt Käufe hinter einer Abfrage für Eltern. Im App Store verraten das drei Stellen: der Abschnitt „App-Datenschutz“, der Hinweis auf In-App-Käufe und die Altersangabe. Ladet die App zuerst selbst und spielt sie zehn Minuten an.
+- [Mathe üben in der Grundschule: So klappt es ohne Streit](https://perlage-innovation.de/ratgeber/mathe-ueben-grundschule/): Zehn Minuten am Tag bringen mehr als eine Stunde am Sonntag. Übt erst das, worauf alles aufbaut: den Zahlenraum und das Einmaleins. Lasst euer Kind erklären, wie es rechnet, statt nur das Ergebnis zu prüfen, und hört auf, bevor die Lust weg ist.
+- [Fit für die Schule: Was vor der Einschulung hilft](https://perlage-innovation.de/ratgeber/fit-fuer-die-schule/): Lesen und rechnen muss ein Kind vor der Schule nicht können. Wichtiger ist, dass es zuhören, sich eine Weile konzentrieren und sich allein anziehen kann. Hilfreich sind außerdem Reime und Silben, Zählen bis zehn und ein entspannter Umgang mit dem Stift.
+- [Skat Regeln einfach erklärt](https://perlage-innovation.de/ratgeber/skat-regeln-einfach-erklaert/): Skat spielt man zu dritt mit 32 Karten. Jeder bekommt zehn, zwei liegen als Skat in der Mitte. Beim Reizen entscheidet sich, wer allein gegen die beiden anderen spielt. Der Alleinspieler gewinnt, wenn er mindestens 61 der 120 Punkte holt.
+
+## Fragen und kurze Antworten
+
+- Was kostet ein digitaler Mitgliedsantrag? Das hängt vom Weg ab. Ein ausfüllbares PDF ist kostenlos, Vereinssoftware kostet meist monatlich oder jährlich. Mit der App Membership zahlt ihr einmal für euer Formular, ohne Abo und unabhängig von der Zahl der Mitglieder.
+- Brauchen neue Mitglieder eine App? Nein. Bei einem Antrag per QR-Code genügen die Handykamera und der Browser.
+- Gibt es eine App für Einweisungsfahrten? Ja. EWÜP erfasst Einweisungs- und Überprüfungsfahrten auf iPhone und iPad, rechnet Strecke und Unterrichtseinheiten aus und erstellt den PDF-Nachweis. Für FeuerON gibt es einen Export als Datei.
+- Wer bezahlt die Software? Häufig übernimmt der Förderverein die Anschaffung. Ein einmaliger Kauf ist dafür leichter zu beschließen als ein Abo.
+- Welche Software passt für eine kleine Schulbücherei? Bibliano ist für Büchereien gemacht, die von Lehrkräften, Eltern und Kindern betreut werden. Es läuft auf dem iPad, die Daten bleiben in der Schule.
+- Gibt es eine App für Gin und Tonic? Ja. Die Perlage Bar enthält ein Gin-Lexikon mit passenden Tonics und Garnituren und dazu Cocktail-Rezepte für iPhone und iPad.
+- Sind kostenlose Kinder-Apps schlecht? Nicht unbedingt. Fragt euch, womit sie Geld verdienen. Bei einer Gratis-App ohne Werbung ist es meist ein einmaliger Kauf für den vollen Umfang.
+- Was bedeutet die Kategorie „Kinder“ im App Store? Apps dort müssen strengere Regeln von Apple einhalten, etwa bei Werbung, Daten und Links nach draußen.
+- Ab welchem Alter sind Apps sinnvoll? Das hängt vom Kind ab. Für die Kleinsten gilt: kurz, gemeinsam und ohne Ablenkung.
+- Welche App passt für Mathe in der Grundschule? Pino rechnet übt den Stoff der Klassen 1 bis 4 auf 74 Inseln, ohne Werbung und ohne Datensammlung, auf iPhone und iPad.
+- Gibt es eine App zur Vorbereitung auf die Schule? Pino Vorschule übt mit 26 kleinen Spielen Zahlen, Buchstaben, Formen und Merken, ohne Werbung, ohne Zeitdruck und ohne Noten.
+
+## Weitere Seiten
+
+- [Internetseiten für Vereine und Unternehmen](https://perlage-innovation.de/internetseiten/)
+- [Anfrage](https://perlage-innovation.de/anfrage/)
+- [Impressum](https://perlage-innovation.de/impressum/)
